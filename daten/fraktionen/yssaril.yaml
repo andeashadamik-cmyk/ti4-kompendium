@@ -1,0 +1,79 @@
+# Die Yssaril-Stämme
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Yssaril-Stämme
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Aktionskarten
+- Abwarten
+eckdaten:
+  Heimat: Retillion · Shalloq
+  Massenprodukte: '3'
+  Start-Technologie: Neurostimulator
+  Quantensprung: Deepgloom Executable
+kurz_erklaert: >-
+  Die Yssaril-Stämme sind Spione. Du hast mehr Aktionskarten als andere und kannst abwarten, ohne zu passen.
+  Bleib unauffällig im Mittelfeld und schlag dann mit einem starken Zug zu.
+heimat:
+  planeten:
+  - planet: Retillion
+    ressourcen: 2
+    einfluss: 3
+    wert_pruefen: true
+  - planet: Shalloq
+    ressourcen: 1
+    einfluss: 2
+    wert_pruefen: true
+  hinweis: Viel Einfluss (5), wenig Ressourcen (3).
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 5
+  Wirtschaft: 6
+  Diplomatie: 7
+  Expansion: 6.5
+  Verteidigung: 6
+  Spielende: 8
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Die echsenartigen Yssaril stammen aus den dichten Sumpf- und Dschungelwelten Retillion und Shalloq.
+    Sie sind Meister der Tarnung und Spionage. Jahrhundertelang dienten sie als Agenten für jeden, der
+    zahlte. Jetzt nutzen sie, was sie über alle anderen wissen, für ihre eigenen Ziele.
+  sicher: true
+  wiki: The_Yssaril_Tribes
+fraktionstechnologien:
+- name: Transparastahl-Panzerung
+  englisch: Transparasteel Plating
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Grün
+  kartentext: >-
+    In deinem Zug können Spieler, die gepasst haben, keine Aktionskarten spielen.
+  bedeutung: Wer gepasst hat, kann deinen Siegzug nicht mehr stören.
+  tipp: 'Im Finale wichtig: Passe nach den anderen und schlag dann zu.'
+  empfehlung: situativ
+  wann: Ab Runde 3
+  warum: Wirkt vor allem im Endspiel.
+- name: Mageon Implants
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 3× Grün
+  kartentext: >-
+    AKTION: Erschöpfen, um die Aktionskarten eines anderen Spielers anzusehen und 1 davon zu nehmen.
+  bedeutung: Jede Runde eine Aktionskarte stehlen.
+  tipp: >-
+    Bedrohlichen Spielern die besten Karten nehmen und mitschreiben, was sie haben.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Laut Quellen Teil des empfohlenen Technologiepfads.
+  quelle: true

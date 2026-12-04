@@ -1,0 +1,80 @@
+# Die Universitäten von Jol-Nar
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Universitäten von Jol-Nar
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Technologie
+eckdaten:
+  Heimat: Jol · Nar
+  Massenprodukte: '4'
+  Start-Technologie: >-
+    Neurostimulator, Antimassen-Deflektoren, Sarween-Werkzeuge, Plasmabrenner
+  Quantensprung: Specialized Compounds
+kurz_erklaert: >-
+  Die Universitäten von Jol-Nar sind Forscher. Du bekommst Technologien leichter als alle anderen, würfelst
+  im Kampf aber schlechter. Gewinne über Technologie-Aufträge und kluge Kombinationen – und lass dich
+  nicht in zu viele Kämpfe verwickeln.
+heimat:
+  planeten:
+  - planet: Jol
+    ressourcen: 1
+    einfluss: 2
+  - planet: Nar
+    ressourcen: 2
+    einfluss: 3
+  hinweis: >-
+    Viel Einfluss (5), wenig Ressourcen (3) – gut für Kommandomarker, aber Technologie kostet dich Mühe,
+    bis Fraktionsfähigkeiten helfen.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 3.5
+  Wirtschaft: 7
+  Diplomatie: 6
+  Expansion: 6
+  Verteidigung: 5.5
+  Spielende: 8
+  Fehlertoleranz: 7
+geschichte:
+  text: >-
+    Die Hylar sind ein Wasservolk von den Welten Jol und Nar und die größten Wissenschaftler der Galaxis.
+    Ihre Universitäten lieferten im Aufstand die Technik, mit der Sol und Hacan die Lazax besiegten. Die
+    Hylar glauben, dass Wissen Macht ist – und teilen es nur ungern.
+  sicher: true
+  wiki: The_Universities_of_Jol-Nar
+fraktionstechnologien:
+- name: E-Res-Extraktor
+  englisch: E-Res Siphons
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Gelb
+  kartentext: >-
+    Aktiviert ein anderer Spieler ein System mit deinen Schiffen, bekommst du 4 Handelswaren.
+  bedeutung: Angriffe auf dich bringen dir Geld.
+  tipp: Stelle Schiffe an Grenzen, über die Nachbarn ziehen müssen.
+  empfehlung: situativ
+  wann: Wenn du aggressive Nachbarn hast
+  warum: Bringt nur Geld, wenn andere dich aktivieren.
+- name: Zylindrischer Raumkanal
+  englisch: Spatial Conduit Cylinder
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Blau
+  kartentext: >-
+    Nach dem Aktivieren eines Systems mit deinen Einheiten: Es grenzt an alle Systeme mit deinen Einheiten.
+  bedeutung: Deine Flotte kann von überall in ein System springen.
+  tipp: Mit PVS II lassen sich alle PVS auf ein blockiertes System richten.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Löst Jol-Nars Bewegungsproblem.
+  quelle: true

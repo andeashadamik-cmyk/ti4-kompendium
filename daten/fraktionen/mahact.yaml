@@ -1,0 +1,78 @@
+# Die Mahact-Gen-Zauberer
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Mahact-Gen-Zauberer
+herkunft: Prophezeiung der Könige
+schwierigkeit: Schwer
+spielstil:
+- Kampf
+- Kommandant-raub
+eckdaten:
+  Heimat: Ixth
+  Massenprodukte: '3'
+  Start-Technologie: Bio-Stims, Predictive Intelligence
+  Quantensprung: Vaults of the Heir
+kurz_erklaert: >-
+  Die Mahact-Gen-Zauberer (in den deutschen Regeln: Mahactaner) sammeln die Kommandomarker anderer Spieler.
+  Jeder fremde Marker gibt dir mehr Möglichkeiten, auch die Fähigkeit des Kommandanten dieses Spielers.
+  Du gewinnst durch viele kleine, sichere Kämpfe.
+heimat:
+  planeten:
+  - planet: Ixth
+    ressourcen: 3
+    einfluss: 5
+    wert_pruefen: true
+  hinweis: Sehr viel Einfluss – gut für Kommandomarker und Abstimmungen.
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 9
+  Wirtschaft: 8
+  Diplomatie: 4
+  Expansion: 7
+  Verteidigung: 7
+  Spielende: 8
+  Fehlertoleranz: 5
+geschichte:
+  text: >-
+    Lange vor den Lazax herrschten die Mahact über die Galaxis. Mit ihrer „Gen-Magie“ unterwarfen sie
+    fremden Willen und schufen gewaltige Diener. Die Lazax besiegten sie und verbannten sie auf ihre Heimat
+    Ixth, hinter ein zerstörtes Wurmloch. Nun hat eine Expedition diesen Weg wieder geöffnet – und die
+    Gen-Zauberer sind zurück.
+  sicher: true
+  wiki: The_Mahact_Gene-Sorcerers
+fraktionstechnologien:
+- name: Genetic Recombination
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Grün
+  kartentext: >-
+    Bevor ein Spieler abstimmt: erschöpfen – er muss mindestens 1 Stimme für deine Wahl abgeben oder 1
+    Marker aus seinem Flottenpool verlieren.
+  bedeutung: Du steuerst Abstimmungen mit.
+  tipp: >-
+    Bei wichtigen Gesetzen gegen den Spieler einsetzen, der dagegen stimmen würde.
+  empfehlung: situativ
+  wann: Ab Runde 2, wenn die Agendaphase läuft
+  warum: Günstig, aber nur in der Agendaphase nützlich.
+- name: Crimson Legionnaire II
+  art: EINHEITEN-AUFWERTUNG (INFANTERIE)
+  voraussetzung: 2× Grün
+  kartentext: >-
+    Kampf 7. Wird sie zerstört: +1 Massenprodukt oder Massenprodukt in Handelsware umwandeln, dann kehrt
+    sie in der nächsten Runde zurück.
+  bedeutung: Deine Infanterie kommt immer wieder und bringt dabei Geld.
+  tipp: Laut Quellen früh holen – ein Wirtschaftsmotor.
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Passt perfekt zu den vielen kleinen Kämpfen der Mahact.
+  quelle: true

@@ -1,0 +1,79 @@
+# Die Yin-Bruderschaft
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Yin-Bruderschaft
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Indoktrination
+- Opferschiffe
+eckdaten:
+  Heimat: Darien 4/4
+  Massenprodukte: '2'
+  Start-Technologie: Sarween-Werkzeuge
+  Quantensprung: Yin Ascendant
+kurz_erklaert: >-
+  Die Yin-Bruderschaft ist eine fanatische Sekte. Du kannst eigene Schiffe opfern, um Gegnern Schaden
+  zuzufügen, und Infanterie anderer Spieler auf deine Seite ziehen. Die Fraktion braucht gutes Timing
+  und ist für Einsteiger eher schwer.
+heimat:
+  planeten:
+  - planet: Darien
+    ressourcen: 4
+    einfluss: 4
+  hinweis: 'Einer der besten Heimatplaneten im Spiel: viel von beidem.'
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 7
+  Wirtschaft: 6.5
+  Diplomatie: 5
+  Expansion: 6.5
+  Verteidigung: 7
+  Spielende: 7
+  Fehlertoleranz: 7
+geschichte:
+  text: >-
+    Die Yin-Bruderschaft ist eine religiöse Gemeinschaft von Klonen, die sich einem gemeinsamen Glauben
+    verschrieben haben. Unter den Lazax wurden sie verfolgt. Heute ziehen sie als fanatische Missionare
+    durch die Galaxis, bekehren fremde Völker und opfern ohne Zögern sich selbst für ihren Glauben.
+  sicher: true
+  wiki: The_Yin_Brotherhood
+fraktionstechnologien:
+- name: Yin-Zentrifuge Ω
+  englisch: Yin Spinner Ω
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Grün
+  kartentext: >-
+    Nachdem du Einheiten produziert hast: Setze bis zu 2 Infanterie auf einen eigenen Planeten oder in
+    einen Weltraumbereich mit deinen Schiffen.
+  bedeutung: Jede Produktion bringt 2 kostenlose Infanterie.
+  tipp: Mit Kreuzern verteilen und für Indoktrinierung nutzen.
+  empfehlung: situativ
+  wann: Runde 2–3
+  warum: >-
+    Quellen uneinig: meist als schwach eingestuft, ein Beitrag lobt die Ω-Version.
+  quelle: true
+- name: Impulskern
+  englisch: Impulse Core
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Gelb
+  kartentext: >-
+    Zu Beginn eines Raumkampfs: Zerstöre einen eigenen Kreuzer oder Zerstörer – 1 Treffer, der einem Nicht-Jäger-Schiff
+    zugewiesen werden muss.
+  bedeutung: Ein billiges Schiff gegen ein teures tauschen.
+  tipp: Opfer einen Zerstörer gegen ein gegnerisches Schlachtschiff.
+  empfehlung: nein
+  wann: Eher nicht
+  warum: Laut Quellen gelten die Yin-Fraktionstechnologien als schwach.
+  quelle: true

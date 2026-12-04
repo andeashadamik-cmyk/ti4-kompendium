@@ -1,0 +1,79 @@
+# Firmament / Obsidian
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Firmament / Obsidian
+herkunft: Thunder's Edge
+schwierigkeit: Schwer
+spielstil:
+- Intrigen
+- Plots
+- Verwandlung
+eckdaten:
+  Heimat: Cronos · Tallin
+  Massenprodukte: '3'
+  Start-Technologie: 1 grüne oder gelbe ohne Voraussetzung
+  Quantensprung: The Sowing / The Reaping
+kurz_erklaert: >-
+  Das Firmament spinnt Intrigen über „Plots“ – geheime Pläne, auf denen Marker anderer Spieler liegen.
+  Später kann es sich in den Obsidian verwandeln und spielt dann völlig anders. Sehr anspruchsvoll – nichts
+  für die ersten Partien.
+heimat:
+  planeten:
+  - planet: Cronos
+    ressourcen: 2
+    einfluss: 1
+  - planet: Tallin
+    ressourcen: 1
+    einfluss: 2
+  hinweis: >-
+    Nur 3/3. Nach der Verwandlung werden daraus Cronos Hollow 3/0 und Tallin Hollow 3/0 – mehr Ressourcen,
+    kein Einfluss.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 6
+  Wirtschaft: 6
+  Diplomatie: 6
+  Expansion: 6
+  Verteidigung: 5.5
+  Spielende: 7
+  Fehlertoleranz: 4
+geschichte:
+  text: >-
+    Das Firmament ist ein Netzwerk aus Intriganten, das andere Völker mit geheimen Plänen zu seinen Marionetten
+    macht. Doch das Firmament ist nicht, was es scheint: Hinter ihm verbirgt sich der Obsidian, eine dunkle
+    Macht, die hervortritt, sobald die Fäden fest genug gezogen sind.
+  sicher: false
+  wiki: The_Firmament_/_The_Obsidian
+fraktionstechnologien:
+- name: Plane Splitter
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Gelb (Anzahl nicht belegt)
+  kartentext: >-
+    Wenn du sie bekommst, kommt die Zerbrochene Dimension ins Spiel. Wird beim Obsidian umgedreht.
+  bedeutung: Du entscheidest, wann die Zerbrochene Dimension kommt.
+  tipp: Nur holen, wenn du von der Zerbrochenen Dimension profitierst.
+  empfehlung: situativ
+  wann: Situativ
+  warum: Zieht alle in die Zerbrochene Dimension – auch Gegner.
+- name: Neural Parasite
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Grün (Anzahl nicht belegt)
+  kartentext: >-
+    Zu Beginn der Statusphase darfst du 1 Infanterie auf einen Planeten in deinem Heimatsystem setzen.
+    Wird beim Obsidian umgedreht (dann zerstört sie fremde Infanterie).
+  bedeutung: Jede Runde gratis Infanterie zu Hause.
+  tipp: Spätestens vor der Verwandlung haben – danach wird sie zur Waffe.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Kostenlose Einheiten und später ein Angriffswerkzeug.

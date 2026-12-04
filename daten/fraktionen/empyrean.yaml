@@ -1,0 +1,76 @@
+# Die Empyrean
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Empyrean
+herkunft: Prophezeiung der Könige
+schwierigkeit: Leicht
+spielstil:
+- Diplomatie
+- Nebel
+- Wegekontrolle
+eckdaten:
+  Heimat: The Dark (Nebel)
+  Massenprodukte: '4'
+  Start-Technologie: Dark Energy Tap
+  Quantensprung: Void Tether
+kurz_erklaert: >-
+  Die Empyrean sind ein uraltes Volk. Du kannst dich durch Nebel bewegen und anderen Spielern Abmachungen
+  anbieten, die du mit deinen Vertragskarten absicherst. Du bist der Vermittler am Tisch – dein Gewinn
+  kommt aus Partnerschaften.
+heimat:
+  planeten:
+  - planet: The Dark
+    ressourcen: 3
+    einfluss: 4
+  hinweis: Liegt in einem Nebel – Angreifer werden gebremst, deine Schiffe nicht.
+staerkeprofil:
+  Mobilität: 7
+  Kampfkraft: 4.5
+  Wirtschaft: 7
+  Diplomatie: 10
+  Expansion: 8
+  Verteidigung: 6.5
+  Spielende: 7
+  Fehlertoleranz: 6
+geschichte:
+  text: >-
+    Die Empyrean sind ein uraltes, fast körperloses Volk, das in einem Nebel namens „The Dark“ lebt. Lange
+    haben sie die Galaxis nur aus dem Verborgenen beobachtet. Mit der Rückkehr der Mahact treten sie aus
+    dem Nebel – als Vermittler, die die Fäden zwischen den Völkern ziehen.
+  sicher: false
+  wiki: The_Empyrean
+fraktionstechnologien:
+- name: Aetherstream
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Blau
+  kartentext: >-
+    Aktivierst du oder ein Nachbar ein System neben einer Anomalie, bekommen alle Schiffe dieses Spielers
+    +1 Bewegung.
+  bedeutung: Mehr Bewegung für dich – und für Partner.
+  tipp: >-
+    Laut Quellen früh und laut anbieten: Nachbarn zahlen für den Bewegungsbonus.
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Bewegung und Verhandlungsmasse zugleich.
+  quelle: true
+- name: Voidwatch
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Grün
+  kartentext: >-
+    Wer Schiffe in ein System mit deinen Einheiten bewegt, muss dir 1 Vertragskarte geben, falls möglich.
+  bedeutung: Angreifer bezahlen mit Vertragskarten.
+  tipp: Gute Abschreckung und Quelle für Vertragskarten.
+  empfehlung: situativ
+  wann: Wenn Nachbarn oft durch deine Systeme ziehen
+  warum: Hängt davon ab, ob man durch dich durch muss.

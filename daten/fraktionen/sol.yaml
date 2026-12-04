@@ -1,0 +1,74 @@
+# Die Sol-Föderation
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Sol-Föderation
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Infanterie
+- Träger
+- Allround
+eckdaten:
+  Heimat: Jord
+  Massenprodukte: '4'
+  Start-Technologie: Neurostimulator, Antimassen-Deflektoren
+  Quantensprung: Bellum Gloriosum
+kurz_erklaert: >-
+  Die Sol-Föderation ist die Menschheit – geradlinig und gut für die ersten Partien. Du bekommst jede
+  Runde einen zusätzlichen Kommandomarker, hast große Träger und kannst Infanterie direkt auf deine Planeten
+  setzen. Breite dich früh mit deinen zwei Trägern aus.
+heimat:
+  planeten:
+  - planet: Jord
+    ressourcen: 4
+    einfluss: 2
+  hinweis: 'Solider Allround-Planet: gute Ressourcen und brauchbarer Einfluss.'
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 7.5
+  Wirtschaft: 7.5
+  Diplomatie: 6
+  Expansion: 8
+  Verteidigung: 7
+  Spielende: 8
+  Fehlertoleranz: 9
+geschichte:
+  text: >-
+    Die Menschen der Föderation stammen von Jord, einer Welt mit großer Vielfalt an Klima und Landschaft.
+    Ihr Krieg gegen die Letnev zog die Lazax hinein und mündete in den großen Aufstand. Mit Technik von
+    Jol-Nar und an der Seite der Hacan bombardierten sie Mecatol Rex. Die Föderation sieht sich als rechtmäßige
+    Erbin des Imperiums.
+  sicher: true
+  wiki: The_Federation_of_Sol
+fraktionstechnologien:
+- name: Advanced Carrier II
+  art: EINHEITEN-AUFWERTUNG (TRÄGER)
+  voraussetzung: 2× Blau
+  kartentext: Bewegung 2, Kapazität 8, SCHADENSRESISTENZ.
+  bedeutung: Deine Träger fassen 8 statt 6 Einheiten und halten einen Treffer aus.
+  tipp: Ein Träger reicht jetzt für eine komplette Invasion.
+  empfehlung: ja
+  wann: Runde 2
+  warum: Laut Community die zweite Technologie nach Gravitationsantrieb.
+  quelle: true
+- name: Spec Ops II
+  art: EINHEITEN-AUFWERTUNG (INFANTERIE)
+  voraussetzung: 2× Grün
+  kartentext: 'Kampf 6. Wird die Einheit zerstört: bei 5+ kehrt sie zurück.'
+  bedeutung: Deine Infanterie ist die beste im Spiel und kommt oft wieder.
+  tipp: Zusammen mit Orbital Drop hältst du Planeten fast immer.
+  empfehlung: ja
+  wann: Runde 3
+  warum: Sol gewinnt über Bodentruppen – das verstärkt sie direkt.
+  quelle: true

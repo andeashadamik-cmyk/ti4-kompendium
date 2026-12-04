@@ -5,27 +5,21 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 
 ## Ordner
 
-| Ordner / Datei | Inhalt |
-|---|---|
-| `quelle/` | Das Kompendium als HTML. Das Skript nimmt die Datei mit der höchsten Versionsnummer (z. B. `…_v38.html`). |
-| `daten/quellen_kurz.json` | Kurztexte „Aus den Quellen“ für die Kurzkarten |
-| `tools/bauen.py` | Prüft das Kompendium, baut die Webseite und das Kurzkarten-PDF |
-| `tools/kurzkarten.css` | Aussehen der Kurzkarten |
-| `web/` | App-Dateien: Symbol, Manifest, Offline-Speicher |
-| `.github/workflows/bauen.yml` | Startet das Bauen automatisch bei jeder Änderung |
+| Ordner / Datei | Inhalt | Selbst ändern? |
+|---|---|---|
+| `daten/fraktionen/*.yaml` | Eine Datei pro Fraktion: Name, Etiketten, Eckdaten, Kurz erklärt, Heimatsystem, Stärkeprofil, Geschichte, Fraktionstechnologien | **Ja** – siehe `ÄNDERN.md` |
+| `daten/quellen_kurz.json` | Kurztext „Aus den Quellen“ auf den Kurzkarten | Ja |
+| `vorlage/` | Aufbau, Design, Grundlagen-Kapitel und die übrigen Fraktionsabschnitte als HTML | Nein (über Copilot) |
+| `tools/` | Bau-Skripte | Nein |
+| `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
+| `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
 
 ## Was automatisch passiert
 
-Bei jeder Änderung auf GitHub:
-1. Das Kompendium wird geprüft (Sprungmarken, doppelte IDs, alle 30 Fraktionen vollständig).
-2. Die Webseite wird gebaut und auf GitHub Pages veröffentlicht.
-3. Das Kurzkarten-PDF wird neu erzeugt (`…/TI4_Kurzkarten_A5.pdf`).
-4. Die Fraktionsdaten landen als `…/daten/fraktionen.json` daneben.
+Bei jeder Änderung auf GitHub setzt `tools/bauen.py` das Kompendium aus `vorlage/` und `daten/` zusammen, prüft es, veröffentlicht es auf GitHub Pages und baut das Kurzkarten-PDF neu.
+Findet die Prüfung einen Fehler (z. B. einen Schreibfehler in einer YAML-Datei), wird **nicht** veröffentlicht – die alte Version bleibt online, und unter **Actions** steht, welche Datei und Zeile betroffen ist.
 
-Findet die Prüfung einen echten Fehler, wird **nicht** veröffentlicht – die alte Version bleibt online.
-
-## Neue Version einspielen
-
-1. Neue HTML (z. B. `TI4_Strategie_Kompendium_v39.html`) in den Ordner `quelle/` hochladen.
-2. Alte Version dort löschen (optional – es zählt immer die höchste Nummer).
-3. Nach 2–4 Minuten ist die neue Version online.
+Adressen nach dem Bauen:
+- Kompendium: `…/ti4-kompendium/`
+- Kompendium zum Herunterladen: `…/ti4-kompendium/TI4_Strategie_Kompendium.html`
+- Kurzkarten: `…/ti4-kompendium/TI4_Kurzkarten_A5.pdf`

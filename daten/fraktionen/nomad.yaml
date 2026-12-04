@@ -1,0 +1,74 @@
+# Der Nomade
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Der Nomade
+herkunft: Prophezeiung der Könige
+schwierigkeit: Leicht
+spielstil:
+- Agenten
+- Flaggschiff
+eckdaten:
+  Heimat: Arcturus
+  Massenprodukte: '4'
+  Start-Technologie: Sling Relay
+  Quantensprung: Thunder's Paradox
+kurz_erklaert: >-
+  Der Nomade hat drei Agenten statt einem und ein sehr starkes Flaggschiff. Du hilfst anderen Spielern
+  mit deinen Agenten und lässt dich dafür bezahlen. Deine Wirtschaft ist schwach, dafür bist du sehr flexibel.
+heimat:
+  planeten:
+  - planet: Arcturus
+    ressourcen: 4
+    einfluss: 4
+  hinweis: Ein starker Planet mit viel von beidem.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 7
+  Wirtschaft: 7.5
+  Diplomatie: 7
+  Expansion: 6.5
+  Verteidigung: 7
+  Spielende: 7.5
+  Fehlertoleranz: 9
+geschichte:
+  text: >-
+    Der Nomade ist ein einzelner, uralter Reisender, der mit seinem Flaggschiff Memoria durch Raum und
+    Zeit zieht. Begleitet wird er von einer kleinen Gruppe ungewöhnlicher Gefährten. Er scheint mehr über
+    die Zukunft zu wissen, als er verrät – und verfolgt einen Plan, den niemand sonst kennt.
+  sicher: false
+  wiki: The_Nomad
+fraktionstechnologien:
+- name: Temporal Command Suite
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Gelb
+  kartentext: >-
+    Wenn ein Agent erschöpft wird: erschöpfe diese Karte, um ihn bereitzumachen; ist es ein fremder Agent,
+    darfst du mit dem Spieler handeln.
+  bedeutung: >-
+    Agenten doppelt nutzen – deine eigenen und gegen Bezahlung die anderer.
+  tipp: Laut Quellen früh holen und mit fremden Agenten handeln.
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Du hast drei Agenten – diese Technologie verdoppelt ihren Wert.
+  quelle: true
+- name: Memoria II
+  art: EINHEITEN-AUFWERTUNG (FLAGGSCHIFF)
+  voraussetzung: 1× Grün, 1× Blau, 1× Gelb
+  kartentext: Kampf 5 (x2), Bewegung 2, Kapazität 6, Jägerabwehr 5 (x3).
+  bedeutung: Dein Flaggschiff wird deutlich stärker und schneller.
+  tipp: Nur, wenn das Flaggschiff wirklich kämpfen soll.
+  empfehlung: situativ
+  wann: Ab Runde 3
+  warum: Laut Statistik keine höhere Siegquote – nicht überbewerten.
+  quelle: true

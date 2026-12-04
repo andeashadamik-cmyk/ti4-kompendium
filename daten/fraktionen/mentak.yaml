@@ -1,0 +1,75 @@
+# Die Mentak-Koalition
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Mentak-Koalition
+herkunft: Grundspiel
+schwierigkeit: Schwer
+spielstil:
+- Piraterie
+- Hinterhalt
+eckdaten:
+  Heimat: Moll Primus
+  Massenprodukte: '2'
+  Start-Technologie: Sarween-Werkzeuge, Plasmabrenner
+  Quantensprung: The Table's Grace
+kurz_erklaert: >-
+  Die Mentak-Koalition sind Piraten. Du nimmst anderen Spielern Handelswaren ab, wenn sie handeln, und
+  deine Kreuzer und Zerstörer schießen schon vor dem eigentlichen Kampf. Du bist unbeliebt – nutze die
+  Drohung, statt ständig anzugreifen.
+heimat:
+  planeten:
+  - planet: Moll Primus
+    ressourcen: 4
+    einfluss: 1
+  hinweis: >-
+    Ein Planet mit guten Ressourcen; Einfluss musst du dir in der Nachbarschaft holen.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 7
+  Wirtschaft: 8
+  Diplomatie: 5
+  Expansion: 5
+  Verteidigung: 6
+  Spielende: 7
+  Fehlertoleranz: 5
+geschichte:
+  text: >-
+    Moll Primus war einst eine Strafkolonie der Lazax. Aus Gefangenen, Ausgestoßenen und Schmugglern wurde
+    nach dem Fall des Imperiums eine Koalition von Piraten. Die Mentak leben vom Überfall und vom Schutzgeld.
+    Gesetze anderer erkennen sie nicht an.
+  sicher: true
+  wiki: The_Mentak_Coalition
+fraktionstechnologien:
+- name: Bergungstechnik
+  englisch: Salvage Operations
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Rot
+  kartentext: >-
+    Nach jedem Raumkampf: +1 Handelsware; gewinnst du, darfst du ein zerstörtes Schiff gratis nachbauen.
+  bedeutung: Kämpfe lohnen sich immer ein bisschen.
+  tipp: Kleine Gefechte mit Kreuzern gegen einzelne Schiffe.
+  empfehlung: situativ
+  wann: Ab Runde 3, wenn du oft kämpfst
+  warum: Mentak lebt eher von Drohung als von Dauerkampf.
+- name: Datenduplikation
+  englisch: Mirror Computing
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 3× Gelb
+  kartentext: Jede ausgegebene Handelsware zählt als 2 Ressourcen oder 2 Einfluss.
+  bedeutung: Deine gestohlenen Handelswaren sind doppelt wert.
+  tipp: In 10-Punkte-Partien vorziehen – laut Quellen ein starker Schub.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Verdoppelt deine wichtigste Einnahmequelle.
+  quelle: true

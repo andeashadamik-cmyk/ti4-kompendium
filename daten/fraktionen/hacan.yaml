@@ -1,0 +1,87 @@
+# Die Emirate von Hacan
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Emirate von Hacan
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Handel
+- Wirtschaft
+eckdaten:
+  Heimat: Arretze · Hercant · Kamdorn
+  Massenprodukte: '6'
+  Start-Technologie: Antimassen-Deflektoren, Sarween-Werkzeuge
+  Quantensprung: Auto-Factories
+kurz_erklaert: >-
+  Die Emirate von Hacan sind Händler. Du bekommst mehr Handelswaren als alle anderen und kannst sie vielseitig
+  einsetzen. Kämpfe vermeidest du lieber: Du kaufst dir Frieden, Stimmen bei Abstimmungen und Hilfe von
+  anderen Spielern.
+heimat:
+  planeten:
+  - planet: Hercant
+    ressourcen: 1
+    einfluss: 1
+  - planet: Arretze
+    ressourcen: 2
+    einfluss: 0
+  - planet: Kamdorn
+    ressourcen: 0
+    einfluss: 1
+  hinweis: >-
+    Drei kleine Planeten mit zusammen nur 3/2 – dein Geld kommt aus dem Handel, nicht von zu Hause. Drei
+    Planeten sind schwer zu verteidigen.
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 5
+  Wirtschaft: 10
+  Diplomatie: 9
+  Expansion: 7
+  Verteidigung: 5
+  Spielende: 7
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Die löwenartigen Hacan leben auf drei Wüstenwelten, über die gewaltige wandernde Städte ziehen. Mächtige
+    Handelsfamilien bestimmen ihre Politik, und ihre Handelsflotten verbinden die ganze Galaxis. Im Krieg
+    gegen die Lazax kämpften die Hacan an der Seite von Sol. Heute sehen sie den Thron vor allem als das
+    größte Geschäft von allen.
+  sicher: true
+  wiki: The_Emirates_of_Hacan
+fraktionstechnologien:
+- name: Fertigungsbiome
+  englisch: Production Biomes
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Grün
+  kartentext: >-
+    AKTION: Erschöpfen und 1 Strategiemarker ausgeben: Du bekommst 4 Handelswaren, ein anderer Spieler
+    2.
+  bedeutung: Jede Runde 4 Handelswaren extra – und ein Geschenk für einen Partner.
+  tipp: Gib die 2 Handelswaren dem Spieler, mit dem du gerade verhandelst.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: >-
+    Verwandelt einen Strategiemarker in 4 Handelswaren – sehr gutes Verhältnis.
+- name: Quantennetzwerk
+  englisch: Quantum Datahub Node
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 3× Gelb
+  kartentext: >-
+    Am Ende der Strategiephase: 1 Strategiemarker ausgeben und einem Spieler 3 Handelswaren geben; dann
+    tauscht ihr eine Strategiekarte.
+  bedeutung: Du kannst dir die Strategiekarte kaufen, die du wirklich brauchst.
+  tipp: >-
+    Im Finale die Karte Imperium oder Politik zum richtigen Zeitpunkt holen.
+  empfehlung: situativ
+  wann: Spät, wenn eine bestimmte Strategiekarte über den Sieg entscheidet
+  warum: Drei gelbe Voraussetzungen sind teuer.

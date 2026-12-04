@@ -1,0 +1,76 @@
+# Die Purpurne Rebellion
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Purpurne Rebellion
+herkunft: Thunder's Edge
+schwierigkeit: Schwer
+spielstil:
+- Breaches
+- Überraschung
+- Kampf
+eckdaten:
+  Heimat: Ahk Creuxx (neben dem Plan)
+  Massenprodukte: '2'
+  Start-Technologie: 1 rote oder blaue ohne Voraussetzung
+  Quantensprung: Resonance Generator (ab Start)
+kurz_erklaert: >-
+  Die Purpurne Rebellion kommt aus einer anderen Dimension. Du öffnest Risse im Weltraum (Breaches) und
+  nutzt sie als eigenes Sprungnetz. Deine Flotten tauchen dort auf, wo andere nicht damit rechnen. Eine
+  anspruchsvolle Fraktion für erfahrene Spieler.
+heimat:
+  planeten:
+  - planet: Ahk Creuxx
+    ressourcen: 4
+    einfluss: 2
+  hinweis: >-
+    Liegt außerhalb des Spielplans; fremde Einheiten, die hineinkommen, werden zerstört.
+staerkeprofil:
+  Mobilität: 8.5
+  Kampfkraft: 8
+  Wirtschaft: 6
+  Diplomatie: 5
+  Expansion: 6.5
+  Verteidigung: 9
+  Spielende: 8.5
+  Fehlertoleranz: 5
+geschichte:
+  text: >-
+    Die Purpurne Rebellion kommt aus einer zerrissenen Wirklichkeit jenseits der bekannten Galaxis, die
+    nur über „die Sorge“ (The Sorrow) mit ihr verbunden ist. Ihre Schiffe springen durch Risse im Raum.
+    Was sie antreibt und wogegen genau sie rebellieren, erzählt die Geschichte auf ihrem Fraktionsbogen.
+  sicher: false
+  wiki: The_Crimson_Rebellion
+fraktionstechnologien:
+- name: Subatomic Splicer
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Gelb (Anzahl nicht belegt)
+  kartentext: >-
+    Wird eines deiner Schiffe zerstört, darfst du ein Schiff desselben Typs an einer Raumwerft in deinem
+    Heimatsystem bauen.
+  bedeutung: Verlorene Schiffe kommen zu Hause nach.
+  tipp: Gut für einen offensiven Spielstil mit vielen Kämpfen.
+  empfehlung: situativ
+  wann: Ab Runde 3
+  warum: Du musst den Nachbau trotzdem bezahlen.
+- name: Exile II
+  art: EINHEITEN-AUFWERTUNG (ZERSTÖRER)
+  voraussetzung: nicht belegt
+  kartentext: >-
+    Kampf 7, Jägerabwehr 6 (x3). Nach jedem Kampf bis zu 2 Systeme entfernt darfst du einen aktiven oder
+    inaktiven Breach legen.
+  bedeutung: Mehr Reichweite für dein Breach-Netz.
+  tipp: Zerstörer an Kampfzonen stellen – jeder Kampf baut dein Netz aus.
+  empfehlung: ja
+  wann: Runde 2
+  warum: Laut Quellen Teil des empfohlenen Technologiepfads.

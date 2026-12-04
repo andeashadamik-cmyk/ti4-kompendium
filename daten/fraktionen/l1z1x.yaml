@@ -1,0 +1,78 @@
+# Das L1Z1X-Gedankennetz
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das L1Z1X-Gedankennetz
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Schlachtschiffe
+- Invasion
+eckdaten:
+  Heimat: '[0.0.0]'
+  Massenprodukte: '2'
+  Start-Technologie: Neurostimulator, Plasmabrenner
+  Quantensprung: Fealty Uplink
+kurz_erklaert: >-
+  Das L1Z1X-Gedankennetz ist eine Maschinenarmee mit sehr starken Schlachtschiffen. Du eroberst Planeten,
+  indem deine Schlachtschiffe den Boden beschießen und deine Infanterie danach landet. Militärisch bist
+  du stark, hast aber wenig Einfluss und wenig Freunde am Tisch.
+heimat:
+  planeten:
+  - planet: '[0.0.0]'
+    ressourcen: 5
+    einfluss: 0
+  hinweis: >-
+    Höchster Ressourcenwert eines Heimatplaneten, aber kein Einfluss – Kommandomarker sind dein Engpass.
+staerkeprofil:
+  Mobilität: 4
+  Kampfkraft: 9
+  Wirtschaft: 6
+  Diplomatie: 3
+  Expansion: 6
+  Verteidigung: 8
+  Spielende: 7.5
+  Fehlertoleranz: 7.5
+geschichte:
+  text: >-
+    Als das Imperium fiel, flohen die letzten Lazax heimlich zu einer abgelegenen Welt. Dort verschmolzen
+    sie mit Maschinen und wurden zum L1Z1X-Gedankennetz – halb Lebewesen, halb Technik. Jahrtausende später
+    sind sie zurück. Sie wollen sich nehmen, was einst ihren Vorfahren gehörte: den Thron.
+  sicher: true
+  wiki: The_L1Z1X_Mindnet
+fraktionstechnologien:
+- name: Erbgedächtnis-Systeme
+  englisch: Inheritance Systems
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Gelb
+  kartentext: >-
+    Beim Forschen darfst du diese Karte erschöpfen und 2 Ressourcen zahlen, um alle Voraussetzungen zu
+    ignorieren.
+  bedeutung: Einmal pro Runde springst du direkt zu einer teuren Technologie.
+  tipp: Für Kriegssonne oder Licht/Wellen-Deflektor nutzen.
+  empfehlung: situativ
+  wann: Eher spät
+  warum: >-
+    Laut Quellen ist Super-Dreadnought II wichtiger; Erbgedächtnis lohnt sich erst später.
+  quelle: true
+- name: Super-Dreadnought II
+  art: EINHEITEN-AUFWERTUNG (SCHLACHTSCHIFF)
+  voraussetzung: 2× Blau, 1× Gelb
+  kartentext: >-
+    Kampf 4, Bewegung 2, Kapazität 2, Bombardement 4. Kann nicht durch „Direct Hit“ zerstört werden.
+  bedeutung: Deine Schlachtschiffe werden schneller und treffen besser.
+  tipp: Deine Hauptflotte – früh holen und Mecatol Rex angreifen.
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Laut Quellen die wichtigste L1Z1X-Technologie.
+  quelle: true

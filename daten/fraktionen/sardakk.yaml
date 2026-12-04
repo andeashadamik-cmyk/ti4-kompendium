@@ -1,0 +1,79 @@
+# Sardakk N'orr
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Sardakk N'orr
+herkunft: Grundspiel
+schwierigkeit: Mittel
+spielstil:
+- Reine kampfkraft
+eckdaten:
+  Heimat: Tren'lak · Quinarra
+  Massenprodukte: '3'
+  Start-Technologie: keine
+  Quantensprung: N'orr Supremacy
+kurz_erklaert: >-
+  Die Sardakk N’orr sind Insektenkrieger: Alle deine Einheiten treffen im Kampf leichter als die der anderen.
+  Du bist stark im Angriff, hast aber keine besondere Wirtschaft. Kämpfe nur, wenn der Sieg dir Punkte
+  oder Planeten bringt.
+heimat:
+  planeten:
+  - planet: Tren'lak
+    ressourcen: 1
+    einfluss: 0
+  - planet: Quinarra
+    ressourcen: 3
+    einfluss: 1
+    wert_pruefen: true
+  hinweis: Zusammen 4/1 – du bist auf schnelle Eroberungen angewiesen.
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 10
+  Wirtschaft: 4
+  Diplomatie: 4
+  Expansion: 6
+  Verteidigung: 7
+  Spielende: 7.5
+  Fehlertoleranz: 6
+geschichte:
+  text: >-
+    Die N’orr sind ein insektenartiges Kriegervolk, aufgebaut wie ein Schwarm mit strengen Kasten. Im
+    alten Imperium gehörten sie zu den Großen Rassen im Galaktischen Rat. Für die N’orr zählt nur Stärke.
+    Wer den Thron will, muss ihn sich in ihren Augen im Kampf verdienen.
+  sicher: true
+  wiki: Sardakk_N%27orr
+fraktionstechnologien:
+- name: Walküren-Partikelfeld
+  englisch: Valkyrie Particle Weave
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Rot
+  kartentext: >-
+    Erzielt dein Gegner im Bodenkampf mindestens 1 Treffer, erzielst du 1 zusätzlichen.
+  bedeutung: Bodenkämpfe werden für dich sicherer.
+  tipp: Für Invasionen auf stark verteidigte Planeten.
+  empfehlung: situativ
+  wann: Wenn du viele Bodenkämpfe planst
+  warum: Gut, aber kein Muss.
+- name: Exotrireme II
+  art: EINHEITEN-AUFWERTUNG (SCHLACHTSCHIFF)
+  voraussetzung: 2× Blau, 1× Gelb
+  kartentext: >-
+    Bewegung 2, Bombardement 4 (x2). Nach einer Raumkampfrunde darfst du sie zerstören, um bis zu 2 Schiffe
+    im System zu zerstören.
+  bedeutung: Schlachtschiffe, die sich für den Sieg opfern können.
+  tipp: Opfer nur gegen wertvolle Schiffe (z. B. Flaggschiffe).
+  empfehlung: nein
+  wann: Eher nicht
+  warum: >-
+    Laut Quellen besser Jäger und Träger II – der +1-Bonus bringt mit vielen Würfeln mehr.
+  quelle: true

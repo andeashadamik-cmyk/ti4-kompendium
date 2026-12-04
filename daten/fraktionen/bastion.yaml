@@ -1,0 +1,79 @@
+# Die Letzte Bastion
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Letzte Bastion
+herkunft: Thunder's Edge
+schwierigkeit: Leicht
+spielstil:
+- Galvanisieren
+- Befreiung
+eckdaten:
+  Heimat: Ordinian · Revelation
+  Massenprodukte: '1'
+  Start-Technologie: 1 blaue oder gelbe ohne Voraussetzung
+  Quantensprung: The Icon
+kurz_erklaert: >-
+  Die Letzte Bastion ist eine Maschinenzivilisation. Du kannst Einheiten galvanisieren, sie halten dadurch
+  mehr aus. Du spielst geduldig und zäh; dein Flaggschiff wird stärker, je mehr Planeten außerhalb deiner
+  Heimat du hältst.
+heimat:
+  planeten:
+  - planet: Ordinian
+    ressourcen: 0
+    einfluss: 0
+  - planet: Revelation (Raumstation)
+    ressourcen: 1
+    einfluss: 2
+  hinweis: >-
+    Sehr schwache Werte (1/2). Ordinian ist aber ein legendärer Planet: Beim Passen ziehst du eine Aktionskarte
+    und bekommst einen Kommandomarker.
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 7.5
+  Wirtschaft: 5
+  Diplomatie: 5
+  Expansion: 6.5
+  Verteidigung: 7
+  Spielende: 7
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Die Letzte Bastion sind die Überlebenden der Welt Ordinian. Unterstützt von alten Maschinenintelligenzen
+    haben sie sich ihre Heimat zurückerkämpft. Ihr Banner ist der Phönix: Wer mit ihnen kämpft, wird von
+    ihrem Mut angesteckt – und kehrt stärker aus der Schlacht zurück.
+  sicher: false
+  wiki: Last_Bastion
+fraktionstechnologien:
+- name: Proxima Targeting VI
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Rot (Anzahl nicht belegt)
+  kartentext: >-
+    Für jede galvanisierte Einheit hebt sie 1 Bombardement-Treffer gegen deine Bodentruppen auf. Zu Beginn
+    eines Bodenkampfs darfst du Bombardement 8 (x3) gegen Gegner werfen – dann aber auch gegen dich.
+  bedeutung: Schutz vor Bombardement und ein riskanter Zusatzangriff.
+  tipp: >-
+    Den Zusatzangriff nur nutzen, wenn du mehr Infanterie hast als der Gegner.
+  empfehlung: situativ
+  wann: Wenn L1Z1X oder Muaat am Tisch sind
+  warum: Laut Statistik oft gewählt; am wertvollsten gegen Bombardement.
+- name: 4X41C „Helios“ V2
+  englisch: 4X41C "Helios" V2
+  art: EINHEITEN-AUFWERTUNG (RAUMWERFT)
+  voraussetzung: nicht belegt
+  kartentext: PRODUKTION = Ressourcen des Planeten +4; Ressourcen des Planeten +2.
+  bedeutung: Deine Raumwerften machen Planeten wertvoller.
+  tipp: Auf Planeten mit hohen Ressourcen bauen.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Mehr Ressourcen und mehr Produktion zugleich.

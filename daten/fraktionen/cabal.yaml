@@ -1,0 +1,75 @@
+# Die Vuil'Raith-Kabale
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Vuil'Raith-Kabale
+herkunft: Prophezeiung der Könige
+schwierigkeit: Schwer
+spielstil:
+- Einheiten fressen
+- Gravitationsrisse
+eckdaten:
+  Heimat: Acheron
+  Massenprodukte: '2'
+  Start-Technologie: Self-Assembly Routines
+  Quantensprung: Al'Raith Ix Ianovar
+kurz_erklaert: >-
+  Die Vuil’Raith-Kabale verschlingt ihre Gegner. Zerstörte Schiffe anderer Spieler kannst du gefangen
+  nehmen und später selbst einsetzen. Deine Raumwerften sind Risse im Weltraum. Kämpfe lohnen sich für
+  dich – aber greif nicht wahllos an.
+heimat:
+  planeten:
+  - planet: Acheron
+    ressourcen: 4
+    einfluss: 0
+  hinweis: >-
+    Ressourcen ja, Einfluss nein – du musst dir Einfluss in der Nachbarschaft holen.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 8
+  Wirtschaft: 6
+  Diplomatie: 3
+  Expansion: 6
+  Verteidigung: 7
+  Spielende: 8
+  Fehlertoleranz: 5
+geschichte:
+  text: >-
+    Die Vuil’Raith-Kabale ist ein Kult fremdartiger Wesen, die durch Risse im Raum in die Galaxis eindringen.
+    Sie verschlingen Schiffe und Lebewesen und machen sich zunutze, was sie gefangen haben. Für die anderen
+    Völker sind sie ein Albtraum aus der Leere.
+  sicher: false
+  wiki: The_Vuil%27Raith_Cabal
+fraktionstechnologien:
+- name: Vortex
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Rot
+  kartentext: >-
+    AKTION: Erschöpfen – wähle eine fremde Einheit (kein Gebäude) neben deiner Raumwerft und nimm 1 Einheit
+    dieses Typs aus dem Vorrat des Spielers gefangen.
+  bedeutung: Jede Runde eine kostenlose Gefangene.
+  tipp: >-
+    Fange Schlachtschiffe oder Kriegssonnen – die kannst du später gratis bauen.
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Günstig und passt direkt zu Amalgamation.
+- name: Dimensional Tear II
+  art: EINHEITEN-AUFWERTUNG (RAUMWERFT)
+  voraussetzung: 2× Gelb
+  kartentext: PRODUKTION 7; bis zu 12 Jäger zählen nicht gegen Kapazität.
+  bedeutung: Mehr Produktion und große Jägerschirme.
+  tipp: Nur, wenn deine Werften wirklich bedroht sind.
+  empfehlung: nein
+  wann: Eher nicht
+  warum: >-
+    Laut Spielern meist verzichtbar – dein Kommandant gibt schon Zusatzproduktion.

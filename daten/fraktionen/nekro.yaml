@@ -1,0 +1,66 @@
+# Das Nekro-Virus
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das Nekro-Virus
+herkunft: Grundspiel
+schwierigkeit: Schwer
+spielstil:
+- Technologie-raub
+- Kampf
+eckdaten:
+  Heimat: Mordai II
+  Massenprodukte: '3'
+  Start-Technologie: Dacxive-Animatoren, Valefar X & Y
+  Quantensprung: Valefar Assimilator Z
+kurz_erklaert: >-
+  Das Nekro-Virus erforscht keine Technologien wie die anderen. Stattdessen stiehlst du sie im Kampf und
+  übernimmst Fähigkeiten anderer Fraktionen. Du brauchst also Kämpfe – aber wer zu oft angreift, hat schnell
+  den ganzen Tisch gegen sich.
+heimat:
+  planeten:
+  - planet: Mordai II
+    ressourcen: 4
+    einfluss: 0
+  hinweis: >-
+    Ressourcen ja, Einfluss nein. Da Nekro nicht forscht, fließen die Ressourcen vor allem in Schiffe.
+staerkeprofil:
+  Mobilität: 4
+  Kampfkraft: 8
+  Wirtschaft: 6
+  Diplomatie: 3.5
+  Expansion: 6
+  Verteidigung: 6
+  Spielende: 7
+  Fehlertoleranz: 4
+geschichte:
+  text: >-
+    Das Nekro-Virus ist eine künstliche Intelligenz, die sich in Maschinen und Lebewesen einnistet. Seine
+    Heimat Mordai II hat es bis auf das Gerippe ausgebeutet. Es hat ein Ziel: alles organische Leben auszulöschen
+    und dabei jede fremde Technologie in sich aufzunehmen.
+  sicher: true
+  wiki: The_Nekro_Virus
+fraktionstechnologien:
+- name: Valefar-Assimilator X & Y
+  englisch: Valefar Assimilator X / Y
+  art: FRAKTIONSTECHNOLOGIE (START)
+  voraussetzung: keine
+  kartentext: >-
+    Wenn du über deine Fähigkeiten eine fremde Technologie bekommen würdest, darfst du stattdessen einen
+    Marker auf eine Fraktionstechnologie dieses Spielers legen. Diese Karte bekommt dann deren Text.
+  bedeutung: Du kopierst die stärksten Fraktionstechnologien anderer.
+  tipp: >-
+    Kopiere früh Technologien wie Datenduplikation (Mentak) oder Fertigungsbiome (Hacan).
+  empfehlung: ja
+  wann: Ab Spielbeginn
+  warum: Du startest damit – entscheidend ist, wen du kopierst.

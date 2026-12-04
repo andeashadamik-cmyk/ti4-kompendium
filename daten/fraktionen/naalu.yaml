@@ -1,0 +1,79 @@
+# Das Naalu-Kollektiv
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das Naalu-Kollektiv
+herkunft: Grundspiel
+schwierigkeit: Mittel
+spielstil:
+- Initiative
+- Jäger
+- Spielende-kontrolle
+eckdaten:
+  Heimat: Maaluuk · Druaa
+  Massenprodukte: '3'
+  Start-Technologie: Neurostimulator, Sarween-Werkzeuge
+  Quantensprung: Mindsieve
+kurz_erklaert: >-
+  Das Naalu-Kollektiv ist schnell und vorausschauend. Du bist in jeder Runde als Erster am Zug und hast
+  besonders starke Jäger. Bevor ein Gegner dich angreift, kannst du mit deiner Flotte ausweichen. Achte
+  darauf, genug Schiffe zu bauen.
+heimat:
+  planeten:
+  - planet: Maaluuk
+    ressourcen: 0
+    einfluss: 2
+  - planet: Druaa
+    ressourcen: 3
+    einfluss: 1
+  hinweis: >-
+    Ausgeglichen mit 3/3 – genug für Technologie und Kommandomarker in Runde 1.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 7
+  Wirtschaft: 5
+  Diplomatie: 7
+  Expansion: 6
+  Verteidigung: 8.5
+  Spielende: 8.5
+  Fehlertoleranz: 7
+geschichte:
+  text: >-
+    Die schlangenartigen Naalu sind Telepathen und sehen Ereignisse voraus, bevor sie geschehen. Von ihren
+    Welten Druaa und Maaluuk aus lenken sie ein Kollektiv, in dem auch das geflügelte Volk der Miashan
+    dienen muss. Die Naalu sind fast immer einen Schritt voraus – und wissen es.
+  sicher: true
+  wiki: The_Naalu_Collective
+fraktionstechnologien:
+- name: Neurogleve
+  englisch: Neuroglaive
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 3× Grün
+  kartentext: >-
+    Aktiviert ein anderer Spieler ein System mit deinen Schiffen, verliert er 1 Marker aus seinem Flottenpool.
+  bedeutung: Wer dich angreift, verliert Flottenkapazität.
+  tipp: Gut als Abschreckung, wenn ein Nachbar ständig angreift.
+  empfehlung: situativ
+  wann: Nur gegen aggressive Nachbarn
+  warum: Laut Quellen nur situativ nützlich.
+  quelle: true
+- name: Hybrid Crystal Fighter II
+  art: EINHEITEN-AUFWERTUNG (JÄGER)
+  voraussetzung: 1× Grün, 1× Blau
+  kartentext: >-
+    Kampf 7, Bewegung 2, fliegt ohne Transport. Überzählige Jäger zählen als halbes Schiff im Flottenpool.
+  bedeutung: Deine Jäger werden eine eigenständige Flotte.
+  tipp: Deine Hauptflotte – früh holen.
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Die Naalu-Flotte baut auf Jägern auf.

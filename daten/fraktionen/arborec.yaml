@@ -1,0 +1,86 @@
+# Das Arborec
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das Arborec
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Infanterie
+- Produktion überall
+eckdaten:
+  Heimat: Nestphar
+  Massenprodukte: '3'
+  Start-Technologie: Magen-Abwehrschirm
+  Quantensprung: Psychospore
+kurz_erklaert: >-
+  Das Arborec sind pflanzenartige Wesen. Ihre Infanterie kann selbst Einheiten bauen – du brauchst dafür
+  nicht unbedingt eine Raumwerft. Du breitest dich langsam, aber stetig aus und hältst Planeten mit vielen
+  Bodentruppen. Große Raumschlachten sind nicht deine Stärke; deine Punkte holst du über Planeten und
+  Aufträge.
+heimat:
+  planeten:
+  - planet: Nestphar
+    ressourcen: 3
+    einfluss: 2
+  hinweis: >-
+    Ordentliche Ressourcen, wenig Einfluss – Kommandomarker holst du dir eher über Führungsstärke.
+staerkeprofil:
+  Mobilität: 3
+  Kampfkraft: 6
+  Wirtschaft: 5
+  Diplomatie: 5
+  Expansion: 6.5
+  Verteidigung: 8.5
+  Spielende: 7
+  Fehlertoleranz: 6
+geschichte:
+  text: >-
+    Die Arborec sind pilzartige Lebewesen von der Sporenwelt Nestphar. Sie leben in Symbiose und sind
+    über ein gemeinsames Bewusstsein verbunden, die „Symphonie“. Lange galten sie als friedlich und in
+    sich gekehrt. Doch etwas hat diese Symphonie gestört – seitdem wuchern die Arborec aggressiv über
+    jeden Planeten, den sie erreichen.
+  sicher: true
+  wiki: The_Arborec
+fraktionstechnologien:
+- name: Bioplasmose
+  englisch: Bioplasmosis
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Grün
+  kartentext: >-
+    Am Ende der Statusphase darfst du beliebig viele Infanterie von deinen Planeten entfernen und auf
+    eigene Planeten im selben oder einem angrenzenden System setzen.
+  bedeutung: >-
+    Deine Infanterie verschiebt sich jede Runde kostenlos an die Front – ohne Träger.
+  tipp: >-
+    Setze die Infanterie aus Mitosis zuerst ab und schiebe sie dann mit Bioplasmose an die Grenze.
+  empfehlung: ja
+  wann: >-
+    Runde 2–3, sobald du zwei grüne Technologien oder eine grüne Spezialisierung hast
+  warum: >-
+    Spart Träger und Kommandomarker – Arborec braucht viel Infanterie an der richtigen Stelle.
+  quelle: true
+- name: Letani Warrior II
+  art: EINHEITEN-AUFWERTUNG (INFANTERIE)
+  voraussetzung: 2× Grün
+  kartentext: >-
+    Kampf 7, PRODUKTION 2. Wird die Einheit zerstört, würfelst du: bei 6+ kehrt sie in der nächsten Runde
+    auf deinen Heimatplaneten zurück.
+  bedeutung: Jede Infanterie produziert 2 statt 1 Einheit und kämpft etwas besser.
+  tipp: >-
+    Nur sinnvoll, wenn deine Produktion wirklich an Infanterie hängt – sonst lieber Bioplasmose.
+  empfehlung: nein
+  wann: Eher spät oder gar nicht
+  warum: >-
+    Laut Quellen verzichtbar; Bioplasmose bringt mehr für den gleichen Weg.
+  quelle: true

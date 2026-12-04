@@ -1,0 +1,86 @@
+# Die Keleres des Rates
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Keleres des Rates
+herkunft: Codex / Thunder's Edge
+schwierigkeit: Mittel
+spielstil:
+- Wirtschaft
+- Mecatol
+- Flexibel
+eckdaten:
+  Heimat: je nach Tribunii-Wahl
+  Massenprodukte: '2'
+  Start-Technologie: 2 Nicht-Fraktions-Technologien anderer Spieler
+  Quantensprung: I.I.H.Q. Modernization
+kurz_erklaert: >-
+  Die Keleres des Rates sind eine besondere Fraktion: Beim Aufbau übernimmst du das Heimatsystem einer
+  nicht gespielten Fraktion (Argent, Mentak oder Xxcha). Du bist stark in Politik und Handel. Deine Wahl
+  beim Aufbau bestimmt deinen Spielstil.
+heimat:
+  planeten:
+  - planet: Moll Primus (Mentak-Heimat)
+    ressourcen: 4
+    einfluss: 1
+  - planet: oder Archon Ren / Archon Tau (Xxcha-Heimat)
+    ressourcen: 3
+    einfluss: 4
+  - planet: oder Valk / Avar / Ylir (Argent-Heimat)
+    ressourcen: 3
+    einfluss: 3
+  hinweis: >-
+    Hängt von deiner Wahl beim Aufbau ab (Tribunii). Die Mentak-Heimat gilt als beste Wahl – ein Planet,
+    die meisten Ressourcen.
+  summe_zeigen: false
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 6
+  Wirtschaft: 8.5
+  Diplomatie: 7
+  Expansion: 6
+  Verteidigung: 6.5
+  Spielende: 7
+  Fehlertoleranz: 7.5
+geschichte:
+  text: >-
+    Als die Galaxis wieder ins Chaos zu stürzen drohte, schuf der Galaktische Rat auf Mecatol Rex eine
+    eigene Streitmacht: die Keleres. Sie besteht aus Gesandten der Mentak, der Xxcha und des Argent-Flugs,
+    den sogenannten Tribunii. Die Keleres sollen Ordnung schaffen – im Namen des Rates und notfalls mit
+    Gewalt.
+  sicher: true
+  wiki: The_Council_Keleres
+fraktionstechnologien:
+- name: Agency Supply Network
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Gelb (Anzahl nicht belegt)
+  kartentext: >-
+    Thunder's-Edge-Version: Einmal pro Aktion, wenn du die PRODUKTION einer Einheit nutzt, darfst du die
+    PRODUKTION einer anderen Einheit in einem beliebigen System nutzen.
+  bedeutung: Du baust in zwei Systemen gleichzeitig.
+  tipp: Lohnt sich ab zwei Raumwerften.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Laut Spielern die stärkere der beiden Technologien.
+  quelle: true
+- name: Executive Order
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: nicht belegt
+  kartentext: >-
+    AKTION: Erschöpfen und die oberste oder unterste Agenda-Karte ziehen; alle stimmen sofort darüber
+    ab, als wärst du Sprecher. Du darfst Handelswaren und Ressourcen als Stimmen nutzen.
+  bedeutung: Du erzwingst eine zusätzliche Abstimmung.
+  tipp: Wenn ein Gesetz dir direkt Punkte oder Vorteile bringt.
+  empfehlung: situativ
+  wann: Ab Runde 3
+  warum: Stark in Politik-Partien, sonst schwer planbar.

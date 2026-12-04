@@ -1,0 +1,380 @@
+{
+ "Antimassen-Deflektoren": [
+  "Blau",
+  "keine",
+  "Der Einstieg in den blauen Pfad – und Schutz vor PVS. Deine Schiffe dürfen in und durch Asteroidenfelder fliegen. Gegnerische Weltraumkanonen bekommen −1 auf ihre Würfe gegen deine Einheiten.",
+  "Allgemeine Technologie"
+ ],
+ "Antimass Deflectors": [
+  "Blau",
+  "keine",
+  "Der Einstieg in den blauen Pfad – und Schutz vor PVS. Deine Schiffe dürfen in und durch Asteroidenfelder fliegen. Gegnerische Weltraumkanonen bekommen −1 auf ihre Würfe gegen deine Einheiten.",
+  "Allgemeine Technologie"
+ ],
+ "Gravitationsantrieb": [
+  "Blau",
+  "1× Blau",
+  "Mehr Reichweite für dein wichtigstes Schiff. Nachdem du ein System aktiviert hast: +1 Bewegung für 1 deiner Schiffe in dieser Taktikaktion.",
+  "Allgemeine Technologie"
+ ],
+ "Gravity Drive": [
+  "Blau",
+  "1× Blau",
+  "Mehr Reichweite für dein wichtigstes Schiff. Nachdem du ein System aktiviert hast: +1 Bewegung für 1 deiner Schiffe in dieser Taktikaktion.",
+  "Allgemeine Technologie"
+ ],
+ "Flottenlogistik": [
+  "Blau",
+  "2× Blau",
+  "Zwei Züge auf einmal: erobern und sichern, oder bewegen und angreifen. In jedem deiner Züge der Aktionsphase darfst du 2 Aktionen statt 1 ausführen.",
+  "Allgemeine Technologie"
+ ],
+ "Fleet Logistics": [
+  "Blau",
+  "2× Blau",
+  "Zwei Züge auf einmal: erobern und sichern, oder bewegen und angreifen. In jedem deiner Züge der Aktionsphase darfst du 2 Aktionen statt 1 ausführen.",
+  "Allgemeine Technologie"
+ ],
+ "Licht/Wellen-Deflektor": [
+  "Blau",
+  "3× Blau",
+  "Blockaden spielen keine Rolle mehr. Deine Schiffe dürfen durch Systeme mit fremden Schiffen fliegen.",
+  "Allgemeine Technologie"
+ ],
+ "Light/Wave Deflector": [
+  "Blau",
+  "3× Blau",
+  "Blockaden spielen keine Rolle mehr. Deine Schiffe dürfen durch Systeme mit fremden Schiffen fliegen.",
+  "Allgemeine Technologie"
+ ],
+ "Sling Relay": [
+  "Blau",
+  "1× Blau",
+  "Ein zusätzlicher Bauzug pro Runde, ohne Kommandomarker – und ein guter Abwartezug. AKTION: Erschöpfen, um 1 Schiff in einem System mit deiner Raumwerft zu bauen.",
+  "Allgemeine Technologie"
+ ],
+ "Dark Energy Tap": [
+  "Blau",
+  "keine",
+  "Mehr Erkundung und sichere Rückzüge. Nach einer Taktikaktion in einem System mit Erkundungsmarker (Wilder Raum) mit deinen Schiffen: erkunde ihn. Deine Schiffe dürfen sich in angrenzende leere Systeme zurückziehen.",
+  "Allgemeine Technologie"
+ ],
+ "Neurostimulator": [
+  "Grün",
+  "keine",
+  "Mehr Aktionskarten über das ganze Spiel. In der Statusphase ziehst du 2 Aktionskarten statt 1.",
+  "Allgemeine Technologie"
+ ],
+ "Neural Motivator": [
+  "Grün",
+  "keine",
+  "Mehr Aktionskarten über das ganze Spiel. In der Statusphase ziehst du 2 Aktionskarten statt 1.",
+  "Allgemeine Technologie"
+ ],
+ "Dacxive-Animatoren": [
+  "Grün",
+  "1× Grün",
+  "Eroberte Planeten sind sofort besser verteidigt. Nachdem du einen Bodenkampf gewonnen hast, darfst du 1 Infanterie aus deinem Vorrat auf diesen Planeten setzen.",
+  "Allgemeine Technologie"
+ ],
+ "Dacxive Animators": [
+  "Grün",
+  "1× Grün",
+  "Eroberte Planeten sind sofort besser verteidigt. Nachdem du einen Bodenkampf gewonnen hast, darfst du 1 Infanterie aus deinem Vorrat auf diesen Planeten setzen.",
+  "Allgemeine Technologie"
+ ],
+ "Hypermetabolismus": [
+  "Grün",
+  "2× Grün",
+  "Jede Runde ein Kommandomarker mehr. In der Statusphase bekommst du 3 Kommandomarker statt 2.",
+  "Allgemeine Technologie"
+ ],
+ "Hyper Metabolism": [
+  "Grün",
+  "2× Grün",
+  "Jede Runde ein Kommandomarker mehr. In der Statusphase bekommst du 3 Kommandomarker statt 2.",
+  "Allgemeine Technologie"
+ ],
+ "Bakterieller Kampfstoff X-89 ΩΩ": [
+  "Grün",
+  "3× Grün",
+  "Invasionen werden fast unaufhaltsam. Verdopple die Treffer aus BOMBARDEMENT und Bodenkampf deiner Einheiten. Jeder Planet, gegen den du Bombardement einsetzt, wird erschöpft.",
+  "Allgemeine Technologie"
+ ],
+ "X-89 Bacterial Weapon ΩΩ": [
+  "Grün",
+  "3× Grün",
+  "Invasionen werden fast unaufhaltsam. Verdopple die Treffer aus BOMBARDEMENT und Bodenkampf deiner Einheiten. Jeder Planet, gegen den du Bombardement einsetzt, wird erschöpft.",
+  "Allgemeine Technologie"
+ ],
+ "Bakterieller Kampfstoff X-89": [
+  "Grün",
+  "3× Grün",
+  "Invasionen werden fast unaufhaltsam. Verdopple die Treffer aus BOMBARDEMENT und Bodenkampf deiner Einheiten. Jeder Planet, gegen den du Bombardement einsetzt, wird erschöpft.",
+  "Allgemeine Technologie"
+ ],
+ "X-89 Bacterial Weapon": [
+  "Grün",
+  "3× Grün",
+  "Invasionen werden fast unaufhaltsam. Verdopple die Treffer aus BOMBARDEMENT und Bodenkampf deiner Einheiten. Jeder Planet, gegen den du Bombardement einsetzt, wird erschöpft.",
+  "Allgemeine Technologie"
+ ],
+ "Bio-Stims": [
+  "Grün",
+  "1× Grün",
+  "Ein Planet oder eine Technologie wird zweimal pro Runde nutzbar. Am Ende deines Zuges erschöpfen: Mache 1 Planeten mit Technologie-Spezialisierung oder 1 andere Technologie bereit.",
+  "Allgemeine Technologie"
+ ],
+ "Psychoarchäologie": [
+  "Grün",
+  "keine",
+  "Spezialisierungen werden nie verbraucht und bringen Geld. Spezialisierungen deiner Planeten zählen auch, wenn die Planeten erschöpft sind. Aktionsphase: Planet mit Spezialisierung erschöpfen = 1 Handelsware.",
+  "Allgemeine Technologie"
+ ],
+ "Psychoarchaeology": [
+  "Grün",
+  "keine",
+  "Spezialisierungen werden nie verbraucht und bringen Geld. Spezialisierungen deiner Planeten zählen auch, wenn die Planeten erschöpft sind. Aktionsphase: Planet mit Spezialisierung erschöpfen = 1 Handelsware.",
+  "Allgemeine Technologie"
+ ],
+ "Sarween-Werkzeuge": [
+  "Gelb",
+  "keine",
+  "Jede Produktion 1 Ressource billiger. Wenn deine Einheiten produzieren, sinken die Gesamtkosten um 1.",
+  "Allgemeine Technologie"
+ ],
+ "Sarween Tools": [
+  "Gelb",
+  "keine",
+  "Jede Produktion 1 Ressource billiger. Wenn deine Einheiten produzieren, sinken die Gesamtkosten um 1.",
+  "Allgemeine Technologie"
+ ],
+ "Graviton-Lasersystem": [
+  "Gelb",
+  "1× Gelb",
+  "Deine PVS treffen die teuren Schiffe statt Jäger. Bevor deine Einheiten WELTRAUMKANONE einsetzen, darfst du diese Karte erschöpfen: Treffer müssen Nicht-Jäger-Schiffen zugewiesen werden.",
+  "Allgemeine Technologie"
+ ],
+ "Graviton Laser System": [
+  "Gelb",
+  "1× Gelb",
+  "Deine PVS treffen die teuren Schiffe statt Jäger. Bevor deine Einheiten WELTRAUMKANONE einsetzen, darfst du diese Karte erschöpfen: Treffer müssen Nicht-Jäger-Schiffen zugewiesen werden.",
+  "Allgemeine Technologie"
+ ],
+ "Transit-Dioden": [
+  "Gelb",
+  "2× Gelb",
+  "Bodentruppen springen ohne Träger an jede Stelle. AKTION: Erschöpfen, um bis zu 4 deiner Bodentruppen auf eigene Planeten umzusetzen.",
+  "Allgemeine Technologie"
+ ],
+ "Transit Diodes": [
+  "Gelb",
+  "2× Gelb",
+  "Bodentruppen springen ohne Träger an jede Stelle. AKTION: Erschöpfen, um bis zu 4 deiner Bodentruppen auf eigene Planeten umzusetzen.",
+  "Allgemeine Technologie"
+ ],
+ "Integrierte Wirtschaft": [
+  "Gelb",
+  "3× Gelb",
+  "Jeder eroberte Planet wird sofort ein kleiner Bauplatz. Nachdem du einen Planeten erobert hast: Baue dort Einheiten im Wert bis zu seinen Ressourcen.",
+  "Allgemeine Technologie"
+ ],
+ "Integrated Economy": [
+  "Gelb",
+  "3× Gelb",
+  "Jeder eroberte Planet wird sofort ein kleiner Bauplatz. Nachdem du einen Planeten erobert hast: Baue dort Einheiten im Wert bis zu seinen Ressourcen.",
+  "Allgemeine Technologie"
+ ],
+ "Scanlink Drone Network": [
+  "Gelb",
+  "keine",
+  "Mehr Erkundung: Fragmente, Anhänge, Handelswaren. Wenn du ein System aktivierst, darfst du 1 Planet darin mit deinen Einheiten erkunden.",
+  "Allgemeine Technologie"
+ ],
+ "Predictive Intelligence": [
+  "Gelb",
+  "1× Gelb",
+  "Flexibel bei Kommandomarkern und stärker bei Abstimmungen. Am Ende deines Zuges erschöpfen, um deine Kommandomarker neu zu verteilen. Beim Abstimmen darfst du 3 zusätzliche Stimmen abgeben; verliert deine Wahl, wird die Karte erschöpft.",
+  "Allgemeine Technologie"
+ ],
+ "Plasmabrenner": [
+  "Rot",
+  "keine",
+  "Ein Extrawürfel bei Bombardement und PVS. Wenn deine Einheiten BOMBARDEMENT oder WELTRAUMKANONE nutzen, würfelt eine davon 1 zusätzlichen Würfel.",
+  "Allgemeine Technologie"
+ ],
+ "Plasma Scoring": [
+  "Rot",
+  "keine",
+  "Ein Extrawürfel bei Bombardement und PVS. Wenn deine Einheiten BOMBARDEMENT oder WELTRAUMKANONE nutzen, würfelt eine davon 1 zusätzlichen Würfel.",
+  "Allgemeine Technologie"
+ ],
+ "Magen-Abwehrschirm ΩΩ": [
+  "Rot",
+  "1× Rot",
+  "Planeten mit PVS oder Raumwerft werden zur Festung. Aktiviert ein Spieler ein System mit deinen Gebäuden, setzt du zu jedem Gebäude 1 Infanterie. Zu Beginn eines Bodenkampfs auf einem Planeten mit deinem Gebäude: 1 Treffer gegen gegnerische Bodentruppen.",
+  "Allgemeine Technologie"
+ ],
+ "Magen Defense Grid ΩΩ": [
+  "Rot",
+  "1× Rot",
+  "Planeten mit PVS oder Raumwerft werden zur Festung. Aktiviert ein Spieler ein System mit deinen Gebäuden, setzt du zu jedem Gebäude 1 Infanterie. Zu Beginn eines Bodenkampfs auf einem Planeten mit deinem Gebäude: 1 Treffer gegen gegnerische Bodentruppen.",
+  "Allgemeine Technologie"
+ ],
+ "Magen-Abwehrschirm": [
+  "Rot",
+  "1× Rot",
+  "Planeten mit PVS oder Raumwerft werden zur Festung. Aktiviert ein Spieler ein System mit deinen Gebäuden, setzt du zu jedem Gebäude 1 Infanterie. Zu Beginn eines Bodenkampfs auf einem Planeten mit deinem Gebäude: 1 Treffer gegen gegnerische Bodentruppen.",
+  "Allgemeine Technologie"
+ ],
+ "Magen Defense Grid": [
+  "Rot",
+  "1× Rot",
+  "Planeten mit PVS oder Raumwerft werden zur Festung. Aktiviert ein Spieler ein System mit deinen Gebäuden, setzt du zu jedem Gebäude 1 Infanterie. Zu Beginn eines Bodenkampfs auf einem Planeten mit deinem Gebäude: 1 Treffer gegen gegnerische Bodentruppen.",
+  "Allgemeine Technologie"
+ ],
+ "Duranium-Panzerung": [
+  "Rot",
+  "2× Rot",
+  "Beschädigte Schiffe heilen sich im Kampf. In jeder Kampfrunde, nachdem du Treffer zugewiesen hast: Repariere 1 beschädigte Einheit, die in dieser Runde keine Schadensresistenz genutzt hat.",
+  "Allgemeine Technologie"
+ ],
+ "Duranium Armor": [
+  "Rot",
+  "2× Rot",
+  "Beschädigte Schiffe heilen sich im Kampf. In jeder Kampfrunde, nachdem du Treffer zugewiesen hast: Repariere 1 beschädigte Einheit, die in dieser Runde keine Schadensresistenz genutzt hat.",
+  "Allgemeine Technologie"
+ ],
+ "Sturmkanone": [
+  "Rot",
+  "3× Rot",
+  "Ein garantierter Verlust für den Gegner vor dem ersten Würfel. Zu Beginn eines Raumkampfs in einem System mit 3 oder mehr deiner Nicht-Jäger-Schiffe: Der Gegner zerstört 1 Nicht-Jäger-Schiff.",
+  "Allgemeine Technologie"
+ ],
+ "Assault Cannon": [
+  "Rot",
+  "3× Rot",
+  "Ein garantierter Verlust für den Gegner vor dem ersten Würfel. Zu Beginn eines Raumkampfs in einem System mit 3 oder mehr deiner Nicht-Jäger-Schiffe: Der Gegner zerstört 1 Nicht-Jäger-Schiff.",
+  "Allgemeine Technologie"
+ ],
+ "AI Development Algorithm": [
+  "Rot",
+  "keine",
+  "Abkürzung zu Aufwertungen und günstigere Produktion. Beim Erforschen einer Einheiten-Aufwertung erschöpfen, um 1 Voraussetzung zu ignorieren. Beim Produzieren erschöpfen: Kosten sinken um die Zahl deiner Einheiten-Aufwertungen.",
+  "Allgemeine Technologie"
+ ],
+ "Self-Assembly Routines": [
+  "Rot",
+  "1× Rot",
+  "Kostenlose Mechs und etwas Geld. Nach einer Produktion erschöpfen, um 1 Mech auf einen eigenen Planeten im System zu setzen. Wird ein Mech zerstört: +1 Handelsware.",
+  "Allgemeine Technologie"
+ ],
+ "Träger II": [
+  "Aufwertung",
+  "2× Blau",
+  "Schnellere, größere Transporter. Bewegung 2, Kapazität 6.",
+  "Einheiten-Aufwertung"
+ ],
+ "Carrier II": [
+  "Aufwertung",
+  "2× Blau",
+  "Schnellere, größere Transporter. Bewegung 2, Kapazität 6.",
+  "Einheiten-Aufwertung"
+ ],
+ "Kreuzer II": [
+  "Aufwertung",
+  "1× Grün, 1× Gelb, 1× Rot",
+  "Schnelle, starke Allrounder. Kampf 6, Bewegung 3, Kapazität 1.",
+  "Einheiten-Aufwertung"
+ ],
+ "Cruiser II": [
+  "Aufwertung",
+  "1× Grün, 1× Gelb, 1× Rot",
+  "Schnelle, starke Allrounder. Kampf 6, Bewegung 3, Kapazität 1.",
+  "Einheiten-Aufwertung"
+ ],
+ "Zerstörer II": [
+  "Aufwertung",
+  "2× Rot",
+  "Starke Abwehr gegen Jäger. Kampf 8, Bewegung 2, Jägerabwehr 6 (x3).",
+  "Einheiten-Aufwertung"
+ ],
+ "Destroyer II": [
+  "Aufwertung",
+  "2× Rot",
+  "Starke Abwehr gegen Jäger. Kampf 8, Bewegung 2, Jägerabwehr 6 (x3).",
+  "Einheiten-Aufwertung"
+ ],
+ "Schlachtschiff II": [
+  "Aufwertung",
+  "2× Blau, 1× Gelb",
+  "Schnelle, robuste Hauptschiffe. Kampf 5, Bewegung 2, Bombardement 5, Schadensresistenz; kann nicht durch „Direct Hit“ zerstört werden.",
+  "Einheiten-Aufwertung"
+ ],
+ "Dreadnought II": [
+  "Aufwertung",
+  "2× Blau, 1× Gelb",
+  "Schnelle, robuste Hauptschiffe. Kampf 5, Bewegung 2, Bombardement 5, Schadensresistenz; kann nicht durch „Direct Hit“ zerstört werden.",
+  "Einheiten-Aufwertung"
+ ],
+ "Jäger II": [
+  "Aufwertung",
+  "1× Grün, 1× Blau",
+  "Jäger als eigene Flotte. Kampf 8, Bewegung 2, fliegt ohne Transport; überzählige Jäger zählen gegen den Flottenpool.",
+  "Einheiten-Aufwertung"
+ ],
+ "Fighter II": [
+  "Aufwertung",
+  "1× Grün, 1× Blau",
+  "Jäger als eigene Flotte. Kampf 8, Bewegung 2, fliegt ohne Transport; überzählige Jäger zählen gegen den Flottenpool.",
+  "Einheiten-Aufwertung"
+ ],
+ "Infanterie II": [
+  "Aufwertung",
+  "2× Grün",
+  "Zähe Bodentruppen. Kampf 7. Wird sie zerstört: bei 6+ kehrt sie in der nächsten Runde auf deinen Heimatplaneten zurück.",
+  "Einheiten-Aufwertung"
+ ],
+ "Infantry II": [
+  "Aufwertung",
+  "2× Grün",
+  "Zähe Bodentruppen. Kampf 7. Wird sie zerstört: bei 6+ kehrt sie in der nächsten Runde auf deinen Heimatplaneten zurück.",
+  "Einheiten-Aufwertung"
+ ],
+ "PVS II": [
+  "Aufwertung",
+  "1× Rot, 1× Gelb",
+  "PVS werden zu Fernwaffen. Weltraumkanone 5 – auch gegen Schiffe in Nachbarsystemen; Planetarer Schild.",
+  "Einheiten-Aufwertung"
+ ],
+ "PDS II": [
+  "Aufwertung",
+  "1× Rot, 1× Gelb",
+  "PVS werden zu Fernwaffen. Weltraumkanone 5 – auch gegen Schiffe in Nachbarsystemen; Planetarer Schild.",
+  "Einheiten-Aufwertung"
+ ],
+ "Raumwerft II": [
+  "Aufwertung",
+  "2× Gelb",
+  "Mehr Produktion pro Werft. Produktion = Ressourcen des Planeten +4; bis zu 3 Jäger zählen nicht gegen die Kapazität.",
+  "Einheiten-Aufwertung"
+ ],
+ "Space Dock II": [
+  "Aufwertung",
+  "2× Gelb",
+  "Mehr Produktion pro Werft. Produktion = Ressourcen des Planeten +4; bis zu 3 Jäger zählen nicht gegen die Kapazität.",
+  "Einheiten-Aufwertung"
+ ],
+ "Kriegssonne": [
+  "Aufwertung",
+  "1× Gelb, 3× Rot",
+  "Das stärkste Schiff im Spiel. Kosten 12, Kampf 3 (x3), Bewegung 2, Kapazität 6, Bombardement 3 (x3); ignoriert Planetare Schilde.",
+  "Einheiten-Aufwertung"
+ ],
+ "War Sun": [
+  "Aufwertung",
+  "1× Gelb, 3× Rot",
+  "Das stärkste Schiff im Spiel. Kosten 12, Kampf 3 (x3), Bewegung 2, Kapazität 6, Bombardement 3 (x3); ignoriert Planetare Schilde.",
+  "Einheiten-Aufwertung"
+ ]
+}

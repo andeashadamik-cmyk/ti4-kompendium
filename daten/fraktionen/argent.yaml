@@ -1,0 +1,82 @@
+# Der Argent-Flug
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Der Argent-Flug
+herkunft: Prophezeiung der Könige
+schwierigkeit: Leicht
+spielstil:
+- Zerstörer
+- Abstimmungen
+eckdaten:
+  Heimat: Valk · Avar · Ylir
+  Massenprodukte: '3'
+  Start-Technologie: 2 aus Neurostimulator, Sarween-Werkzeuge, Plasmabrenner
+  Quantensprung: Wing Transfer
+kurz_erklaert: >-
+  Der Argent-Flug sind Vogelwesen mit starken Zerstörern. Bei Abstimmungen stimmst du immer zuerst ab
+  und bekommst zusätzliche Stimmen. Deine Zerstörer schützen deine Flotte gut gegen Jäger. Eine einfache,
+  solide Fraktion.
+heimat:
+  planeten:
+  - planet: Valk
+    ressourcen: 2
+    einfluss: 0
+  - planet: Avar
+    ressourcen: 1
+    einfluss: 1
+  - planet: Ylir
+    ressourcen: 0
+    einfluss: 2
+  hinweis: >-
+    Drei kleine Planeten mit zusammen 3/3 – ausgeglichen, aber schwer zu verteidigen.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 7
+  Wirtschaft: 5
+  Diplomatie: 7.5
+  Expansion: 6.5
+  Verteidigung: 7
+  Spielende: 7
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Das Vogelvolk des Argent-Flugs erhielt von den Lazax einen geheimen Auftrag: die Ruinen eines zerstörten
+    Wurmlochs zu bewachen – des Weges zur verschollenen Welt Ixth. Jahrtausende lang hielten sie Wache.
+    Seit dieser Weg wieder offen ist, greifen sie selbst nach Einfluss in der Galaxis.
+  sicher: true
+  wiki: The_Argent_Flight
+fraktionstechnologien:
+- name: Aerie Hololattice
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Gelb
+  kartentext: >-
+    Andere Spieler können nicht durch Systeme mit deinen Gebäuden fliegen. Jeder Planet mit deinen Gebäuden
+    erhält PRODUKTION 1.
+  bedeutung: Deine PVS werden Sperren und kleine Bauplätze.
+  tipp: PVS an Engstellen stellen, um Wege zu blockieren.
+  empfehlung: ja
+  wann: Runde 2
+  warum: Günstig, verteidigt und gibt Produktion.
+- name: Strike Wing Alpha II
+  art: EINHEITEN-AUFWERTUNG (ZERSTÖRER)
+  voraussetzung: 2× Rot
+  kartentext: >-
+    Kampf 7, Jägerabwehr 6 (x3). Bei 9 oder 10 wird auch eine Infanterie im Weltraum zerstört.
+  bedeutung: Deine Zerstörer werden starke Jägerjäger.
+  tipp: Laut Quellen über AI Development Algorithm als Abkürzung holen.
+  empfehlung: situativ
+  wann: Runde 1–2, wenn viele Jäger am Tisch sind
+  warum: >-
+    Die Community lobt sie, die Statistik zeigt aber keine höhere Siegquote.
+  quelle: true

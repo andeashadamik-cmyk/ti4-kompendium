@@ -1,0 +1,83 @@
+# Die Geister von Creuss
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Geister von Creuss
+herkunft: Grundspiel
+schwierigkeit: Mittel
+spielstil:
+- Mobilität
+- Wurmlöcher
+- Kontrollziele
+eckdaten:
+  Heimat: Creuss 4/2 (neben dem Spielplan)
+  Massenprodukte: '4'
+  Start-Technologie: Gravitationsantrieb
+  Quantensprung: Particle Synthesis
+kurz_erklaert: >-
+  Die Geister von Creuss reisen durch Wurmlöcher. Für dich sind alle Alpha- und Beta-Wurmlöcher miteinander
+  verbunden – so erreichst du Ziele auf der ganzen Karte. Deine Flotte ist klein: Du gewinnst durch überraschende
+  Züge, nicht durch große Schlachten.
+heimat:
+  planeten:
+  - planet: Creuss
+    ressourcen: 4
+    einfluss: 2
+  hinweis: >-
+    Liegt außerhalb des Spielplans und ist nur über das Creuss-Tor erreichbar – praktisch unangreifbar,
+    aber auch weit weg.
+staerkeprofil:
+  Mobilität: 10
+  Kampfkraft: 5
+  Wirtschaft: 6.5
+  Diplomatie: 8
+  Expansion: 7.5
+  Verteidigung: 5
+  Spielende: 8.5
+  Fehlertoleranz: 4
+geschichte:
+  text: >-
+    Die Creuss sind Wesen aus Licht und Gas, gefangen zwischen Materie und Leere. Ihre Heimat liegt in
+    einer eigenen Dimension, nur über das Creuss-Tor erreichbar. Auf der Suche nach dem verschollenen
+    Planeten Ixth öffneten sie den Weg dorthin – und befreiten damit unwissentlich die alten Tyrannen
+    der Galaxis, die Mahact.
+  sicher: true
+  wiki: The_Ghosts_of_Creuss
+fraktionstechnologien:
+- name: Wurmloch-Generator Ω
+  englisch: Wormhole Generator Ω
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Blau
+  kartentext: >-
+    AKTION: Erschöpfen, um ein Creuss-Wurmloch in ein System mit deinem Planeten oder ein Nicht-Heimatsystem
+    ohne fremde Schiffe zu legen oder zu verschieben.
+  bedeutung: Du baust dir dein eigenes Wurmlochnetz.
+  tipp: >-
+    Lege ein Wurmloch neben ein Ziel, das du in der nächsten Runde erobern willst.
+  empfehlung: situativ
+  wann: Erst, wenn Grundtechnologien wie Träger II stehen
+  warum: >-
+    Laut Spielern eine Luxus-Technologie – deine Mechs setzen Wurmlöcher auch ohne sie.
+  quelle: true
+- name: Dimensionsspalter
+  englisch: Dimensional Splicer
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Rot
+  kartentext: >-
+    Zu Beginn eines Raumkampfs in einem System mit Wurmloch und deinen Schiffen: 1 Treffer gegen ein gegnerisches
+    Schiff.
+  bedeutung: Ein kostenloser erster Schuss in Wurmlochsystemen.
+  tipp: Verteidige Wurmlochsysteme – Angreifer verlieren sofort ein Schiff.
+  empfehlung: situativ
+  wann: Wenn du einen roten Planeten hast oder viel in Wurmlöchern kämpfst
+  warum: Günstig, aber nur in Wurmlochsystemen nützlich.

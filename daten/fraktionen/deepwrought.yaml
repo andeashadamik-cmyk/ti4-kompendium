@@ -1,0 +1,72 @@
+# Das Deepwrought-Scholarat
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das Deepwrought-Scholarat
+herkunft: Thunder's Edge
+schwierigkeit: Mittel
+spielstil:
+- Koexistenz
+- Technologie teilen
+eckdaten:
+  Heimat: Ikatena
+  Massenprodukte: '3'
+  Start-Technologie: Beim Aufbau 2× forschen
+  Quantensprung: Visionaria Select
+kurz_erklaert: >-
+  Die Deepwrought sind ein Gelehrtenvolk aus Ozeanwelten. Du sammelst Technologien und Wissen, oft zusammen
+  mit anderen Spielern, und vermeidest Kriege. Starte früh mit der Expedition und handle mit Technologien.
+heimat:
+  planeten:
+  - planet: Ikatena
+    ressourcen: 4
+    einfluss: 4
+  hinweis: Ein sehr starker Heimatplanet mit viel von beidem.
+staerkeprofil:
+  Mobilität: 6
+  Kampfkraft: 5
+  Wirtschaft: 8.5
+  Diplomatie: 9
+  Expansion: 7
+  Verteidigung: 6
+  Spielende: 8.5
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Das Deepwrought-Scholarat ist eine Gemeinschaft von Gelehrten aus den Ozeanwelten, eng verbunden mit
+    den Hylar. Anders als Jol-Nar wollen sie Wissen teilen und mit anderen Völkern gemeinsam forschen.
+    Hinter der freundlichen Fassade lenken sie jedoch den Fortschritt der ganzen Galaxis so, dass sie
+    selbst immer einen Schritt voraus bleiben.
+  sicher: false
+  wiki: The_Deepwrought_Scholarate
+fraktionstechnologien:
+- name: Radical Advancement
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Grün (Anzahl nicht belegt)
+  kartentext: >-
+    Zu Beginn der Statusphase darfst du eine Technologie (keine Aufwertung) gegen eine gleichfarbige mit
+    genau 1 Voraussetzung mehr tauschen.
+  bedeutung: Deine Technologien wachsen jede Runde von selbst.
+  tipp: Tausche Grundtechnologien gegen Stufe-2- und Stufe-3-Technologien.
+  empfehlung: ja
+  wann: Früh
+  warum: Jede Runde eine bessere Technologie ohne Kosten.
+- name: Hydrothermal Mining
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: Grün (Anzahl nicht belegt)
+  kartentext: 'Zu Beginn der Statusphase: 1 Handelsware pro Ozean-Karte im Spiel.'
+  bedeutung: Mehr Koexistenz bringt mehr Geld.
+  tipp: Lohnt sich ab 2–3 Ozean-Karten.
+  empfehlung: situativ
+  wann: Ab Runde 2
+  warum: Hängt davon ab, wie oft du koexistierst.

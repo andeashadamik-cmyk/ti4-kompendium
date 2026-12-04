@@ -1,0 +1,79 @@
+# Die Winnu
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Winnu
+herkunft: Grundspiel
+schwierigkeit: Mittel
+spielstil:
+- Mecatol rex
+- Strategiekarten
+eckdaten:
+  Heimat: Winnu
+  Massenprodukte: '3'
+  Start-Technologie: 1 Technologie ohne Voraussetzung (frei wählbar)
+  Quantensprung: Imperator
+kurz_erklaert: >-
+  Die Winnu sind die Erben des alten Imperiums. Mecatol Rex in der Mitte des Spielplans ist dein wichtigstes
+  Ziel, dort bekommst du Vorteile. Deine Wirtschaft ist schwach, und du musst Mecatol gut verteidigen.
+  Entweder gewinnst du über die Mitte, oder du tust dich schwer.
+heimat:
+  planeten:
+  - planet: Winnu
+    ressourcen: 3
+    einfluss: 4
+    wert_pruefen: true
+  hinweis: Ein starker Planet mit viel Einfluss – passt zur Politik-Ausrichtung.
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 6.5
+  Wirtschaft: 7
+  Diplomatie: 6
+  Expansion: 5
+  Verteidigung: 7.5
+  Spielende: 8
+  Fehlertoleranz: 4.5
+geschichte:
+  text: >-
+    Die Winnu waren die rechte Hand der Lazax und verwalteten das Imperium für sie. Nach dem Fall erhoben
+    sie Anspruch auf den Thron. Die Winnu, die auf Mecatol Rex blieben, sagten sich jedoch los: Als Hüter
+    (Custodians) bewachen sie die Hauptstadt, bis jemand würdig genug für den Thron ist.
+  sicher: true
+  wiki: The_Winnu
+fraktionstechnologien:
+- name: Hegemoniale Handelsstrategie
+  englisch: Hegemonic Trade Policy
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Gelb
+  kartentext: >-
+    Wenn deine Einheiten produzieren: Vertausche die Ressourcen- und Einflusswerte eines Planeten bis
+    zum Ende deines Zuges.
+  bedeutung: Ein Einfluss-Planet wird beim Bauen zum Ressourcen-Planeten.
+  tipp: Mit Winnu (3/4) oder Mecatol Rex (1/6) bauen.
+  empfehlung: situativ
+  wann: Ab Runde 3
+  warum: Kleiner, aber stetiger Bonus.
+- name: Lazaxianische Raumfaltung
+  englisch: Lazax Gate Folding
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Blau
+  kartentext: >-
+    Kontrollierst du Mecatol Rex nicht, gilt es für dich als Alpha- und Beta-Wurmloch. AKTION: Kontrollierst
+    du es, setze 1 Infanterie darauf.
+  bedeutung: >-
+    Du erreichst Mecatol Rex über Wurmlöcher – und hältst es danach leichter.
+  tipp: >-
+    Wenn ein Gegner Mecatol hält, springst du über Wurmlöcher direkt hinein.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Mecatol Rex ist dein wichtigstes Ziel.

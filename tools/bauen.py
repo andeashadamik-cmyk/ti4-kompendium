@@ -1,29 +1,32 @@
 """Baut das TI4-Kompendium für GitHub Pages.
 
 Ablauf:
-  1. Nimmt die HTML mit der höchsten Versionsnummer aus dem Ordner quelle/
-  2. Prüft sie (Sprungmarken, doppelte IDs, Vollständigkeit der Fraktionen)
+  1. Setzt die Kompendium-HTML aus vorlage/ und daten/fraktionen/*.yaml zusammen
+  2. Prüft sie (Schreibfehler in YAML, Sprungmarken, doppelte IDs, Vollständigkeit)
   3. Erzeugt site/index.html (+ App-Dateien für Tablet/Handy, offline nutzbar)
-  4. Zieht die Fraktionsdaten nach site/daten/fraktionen.json
+  4. Legt die fertige HTML auch als site/TI4_Strategie_Kompendium.html zum Herunterladen ab
   5. Baut das Kurzkarten-PDF site/TI4_Kurzkarten_A5.pdf
 
 Lokal starten:  python tools/bauen.py
 """
-import re, json, html, shutil, sys, collections
+import re, json, html, shutil, sys, collections, os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+from zusammensetzen import zusammensetzen
+
 SITE = ROOT / 'site'
 FEHLER, WARN = [], []
 
-# ---------- 1. Quelle finden ----------
-quellen = sorted(ROOT.glob('quelle/*.html'),
-                 key=lambda p: int((re.search(r'v(\d+)', p.name) or [0, 0])[1] or 0))
-if not quellen:
-    sys.exit('FEHLER: Keine HTML-Datei im Ordner quelle/ gefunden.')
-QUELLE = quellen[-1]
-print(f'Quelle: {QUELLE.name}')
-S = QUELLE.read_text(encoding='utf-8')
+# ---------- 1. Zusammensetzen ----------
+S, yamlfehler = zusammensetzen(ROOT)
+if yamlfehler:
+    print('Die Webseite wurde NICHT neu gebaut – bitte diese Stellen korrigieren:\n')
+    for f in yamlfehler: print('FEHLER:', f)
+    sys.exit(1)
+VERSION = (re.search(r'<title>TI4 Strategie-Kompendium v(\d+)', S) or [0, '?'])[1]
+print(f'Zusammengesetzt: Kompendium v{VERSION}')
 
 # ---------- 2. Prüfen ----------
 ids = collections.Counter(re.findall(r' id="([^"]+)"', S))
@@ -36,15 +39,11 @@ FIDS = re.findall(r'<section class="page fpage" data-fid="(\w+)"', S)
 if len(FIDS) != 30: FEHLER.append(f'Erwartet 30 Fraktionen, gefunden {len(FIDS)}')
 for f in FIDS:
     a = S.index(f'data-fid="{f}"'); t = S[a:S.index('</section>', a)]
-    for name, muster in [('Heimatsystem', 'class="card homebox"'), ('Stärkeprofil', 'class="card profile"'),
-                         ('Fraktionstechnologien', f'id="{f}-ft"'), ('Kurz erklärt', 'Kurz erklärt für Einsteiger'),
-                         ('Reiter', 'class="tabs"')]:
-        if muster not in t: WARN.append(f'{f}: {name} fehlt')
-    if t.count('<div') != t.count('</div>'): WARN.append(f'{f}: <div>-Struktur unausgeglichen')
+    if t.count('<div') != t.count('</div>'): FEHLER.append(f'{f}: <div>-Struktur unausgeglichen')
     if 'Wert prüfen' in t: WARN.append(f'{f}: enthält noch „Wert prüfen“')
 print(f'Prüfung: {len(FIDS)} Fraktionen, {len(ids)} IDs, {len(links)} Sprungmarken')
 
-# ---------- 3. Webseite ----------
+# ---------- 3./4. Webseite ----------
 if SITE.exists(): shutil.rmtree(SITE)
 (SITE / 'daten').mkdir(parents=True)
 KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1428">'
@@ -52,11 +51,11 @@ KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-colo
         '<meta name="apple-mobile-web-app-capable" content="yes">')
 SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
-web = S.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1)
-(SITE / 'index.html').write_text(web, encoding='utf-8')
+(SITE / 'index.html').write_text(S.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
+(SITE / 'TI4_Strategie_Kompendium.html').write_text(S, encoding='utf-8')
 for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
 
-# ---------- 4. Daten ziehen ----------
+# ---------- 5. Daten für die Kurzkarten ----------
 S2 = re.sub(r'<svg.*?</svg>', '', S, flags=re.S)
 def P(x): return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', x)).strip())
 def sec(t, f, k):
@@ -102,17 +101,13 @@ for f in FIDS:
         d['zug'] = [P(x) for x in re.findall(r'<div class="step" data-n="\d">(.*?)</div>', w)]
         d['held'] = suche(r'Helden richtig einsetzen:</b>(.*?)</div>', w)
         d['err'] = [P(x) for x in re.findall(r'<li>(.*?)</li>', sec(t, f, 'er'))]
-        for feld in ('home', 'rt', 'abil', 'lead', 'cards'):
-            if not d[feld]: WARN.append(f'{f}: Datenfeld „{feld}“ leer')
         C.append(d)
     except Exception as e:
-        WARN.append(f'{f}: Daten konnten nicht gelesen werden ({e})')
+        WARN.append(f'{f}: Daten für die Kurzkarte konnten nicht gelesen werden ({e})')
 (SITE / 'daten' / 'fraktionen.json').write_text(json.dumps(C, ensure_ascii=False, indent=1), encoding='utf-8')
-print(f'Daten: {len(C)} Fraktionen nach site/daten/fraktionen.json')
 
-# ---------- 5. Kurzkarten ----------
+# ---------- 6. Kurzkarten ----------
 QS = json.loads((ROOT / 'daten' / 'quellen_kurz.json').read_text(encoding='utf-8'))
-VERSION = (re.search(r'v(\d+)', QUELLE.name) or [0, '?'])[1]
 e = html.escape
 cl = lambda x: x.replace('✔ QUELLE', '').strip()
 Q = '<span class="q">✔</span>'
@@ -166,7 +161,7 @@ karten.write_text(f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        import os; b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or None); p = b.new_page()
+        b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or None); p = b.new_page()
         p.goto(karten.as_uri()); p.wait_for_timeout(1000)
         r = p.evaluate("[...document.querySelectorAll('.fit')].map(f=>[+f.dataset.cut,+f.dataset.ov])")
         for d, (cut, ov) in zip(C, r):

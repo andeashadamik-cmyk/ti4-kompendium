@@ -1,0 +1,73 @@
+# Die Titanen von Ul
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Titanen von Ul
+herkunft: Prophezeiung der Könige
+schwierigkeit: Mittel
+spielstil:
+- Schläfer
+- Pvs
+- Abwehr
+eckdaten:
+  Heimat: Elysium 4/1
+  Massenprodukte: '2'
+  Start-Technologie: Antimassen-Deflektoren, Scanlink Drone Network
+  Quantensprung: Slumberstate Computing
+kurz_erklaert: >-
+  Die Titanen von Ul sind schlafende Riesen. Du legst Schläfer-Marker auf Planeten; später erwachen sie
+  als starke PVS, die auch Einheiten bauen können. Dein Heimatplanet Elysium wird durch deinen Helden
+  sehr wertvoll. Du baust eine feste Festung auf.
+heimat:
+  planeten:
+  - planet: Elysium
+    ressourcen: 4
+    einfluss: 1
+  hinweis: >-
+    Gute Ressourcen. Mit dem Helden Geoform wird Elysium zu einem der besten Planeten im Spiel (+3/+3).
+staerkeprofil:
+  Mobilität: 5
+  Kampfkraft: 7
+  Wirtschaft: 6
+  Diplomatie: 5
+  Expansion: 6
+  Verteidigung: 9
+  Spielende: 7.5
+  Fehlertoleranz: 7
+geschichte:
+  text: >-
+    Die Titanen von Ul sind riesige Wesen, die einst von den Mahact als Diener erschaffen wurden. Nach
+    dem Sturz ihrer Herren fielen sie in einen langen Schlaf. Mit der Rückkehr der Mahact sind die Titanen
+    erwacht – doch diesmal dienen sie niemandem außer sich selbst.
+  sicher: true
+  wiki: The_Titans_of_Ul
+fraktionstechnologien:
+- name: Saturn Engine II
+  art: EINHEITEN-AUFWERTUNG (KREUZER)
+  voraussetzung: 1× Grün, 1× Gelb, 1× Rot
+  kartentext: Kampf 6, Bewegung 3, Kapazität 2, SCHADENSRESISTENZ.
+  bedeutung: Deine Kreuzer werden schnelle, robuste Transporter.
+  tipp: Ersetzt Träger – du hast keine besonders starken Träger.
+  empfehlung: ja
+  wann: Runde 2–3
+  warum: Laut Quellen Teil des empfohlenen Technologiepfads.
+- name: Hel-Titan II
+  art: EINHEITEN-AUFWERTUNG (PVS)
+  voraussetzung: 1× Gelb, 1× Rot
+  kartentext: >-
+    Kampf 6, Weltraumkanone 5 auch in Nachbarsysteme, SCHADENSRESISTENZ, PRODUKTION 1.
+  bedeutung: Deine PVS werden noch stärkere Festungen.
+  tipp: Wenn du schon viele PVS liegen hast.
+  empfehlung: situativ
+  wann: Ab Runde 3
+  warum: Gut zur Verteidigung, aber kein Muss.

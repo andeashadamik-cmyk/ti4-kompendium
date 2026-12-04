@@ -1,0 +1,78 @@
+# Die Glut von Muaat
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Die Glut von Muaat
+herkunft: Grundspiel
+schwierigkeit: Schwer
+spielstil:
+- Kriegssonnen
+- Supernovae
+eckdaten:
+  Heimat: Muaat
+  Massenprodukte: '4'
+  Start-Technologie: Plasmabrenner
+  Quantensprung: Stellar Genesis
+kurz_erklaert: >-
+  Die Glut von Muaat beginnt mit einer Kriegssonne, dem stärksten Schiff im Spiel. Mit einem Strategiemarker
+  kannst du neben ihr neue Schiffe erscheinen lassen. Am Anfang bist du gefürchtet, aber langsam und arm.
+  Plane jeden Zug deiner Kriegssonne genau.
+heimat:
+  planeten:
+  - planet: Muaat
+    ressourcen: 4
+    einfluss: 1
+  hinweis: >-
+    Ein einzelner, ressourcenstarker Planet in einem Supernova-System. Einfluss ist knapp.
+staerkeprofil:
+  Mobilität: 3
+  Kampfkraft: 9
+  Wirtschaft: 5
+  Diplomatie: 4
+  Expansion: 4
+  Verteidigung: 7
+  Spielende: 8
+  Fehlertoleranz: 5
+geschichte:
+  text: >-
+    Die Gashlai sind Feuerwesen aus dem glühenden Inneren von Muaat. Nur dort können sie ohne ihre schweren
+    Glutanzüge leben. Ihre Schmieden bauen die gewaltigsten Waffen der Galaxis: Kriegssonnen. Als Mecatol
+    Rex fiel, hielten die Gashlai als eines der wenigen Völker dem letzten Kaiser die Treue.
+  sicher: true
+  wiki: The_Embers_of_Muaat
+fraktionstechnologien:
+- name: Magmus-Reaktor Ω
+  englisch: Magmus Reactor Ω
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Rot
+  kartentext: >-
+    Deine Schiffe dürfen in Supernovae. Jede Supernova mit deinen Einheiten erhält PRODUKTION 5, als wäre
+    sie eine deiner Einheiten.
+  bedeutung: Supernovae werden zu Bauplätzen – auch dein Heimatsystem.
+  tipp: >-
+    Stelle eine Kriegssonne in eine Supernova neben der Front: Dort baust du nun ohne Raumwerft.
+  empfehlung: situativ
+  wann: Ab Runde 3, wenn Supernovae günstig liegen
+  warum: Hängt stark von der Karte ab.
+- name: Prototype War Sun II
+  art: EINHEITEN-AUFWERTUNG (KRIEGSSONNE)
+  voraussetzung: 1× Gelb, 3× Rot
+  kartentext: Kosten 10, Bewegung 3, Kampf 3 (x3), Kapazität 6, Bombardement 3 (x3).
+  bedeutung: Deine Kriegssonne wird schnell (Bewegung 3) und billiger.
+  tipp: >-
+    Laut Quellen zusammen mit dem Kommandanten Magmus schon in Runde 2 anpeilen – über AI Development
+    Algorithm als Abkürzung.
+  empfehlung: ja
+  wann: Runde 2
+  warum: Ohne Bewegung ist die Kriegssonne zu langsam, um Druck zu machen.
+  quelle: true

@@ -1,0 +1,81 @@
+# Das Xxcha-Königreich
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das Xxcha-Königreich
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Politik
+- Verteidigung
+- Wirtschaft
+eckdaten:
+  Heimat: Archon Ren · Archon Tau
+  Massenprodukte: '4'
+  Start-Technologie: Graviton-Lasersystem
+  Quantensprung: Archon's Gift
+kurz_erklaert: >-
+  Das Xxcha-Königreich setzt auf Verteidigung und Politik. Du kannst Angreifer aufhalten und Abstimmungen
+  beeinflussen. Selbst greifst du selten an; deine Punkte kommen über Aufträge, Abmachungen und Abstimmungen.
+heimat:
+  planeten:
+  - planet: Archon Ren
+    ressourcen: 2
+    einfluss: 3
+  - planet: Archon Tau
+    ressourcen: 1
+    einfluss: 1
+  hinweis: Mehr Einfluss als Ressourcen – ideal für Stimmen und Kommandomarker.
+staerkeprofil:
+  Mobilität: 4
+  Kampfkraft: 5
+  Wirtschaft: 8
+  Diplomatie: 8
+  Expansion: 6
+  Verteidigung: 9
+  Spielende: 7
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Die schildkrötenartigen Xxcha sind ein altes, friedliebendes Volk und gehörten zu den Großen Rassen
+    im Galaktischen Rat. Sie setzen auf Diplomatie und Gesetze statt auf Eroberung. Doch die Xxcha haben
+    gelernt, dass Frieden verteidigt werden muss – ihre Verteidigungsanlagen sind gefürchtet.
+  sicher: true
+  wiki: The_Xxcha_Kingdom
+fraktionstechnologien:
+- name: Instinktschärfung
+  englisch: Instinct Training
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Grün
+  kartentext: >-
+    Wenn ein anderer Spieler eine Aktionskarte spielt: erschöpfen und 1 Strategiemarker ausgeben, um sie
+    aufzuheben.
+  bedeutung: Eine Art Sabotage ohne Karte.
+  tipp: >-
+    Laut Quellen als Dienstleistung verkaufen: „Ich hebe die Karte gegen dich auf.“
+  empfehlung: ja
+  wann: Runde 1–2
+  warum: Günstig und gut verhandelbar.
+  quelle: true
+- name: Dämpfungsfeld
+  englisch: Nullification Field
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Gelb
+  kartentext: >-
+    Aktiviert ein anderer Spieler ein System mit deinen Schiffen: erschöpfen und 1 Strategiemarker ausgeben
+    – sein Zug endet sofort.
+  bedeutung: Ein Angriff auf dich wird abgebrochen.
+  tipp: Strategiemarker dafür zurückhalten, sonst wirkt es nicht.
+  empfehlung: ja
+  wann: Runde 2
+  warum: Starke Abschreckung – Gegner greifen dich seltener an.

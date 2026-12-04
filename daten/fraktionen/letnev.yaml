@@ -1,0 +1,81 @@
+# Das Baronat von Letnev
+# ---------------------------------------------------------------------------
+# Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub
+# automatisch in der Webseite und im Kurzkarten-PDF.
+#
+# Regeln:  - Einrückung mit Leerzeichen, nie mit Tab.
+#          - Text nach „: “. Enthält er ein „: “ oder beginnt er mit
+#            einem Sonderzeichen, in Anführungszeichen setzen.
+#          - Zahlen ohne Anführungszeichen (7 oder 7.5).
+#          - schwierigkeit: Leicht | Mittel | Schwer
+#          - empfehlung:    ja | situativ | nein
+#          - ja/nein-Felder (wert_pruefen, quelle, sicher): true | false
+# ---------------------------------------------------------------------------
+
+name: Das Baronat von Letnev
+herkunft: Grundspiel
+schwierigkeit: Leicht
+spielstil:
+- Flotte
+- Ausdauer
+- Kampf
+eckdaten:
+  Heimat: Arc Prime · Wren Terra
+  Massenprodukte: '2'
+  Start-Technologie: Antimassen-Deflektoren, Plasmabrenner
+  Quantensprung: Gravleash Maneuvers
+kurz_erklaert: >-
+  Das Baronat von Letnev setzt auf wenige, aber sehr robuste Schiffe. Im Raumkampf darfst du gegen Handelswaren
+  Würfel neu werfen, und in einem System dürfen mehr deiner Schiffe stehen als bei anderen. Du startest
+  langsam – ab der Spielmitte ist deine Flotte kaum zu schlagen.
+heimat:
+  planeten:
+  - planet: Arc Prime
+    ressourcen: 4
+    einfluss: 0
+  - planet: Wren Terra
+    ressourcen: 2
+    einfluss: 1
+  hinweis: >-
+    Sehr viele Ressourcen, kaum Einfluss: Du baust gut, aber Kommandomarker und Stimmen sind knapp.
+staerkeprofil:
+  Mobilität: 4
+  Kampfkraft: 9
+  Wirtschaft: 5
+  Diplomatie: 4
+  Expansion: 5
+  Verteidigung: 8.5
+  Spielende: 8
+  Fehlertoleranz: 8
+geschichte:
+  text: >-
+    Auf Arc Prime ist die Luft zu dünn zum Atmen, also leben die Letnev in riesigen Höhlenstädten unter
+    der Oberfläche. Regiert wird das Volk von einem strengen Militäradel, den Baronen. Ihr Grenzkrieg
+    mit den Menschen von Sol war einer der Funken, die den Untergang des Lazax-Imperiums auslösten. Bis
+    heute sind Letnev und Sol erbitterte Feinde.
+  sicher: true
+  wiki: The_Barony_of_Letnev
+fraktionstechnologien:
+- name: L4-Disruptoren
+  englisch: L4 Disruptors
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 1× Gelb
+  kartentext: >-
+    Während einer Invasion können Einheiten keine WELTRAUMKANONE gegen deine Einheiten einsetzen.
+  bedeutung: Gegnerische PVS schießen nicht auf deine landenden Truppen.
+  tipp: Ideal, wenn ein Nachbar viele PVS hat (Xxcha, Titanen).
+  empfehlung: situativ
+  wann: Wenn Gegner mit vielen PVS neben dir sitzen
+  warum: Gegen PVS-schwache Tische bringt sie fast nichts.
+- name: Nichteuklidischer Schutzschild
+  englisch: Non-Euclidean Shielding
+  art: FRAKTIONSTECHNOLOGIE
+  voraussetzung: 2× Rot
+  kartentext: >-
+    Wenn eine deiner Einheiten SCHADENSRESISTENZ nutzt, hebt sie 2 Treffer statt 1 auf.
+  bedeutung: Deine Schlachtschiffe und das Flaggschiff halten doppelt so viel aus.
+  tipp: >-
+    Zusammen mit deinem Kommandanten bringt jede Schadensresistenz auch eine Handelsware.
+  empfehlung: ja
+  wann: Runde 2–3, mit Schlachtschiff II
+  warum: Macht deine ohnehin robuste Flotte fast unbesiegbar.
