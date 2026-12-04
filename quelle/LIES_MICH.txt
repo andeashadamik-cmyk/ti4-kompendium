@@ -1,1 +1,0 @@
-Lege hier deine Kompendium-HTML ab (z. B. TI4_Strategie_Kompendium_v38.html). Das Skript nimmt automatisch die höchste Versionsnummer.
