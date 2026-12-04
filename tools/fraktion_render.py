@@ -2,10 +2,10 @@
 
 Wird von tools/bauen.py benutzt. Du musst hier normalerweise nichts ändern.
 """
-import html, math, json, re
+import html, math, re
 
-E = lambda x: html.escape(str(x))            # mit Anführungszeichen (Attribute, Technologie-Karten)
-T = lambda x: html.escape(str(x), quote=False)  # Fließtext
+E = lambda x: html.escape(str(x))
+T = lambda x: html.escape(str(x), quote=False)
 QM = '<span class="mk mk-ok">✔ QUELLE</span>'
 ACHSEN = ['Mobilität', 'Kampfkraft', 'Wirtschaft', 'Diplomatie', 'Expansion', 'Verteidigung', 'Spielende', 'Fehlertoleranz']
 HERKUNFT = {'Grundspiel': 'GRUNDSPIEL', 'Prophezeiung der Könige': 'PROPHEZEIUNG DER KÖNIGE',
@@ -32,7 +32,7 @@ def zahl(v, wo):
     return v
 
 
-def fmt(v):                       # 7.5 -> "7,5", 6 -> "6"
+def fmt(v):
     return ('%g' % v).replace('.', ',')
 
 
@@ -149,7 +149,6 @@ def tooltips(allgemein, fraktionen):
     return {k: v for k, v in tt.items() if len(k) >= 6}
 
 
-# ---------- YAML schreiben (nur beim einmaligen Zerlegen benutzt) ----------
 KOPF = """# {name}
 # ---------------------------------------------------------------------------
 # Daten dieser Fraktion. Änderungen hier landen nach dem Speichern auf GitHub

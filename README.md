@@ -9,17 +9,24 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 |---|---|---|
 | `daten/fraktionen/*.yaml` | Eine Datei pro Fraktion: Name, Etiketten, Eckdaten, Kurz erklärt, Heimatsystem, Stärkeprofil, Geschichte, Fraktionstechnologien | **Ja** – siehe `ÄNDERN.md` |
 | `daten/quellen_kurz.json` | Kurztext „Aus den Quellen“ auf den Kurzkarten | Ja |
-| `vorlage/` | Aufbau, Design, Grundlagen-Kapitel und die übrigen Fraktionsabschnitte als HTML | Nein (über Copilot) |
-| `tools/` | Bau-Skripte | Nein |
+| `vorlage/index.html` + `vorlage/fraktionen/` | Aufbau und übrige Inhalte | Nein (über Copilot) |
+| `vorlage/design.css` | Das gesamte Aussehen in einer Datei | Nein (über Copilot) |
+| `vorlage/app.js` | Bedienung: Reiter, Suche, Tooltips, Galerie … | Nein |
+| `tools/` | Bau-Skript, Klicktests, Kontrastprüfung | Nein |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
 | `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
 
-## Was automatisch passiert
+## Was bei jeder Änderung automatisch passiert
+1. Kompendium aus `vorlage/` und `daten/` zusammensetzen
+2. Prüfen: Schreibfehler in den YAML-Dateien, Sprungmarken, doppelte IDs, alle 30 Fraktionen
+3. Webseite bauen (`index.html`, `design.css`, `app.js`)
+4. **Klicktests im Browser:** Galerie, Fraktion mit allen Reitern, Suche, Tooltip, Lernpfad, Sortieren
+5. **Kontrastprüfung** im dunklen und hellen Modus (als Hinweis)
+6. Kurzkarten-PDF bauen und auf GitHub Pages veröffentlichen
 
-Bei jeder Änderung auf GitHub setzt `tools/bauen.py` das Kompendium aus `vorlage/` und `daten/` zusammen, prüft es, veröffentlicht es auf GitHub Pages und baut das Kurzkarten-PDF neu.
-Findet die Prüfung einen Fehler (z. B. einen Schreibfehler in einer YAML-Datei), wird **nicht** veröffentlicht – die alte Version bleibt online, und unter **Actions** steht, welche Datei und Zeile betroffen ist.
+Schlägt Schritt 2 oder 4 fehl, wird **nicht** veröffentlicht – die letzte gute Version bleibt online.
 
-Adressen nach dem Bauen:
+## Adressen
 - Kompendium: `…/ti4-kompendium/`
-- Kompendium zum Herunterladen: `…/ti4-kompendium/TI4_Strategie_Kompendium.html`
+- Kompendium als eine Datei: `…/ti4-kompendium/TI4_Strategie_Kompendium.html`
 - Kurzkarten: `…/ti4-kompendium/TI4_Kurzkarten_A5.pdf`

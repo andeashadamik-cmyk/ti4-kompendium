@@ -1,0 +1,457 @@
+(function(){
+var KEY="ti4tisch",sel=[],on=false;
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"{}");sel=d.sel||[];on=!!d.on;}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,on:on}));}catch(e){}}
+var boxes=[].slice.call(document.querySelectorAll('#tisch input[type=checkbox]'));
+var msg=document.getElementById('tMsg');
+function apply(){
+  var act=on&&sel.length>0;
+  document.querySelectorAll('aside .fx[data-id]').forEach(function(d){var h=act&&sel.indexOf(d.dataset.id)<0;d.dataset.tischHidden=h?'1':'0';d.style.display=h?"none":"";});
+  document.querySelectorAll('main section[data-fid]').forEach(function(s){s.style.display=(!act||sel.indexOf(s.dataset.fid)>-1)?"":"none";});
+  document.querySelectorAll('#spick tr[data-id]').forEach(function(r){r.style.display=(!act||sel.indexOf(r.dataset.id)>-1)?"":"none";r.classList.toggle('hl',sel.indexOf(r.dataset.id)>-1);});
+  msg.textContent=act?("Ansicht gefiltert: "+sel.length+" Fraktionen"):(sel.length?sel.length+" gewählt – Filter aus":"Keine Auswahl");
+}
+boxes.forEach(function(b){b.checked=false;b.addEventListener('change',function(){sel=boxes.filter(function(x){return x.checked}).map(function(x){return x.value});save();apply();});});
+document.getElementById('tOn').addEventListener('click',function(){if(!sel.length){msg.textContent="Bitte zuerst Fraktionen wählen.";return;}on=true;save();apply();});
+document.getElementById('tOff').addEventListener('click',function(){on=false;save();apply();});
+document.getElementById('tClr').addEventListener('click',function(){sel=[];on=false;boxes.forEach(function(b){b.checked=false});save();apply();});
+load();boxes.forEach(function(b){b.checked=sel.indexOf(b.value)>-1});apply();
+// Nachbarschafts-Analyse
+var O=window.TI4OPP,P=window.TI4PAIR,A=window.TI4ADV,S=window.TI4SELF,T=window.TI4TYP;
+var me=document.getElementById('nMe'),na=document.getElementById('nA'),nb=document.getElementById('nB'),out=document.getElementById('nOut');
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+function block(m,n){
+  var o=O[n],p=P[m+"|"+n]||P[n+"|"+m];
+  var h='<div class="nbox"><h3>Gegen '+esc(o.n)+' <span class="tagt">'+esc(T[o.typ])+'</span></h3><ul>'+
+  '<li><b>Gefahr:</b> '+esc(o.threat)+'</li><li><b>Was er von dir will:</b> '+esc(o.wants)+'</li><li><b>Wie begegnen:</b> '+esc(o.counter)+'</li>'+
+  '<li><b>Grundhaltung:</b> '+esc(A[o.typ])+'</li><li><b>Dein Hebel als '+esc(O[m].n)+':</b> '+esc(S[O[m].typ])+'</li></ul>';
+  if(p)h+='<div class="tip">'+esc(p)+'</div>';
+  return h+'<p class="hint"><a href="#'+n+'">→ Kompendium: '+esc(o.n)+'</a> · <a href="#'+n+'-mu">Matchups</a></p></div>';
+}
+function run(){
+  var m=me.value,a=na.value,b=nb.value;
+  if(!m||!a){out.innerHTML='<p class="hint">Wähle deine Fraktion und mindestens einen Nachbarn.</p>';return;}
+  if(m===a||(b&&(m===b||a===b))){out.innerHTML='<p class="hint" style="color:#ff8fa1">Bitte drei verschiedene Fraktionen wählen.</p>';return;}
+  var h='<div class="grid">'+block(m,a)+(b?block(m,b):'')+'</div>';
+  if(b){var p=P[a+"|"+b]||P[b+"|"+a];
+    h+='<div class="card" style="margin-top:12px"><h3>Zwischen deinen Nachbarn</h3><p>'+(p?esc(p):'Keine bekannte Spannung. Prüfe, ob sich '+esc(O[a].n)+' und '+esc(O[b].n)+' gegenseitig binden lassen – wer mit dem anderen beschäftigt ist, greift dich nicht an.')+'</p>'+
+    '<p class="hint">Faustregel: Nie gleichzeitig gegen beide Nachbarn kämpfen. Mit dem gefährlicheren einen frühen Grenz-Deal schließen.</p></div>';}
+  out.innerHTML=h;
+}
+[me,na,nb].forEach(function(s){s.addEventListener('change',run)});
+})();
+;
+(function(){
+/* ---------- Navigation: Menü, Nach-oben ---------- */
+var body=document.body,aside=document.querySelector('aside');
+var mb=document.createElement('button');mb.type='button';mb.id='menuBtn';mb.setAttribute('aria-label','Menü öffnen');mb.setAttribute('aria-expanded','false');mb.innerHTML='☰ <span>Menü</span>';
+var sc=document.createElement('div');sc.id='scrim';
+var tb=document.createElement('button');tb.type='button';tb.id='topBtn';tb.setAttribute('aria-label','Nach oben');tb.textContent='↑';
+body.appendChild(mb);body.appendChild(sc);body.appendChild(tb);
+function nav(o){body.classList.toggle('nav-open',o);mb.setAttribute('aria-expanded',o?'true':'false');mb.querySelector('span').textContent=o?'Schließen':'Menü';}
+mb.addEventListener('click',function(){nav(!body.classList.contains('nav-open'))});
+sc.addEventListener('click',function(){nav(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')nav(false)});
+aside.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&window.matchMedia('(max-width:1100px)').matches)nav(false)});
+tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+window.addEventListener('scroll',function(){tb.classList.toggle('on',window.scrollY>900)},{passive:true});
+
+/* ---------- Volltextsuche ---------- */
+var q=document.getElementById('q');q.placeholder='Suchen: Fraktion, Begriff …';q.setAttribute('aria-label','Kompendium durchsuchen');
+var res=document.createElement('div');res.id='qres';res.setAttribute('role','listbox');q.insertAdjacentElement('afterend',res);
+var IDX=null;
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');}
+function build(){IDX=[];var subs=document.querySelectorAll('main .sub[id], main .fhead[id]');
+ subs.forEach(function(s){
+  var t='',n=s.nextElementSibling;
+  while(n&&!n.classList.contains('sub')&&!n.classList.contains('fhead')&&!n.classList.contains('top')){t+=' '+(n.innerText||n.textContent);n=n.nextElementSibling;}
+  var sec=s.closest('section'),grp='';
+  if(sec&&sec.dataset.fid){var h=sec.querySelector('.fhead h1');grp=h?h.textContent:'';}
+  else{var p=s.classList.contains('fhead')?s:null,x=s;while(!p&&x){x=x.previousElementSibling;if(x&&x.classList.contains('fhead'))p=x;}
+   var hp=p?p.querySelector('h1'):null;grp=hp?hp.textContent:'Übersicht';}
+  var title=s.classList.contains('fhead')?(s.querySelector('h1')||s).textContent:s.childNodes[0].textContent.trim();
+  var full=(title+' '+t).replace(/\s+/g,' ').trim();
+  IDX.push({id:s.id,grp:grp,title:title,txt:full,n:norm(full),sec:sec});
+ });}
+function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function snip(txt,term){var i=norm(txt).indexOf(term);if(i<0)return esc(txt.slice(0,110));
+ var a=Math.max(0,i-45),b=Math.min(txt.length,i+term.length+65);
+ return (a?'…':'')+esc(txt.slice(a,i))+'<mark>'+esc(txt.slice(i,i+term.length))+'</mark>'+esc(txt.slice(i+term.length,b))+(b<txt.length?'…':'');}
+function filterNav(v){document.querySelectorAll('aside .fx').forEach(function(d){
+  if(d.dataset.tischHidden==='1')return;
+  var m=!v||(d.dataset.n||'').indexOf(v)>-1||d.textContent.toLowerCase().indexOf(v)>-1||(d.title||'').toLowerCase().indexOf(v)>-1;d.style.display=m?'':'none';});
+ var PP=(function(){try{return JSON.parse(localStorage.getItem('ti4ui')||'{}').grp||{}}catch(e){return{}}})();
+ document.querySelectorAll('aside details.ag').forEach(function(g){if(g.dataset.g==='about'){g.style.display=v?'none':'';return;}
+  if(v){var any=[].some.call(g.querySelectorAll('.fx'),function(x){return x.style.display!=='none'});g.style.display=any?'':'none';if(any)g.open=true;}
+  else{g.style.display='';if(g.dataset.g in PP)g.open=PP[g.dataset.g];else g.open=false;}});}
+var tmr;
+q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(run,120)});
+function run(){var raw=q.value.trim(),v=norm(raw);filterNav(raw.toLowerCase());
+ if(v.length<2){res.classList.remove('on');res.innerHTML='';return;}
+ if(!IDX)build();
+ var words=v.split(/\s+/).filter(Boolean);
+ var hits=IDX.filter(function(e){if(e.sec&&e.sec.style.display==='none')return false;return words.every(function(w){return e.n.indexOf(w)>-1})});
+ hits.sort(function(a,b){var ta=norm(a.title+' '+a.grp).indexOf(words[0])>-1?0:1,tb=norm(b.title+' '+b.grp).indexOf(words[0])>-1?0:1;return ta-tb});
+ var tot=hits.length;hits=hits.slice(0,40);
+ res.innerHTML='<div class="qh">'+(tot?tot+' Treffer'+(tot>40?' (erste 40)':''):'Keine Treffer')+'</div>'+hits.map(function(e){
+  return '<a href="#'+e.id+'" data-id="'+e.id+'">'+esc(e.grp)+(e.grp!==e.title?' · '+esc(e.title):'')+'<small>'+snip(e.txt,words[0])+'</small></a>'}).join('');
+ res.classList.add('on');}
+res.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id);});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=res.querySelector('a');if(f){e.preventDefault();go(f.dataset.id);}}
+ if(e.key==='ArrowDown'){var f2=res.querySelector('a');if(f2){e.preventDefault();f2.focus();}}});
+res.addEventListener('keydown',function(e){var a=document.activeElement;if(e.key==='ArrowDown'&&a.nextElementSibling){e.preventDefault();a.nextElementSibling.focus();}
+ if(e.key==='ArrowUp'){e.preventDefault();(a.previousElementSibling&&a.previousElementSibling.tagName==='A'?a.previousElementSibling:q).focus();}});
+function go(id){var el=document.getElementById(id);if(!el)return;
+ if(window.matchMedia('(max-width:1100px)').matches)nav(false);
+ window.TI4nav(id);res.classList.remove('on');q.value='';filterNav('');
+ var tgt=el.nextElementSibling||el;tgt.classList.remove('flash');void tgt.offsetWidth;tgt.classList.add('flash');}
+
+/* ---------- Vergleichsansicht ---------- */
+var cA=document.getElementById('cA'),cB=document.getElementById('cB'),cOut=document.getElementById('cOut'),cSw=document.getElementById('cSw');
+var F=[].slice.call(document.querySelectorAll('main section[data-fid]')).map(function(s){
+ return {id:s.dataset.fid,name:s.querySelector('.fhead h1').textContent,c:(s.getAttribute('style')||'').replace(/.*--c:\s*([^;]+).*/,'$1'),sec:s}});
+var opts=F.slice().sort(function(a,b){return a.name.replace(/^(Die|Der|Das) /,'').localeCompare(b.name.replace(/^(Die|Der|Das) /,''),'de')})
+ .map(function(f){return '<option value="'+f.id+'">'+esc(f.name)+'</option>'}).join('');
+cA.innerHTML=opts;cB.innerHTML=opts;
+function byId(id){for(var i=0;i<F.length;i++)if(F[i].id===id)return F[i];}
+var CKEY='ti4cmp';try{var sv=JSON.parse(localStorage.getItem(CKEY)||'{}');if(sv.a)cA.value=sv.a;if(sv.b)cB.value=sv.b;}catch(e){}
+if(!cB.value||cB.value===cA.value)cB.selectedIndex=Math.min(1,cB.options.length-1);
+function block(fid,k){var s=document.getElementById(fid+'-'+k);var w=document.createElement('div');if(!s)return w;
+ var n=s.nextElementSibling;while(n&&!n.classList.contains('sub')&&!n.classList.contains('top')){
+  if(!(k==='dp'&&n.classList.contains('fix'))){var c=n.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});w.appendChild(c);}
+  n=n.nextElementSibling;}
+ if(k==='ck'){var t=w.querySelectorAll('.card');var keep=t[t.length-1];w.innerHTML='';if(keep)w.appendChild(keep);}
+ return w;}
+function head(f){var w=document.createElement('div');var st=f.sec.querySelector('.stats'),qu=f.sec.querySelector('.quote');
+ if(st){var c=st.cloneNode(true);c.style.gridTemplateColumns='1fr 1fr';w.appendChild(c);}if(qu)w.appendChild(qu.cloneNode(true));return w;}
+function rates(f){var o={};var rows=f.sec.querySelectorAll('.profile .ptab tr');rows.forEach(function(r){var td=r.querySelectorAll('td');if(td.length>=3)o[td[0].textContent.trim()]=parseFloat(td[2].textContent)||0;});return o;}
+var ROWS=[['ov','Überblick'],['fn','So funktioniert sie'],['bt','Quantensprung'],['ld','Agent · Kommandant · Held'],['un','Mech & Flaggschiff'],['te','Technologiebaum'],['r1','Erste Runde'],['sp','Gegner-Spickzettel']];
+function cell(f,k){var d=document.createElement('div');d.className='cc';d.style.setProperty('--cc',f.c);d.style.setProperty('--c',f.c);
+ if(k==='ov')d.appendChild(head(f));
+ else if(k==='sp'){var o=(window.TI4OPP||{})[f.id];d.innerHTML=o?'<ul><li><b>Gefahr:</b> '+esc(o.threat)+'</li><li><b>Will von dir:</b> '+esc(o.wants)+'</li><li><b>Wie begegnen:</b> '+esc(o.counter)+'</li></ul>':'<p class="hint">Kein Eintrag.</p>';}
+ else d.appendChild(block(f.id,k));
+ d.insertAdjacentHTML('beforeend','<p class="hint"><a href="#'+f.id+(k==='ov'||k==='sp'?'':'-'+k)+'">→ im Kompendium</a></p>');return d;}
+function render(){var a=byId(cA.value),b=byId(cB.value);if(!a||!b){cOut.innerHTML='<p class="hint">Wähle zwei Fraktionen.</p>';return;}
+ try{localStorage.setItem(CKEY,JSON.stringify({a:a.id,b:b.id}))}catch(e){}
+ var g=document.createElement('div');g.className='cmp';
+ [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="fi" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> ';h.appendChild(document.createTextNode(f.name));g.appendChild(h);});
+ ROWS.forEach(function(r){var t=document.createElement('div');t.className='crow';t.textContent=r[1];g.appendChild(t);g.appendChild(cell(a,r[0]));g.appendChild(cell(b,r[0]));});
+ var ra=rates(a),rb=rates(b),keys=Object.keys(ra);
+ var t=document.createElement('div');t.className='crow';t.textContent='Bewertung im Vergleich ◆ Einschätzung';g.appendChild(t);
+ var bx=document.createElement('div');bx.className='card';bx.style.gridColumn='1/-1';
+ bx.innerHTML=keys.map(function(k){var x=ra[k]||0,y=rb[k]||0;
+  return '<div class="cbar"><span>'+esc(k)+'</span><div class="bar"><i style="width:'+x*10+'%;background:'+a.c+'"></i></div><b'+(x>y?' style="color:var(--ok)"':'')+'>'+x+'</b><div class="bar"><i style="width:'+y*10+'%;background:'+b.c+'"></i></div><b'+(y>x?' style="color:var(--ok)"':'')+'>'+y+'</b></div>'}).join('<div style="height:6px"></div>');
+ g.appendChild(bx);
+ if(a.id===b.id)cOut.innerHTML='<p class="hint" style="color:#ff8fa1">Bitte zwei verschiedene Fraktionen wählen.</p>';else{cOut.innerHTML='';cOut.appendChild(g);}
+ IDX=null;}
+cA.addEventListener('change',render);cB.addEventListener('change',render);
+cSw.addEventListener('click',function(){var t=cA.value;cA.value=cB.value;cB.value=t;render();});
+render();
+})();
+;
+(function(){
+"use strict";
+var D=document,B=D.body,main=D.querySelector('main');
+/* ---------- Einstellungen ---------- */
+var KEY='ti4ui',P={mode:'easy',theme:'',fs:15.5,fav:[],recent:[],last:'',tabs:{}};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in sv)P[k]=sv[k];}catch(e){}
+if(!P.theme)P.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t){var x=D.getElementById('toast');x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(function(){x.classList.remove('on')},1800)}
+
+/* ---------- Fraktionsdaten ---------- */
+var F=[].slice.call(D.querySelectorAll('section.fpage')).map(function(s,i){
+ var kick=(s.querySelector('.fhead .kick').dataset.raw||s.querySelector('.fhead .kick').textContent).split(' · ');
+ var diff=(kick[kick.length-1].match(/SCHWIERIGKEIT (\w+)/)||[])[1]||'';
+ var origin=kick[0];
+ var tags=kick.slice(1,-1).map(function(t){return t.charAt(0)+t.slice(1).toLowerCase()});
+ var q=s.querySelector('.quote');
+ return {id:s.dataset.fid,i:i,sec:s,name:s.querySelector('.fhead h1').textContent,em:'',code:s.querySelector('.fhead .em').dataset.code,ft:s.querySelector('.fhead .em').style.getPropertyValue('--ft'),
+  c:(s.getAttribute('style')||'').replace(/.*--c:\s*([^;]+).*/,'$1'),origin:origin,diff:diff.charAt(0)+diff.slice(1).toLowerCase(),tags:tags,quote:q?q.textContent:''};});
+function badge(f,c){return '<span class="fi'+(c?' '+c:'')+'" style="--fc:'+f.c+';--ft:'+f.ft+'" aria-hidden="true">'+f.code+'</span>'}
+F.forEach(function(f){f.rt={};[].forEach.call(f.sec.querySelectorAll('.profile .ptab tr'),function(r){var td=r.querySelectorAll('td');if(td.length>=3)f.rt[td[0].textContent.trim()]=parseFloat(td[2].textContent.replace(',','.'))||0});var v=Object.keys(f.rt).map(function(k){return f.rt[k]});f.avg=v.length?v.reduce(function(a,b){return a+b},0)/v.length:0;});
+var FI={};F.forEach(function(f){FI[f.id]=f});
+function oKey(o){return /PROPHEZEIUNG/.test(o)?'pok':/THUNDER/.test(o)?'te':'base'}
+var ONAME={base:'Grundspiel',pok:'Prophezeiung der Könige',te:"Thunder's Edge"};
+
+/* ---------- Grundgerüst: Topbar, Popover, Toast ---------- */
+var tb=D.createElement('div');tb.id='topbar';
+tb.innerHTML='<div id="crumb"></div><a id="tbmini" href="#" aria-label="Nach oben zur Fraktion"></a>'+
+ '<div class="tb-grp"><button type="button" class="tbtn" id="prevBtn" title="Vorherige Fraktion (←)" aria-label="Vorherige Fraktion">‹</button><button type="button" class="tbtn" id="nextBtn" title="Nächste Fraktion (→)" aria-label="Nächste Fraktion">›</button><button type="button" class="tbtn" id="favBtn" aria-pressed="false" title="Als Favorit merken">☆<span class="lbl">Merken</span></button></div>'+
+ '<button type="button" class="tbtn" id="setBtn" aria-expanded="false" aria-label="Ansicht einstellen" title="Ansicht einstellen">⚙</button><div id="tbset"><div class="seg" role="group" aria-label="Ansicht"><button type="button" data-m="easy" title="Einsteiger: ohne Quellen-Details">Einsteiger</button><button type="button" data-m="pro" title="Profi: mit Quellen und allen Markierungen">Profi</button></div>'+
+ '<div class="tb-grp"><button type="button" class="tbtn" id="fsDown" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button><button type="button" class="tbtn" id="fsUp" aria-label="Schrift größer" title="Schrift größer">A+</button><button type="button" class="tbtn" id="thBtn" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">◐</button></div></div>';
+main.insertBefore(tb,main.firstChild);
+var setBtn=tb.querySelector('#setBtn');setBtn.addEventListener('click',function(e){e.stopPropagation();var o=!tb.classList.contains('setopen');tb.classList.toggle('setopen',o);setBtn.setAttribute('aria-expanded',o?'true':'false')});
+D.addEventListener('click',function(e){if(!e.target.closest('#tbset')&&!e.target.closest('#setBtn')){tb.classList.remove('setopen');setBtn.setAttribute('aria-expanded','false')}});
+var pop=D.createElement('div');pop.id='glpop';pop.setAttribute('role','tooltip');B.appendChild(pop);
+var ts=D.createElement('div');ts.id='toast';ts.setAttribute('aria-live','polite');B.appendChild(ts);
+
+function applyPrefs(){
+ B.classList.toggle('easy',P.mode==='easy');B.classList.toggle('light',P.theme==='light');
+ D.documentElement.style.setProperty('--fs',P.fs+'px');
+ [].forEach.call(tb.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',b.dataset.m===P.mode?'true':'false')});
+ D.getElementById('thBtn').textContent=P.theme==='light'?'☾':'☀';
+ D.querySelectorAll('aside .fl').forEach(function(a){a.classList.toggle('isfav',P.fav.indexOf(a.dataset.id)>-1)});
+ if(typeof renderAsMe==='function')renderAsMe();
+}
+tb.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;P.mode=b.dataset.m;save();applyPrefs();
+ toast(P.mode==='easy'?'Einsteiger-Ansicht: Quellen-Details ausgeblendet':'Profi-Ansicht: alle Quellen und Markierungen sichtbar');
+ var t=cur.f&&cur.f.sec.querySelector('.tabbtn[aria-selected="true"]');if(P.mode==='easy'&&t&&t.dataset.tab==='qc')setTab(cur.f,'ov',true);});
+D.getElementById('thBtn').addEventListener('click',function(){P.theme=P.theme==='light'?'dark':'light';save();applyPrefs()});
+D.getElementById('fsUp').addEventListener('click',function(){P.fs=Math.min(20,Math.round((P.fs+1)*2)/2);save();applyPrefs();toast('Schriftgröße '+Math.round(P.fs/15.5*100)+' %')});
+D.getElementById('fsDown').addEventListener('click',function(){P.fs=Math.max(13,Math.round((P.fs-1)*2)/2);save();applyPrefs();toast('Schriftgröße '+Math.round(P.fs/15.5*100)+' %')});
+function isFav(id){return P.fav.indexOf(id)>-1}
+function toggleFav(id){var i=P.fav.indexOf(id);if(i>-1)P.fav.splice(i,1);else P.fav.push(id);save();applyPrefs();updFav();renderHomeLists();
+ [].forEach.call(D.querySelectorAll('.gstar[data-id="'+id+'"]'),function(b){b.setAttribute('aria-pressed',isFav(id)?'true':'false');b.textContent=isFav(id)?'★':'☆'});
+ toast(isFav(id)?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt');}
+function updFav(){var b=D.getElementById('favBtn');if(!cur.f)return;var on=isFav(cur.f.id);b.setAttribute('aria-pressed',on?'true':'false');b.firstChild.textContent=on?'★':'☆';}
+D.getElementById('favBtn').addEventListener('click',function(){if(cur.f)toggleFav(cur.f.id)});
+D.getElementById('prevBtn').addEventListener('click',function(){step(-1)});
+D.getElementById('nextBtn').addEventListener('click',function(){step(1)});
+function step(d){if(!cur.f)return;var n=F[(cur.f.i+d+F.length)%F.length];go(n.id);}
+
+/* ---------- Tabs ---------- */
+var TABN={};
+F.forEach(function(f){
+ var btns=[].slice.call(f.sec.querySelectorAll('.tabbtn')),pans=[].slice.call(f.sec.querySelectorAll('.tabp'));
+ btns.forEach(function(b){TABN[b.dataset.tab]=b.querySelector('.tl').textContent;b.id=f.id+'-tab-'+b.dataset.tab;b.setAttribute('aria-controls',f.id+'-pan-'+b.dataset.tab)});
+ pans.forEach(function(p,i){p.id=f.id+'-pan-'+p.dataset.tab;p.setAttribute('aria-labelledby',f.id+'-tab-'+p.dataset.tab);
+  var nx=pans[i+1];if(nx&&nx.dataset.tab!=='qc'){var w=D.createElement('div');w.className='tabnext';w.innerHTML='<button type="button" data-go="'+nx.dataset.tab+'">Weiter: '+esc(btns[i+1].querySelector('.tl').textContent)+' →</button>';p.appendChild(w);}});
+ f.sec.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('.tabbtn');if(b)setTab(f,b.dataset.tab,true)});
+ f.sec.querySelector('.tabs').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();e.stopPropagation();
+  var vis=btns.filter(function(b){return b.offsetParent!==null});var i=vis.indexOf(D.activeElement);var n=vis[(i+(e.key==='ArrowRight'?1:-1)+vis.length)%vis.length];n.focus();setTab(f,n.dataset.tab,true);});
+ f.sec.addEventListener('click',function(e){var b=e.target.closest('.tabnext button');if(b)setTab(f,b.dataset.go,true)});
+ var pg=f.sec.querySelector('.pager'),pv=F[(f.i-1+F.length)%F.length],nx=F[(f.i+1)%F.length];
+ pg.innerHTML='<a href="#'+pv.id+'"><small>← Vorherige Fraktion</small>'+badge(pv)+' '+esc(pv.name)+'</a><a class="nx" href="#'+nx.id+'"><small>Nächste Fraktion →</small>'+badge(nx)+' '+esc(nx.name)+'</a>';
+});
+function setTab(f,t,user){
+ [].forEach.call(f.sec.querySelectorAll('.tabbtn'),function(b){var on=b.dataset.tab===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
+ [].forEach.call(f.sec.querySelectorAll('.tabp'),function(p){p.classList.toggle('on',p.dataset.tab===t)});
+ P.tabs[f.id]=t;save();
+ if(user){var tabs=f.sec.querySelector('.tabs');var fixed=getComputedStyle(tabs).position==='fixed';var an=fixed?f.sec.querySelector('.tabp.on'):tabs;var y=an.getBoundingClientRect().top+window.scrollY-tbh()-(fixed?10:0);
+  if(window.scrollY>y)window.scrollTo(0,y);
+  var first=f.sec.querySelector('.tabp.on .sub');history.replaceState(null,'','#'+(t==='ov'?f.id:(first?first.id:f.id)));glossPage(f.sec);}
+}
+function tbh(){return tb.offsetHeight||58}
+
+/* ---------- Router ---------- */
+var cur={page:null,f:null};
+function pageOf(el){return el.closest('.page')}
+function route(){
+ var id=decodeURIComponent(location.hash.slice(1))||'home';var el=D.getElementById(id);
+ if(!el){id='home';el=D.getElementById('home');}
+ var pg=pageOf(el);if(!pg)return;
+ if(cur.page!==pg){if(cur.page)cur.page.classList.remove('on');pg.classList.add('on');cur.page=pg;}
+ cur.f=pg.classList.contains('fpage')?FI[pg.dataset.fid]:null;
+ if(pg.style.display==='none')pg.style.display='';
+ var scrollTo=null;
+ if(cur.f){var tp=el.closest('.tabp');var t=tp?tp.dataset.tab:(P.tabs[cur.f.id]&&!(P.mode==='easy'&&P.tabs[cur.f.id]==='qc')?P.tabs[cur.f.id]:'ov');
+  setTab(cur.f,t,false);
+  if(tp&&el.id!==cur.f.id&&tp.querySelector('.sub')!==el){scrollTo=el;}
+  else if(tp){var tabs=cur.f.sec.querySelector('.tabs');window.scrollTo(0,0);scrollTo=null;}
+  addRecent(cur.f.id);}
+ if(scrollTo){requestAnimationFrame(function(){scrollTo.scrollIntoView({block:'start'});flash(scrollTo)})}
+ else if(el===pg||el.classList.contains('fhead')||id==='home'||id==='ov'||(cur.f)){window.scrollTo(0,0)}
+ else{requestAnimationFrame(function(){el.scrollIntoView({block:'start'});flash(el)})}
+ // Topbar
+ B.classList.remove('hmin');var mini=D.getElementById('tbmini');if(cur.f){mini.innerHTML=badge(cur.f)+'<span>'+esc(cur.f.name)+'</span>';mini.href='#'+cur.f.id;}
+ ['prevBtn','nextBtn','favBtn'].forEach(function(b){D.getElementById(b).hidden=!cur.f});updFav();
+ crumb(pg,el);markAside(pg,id);renderAsMe();
+ if(id!=='home'){P.last=id;save();}
+ if(pg.id==='pg-home')renderHomeLists();
+ glossPage(pg);hidePop();
+ if(B.classList.contains('nav-open')){B.classList.remove('nav-open')}
+}
+function flash(el){var t=el.classList.contains('sub')?(el.nextElementSibling&&el.nextElementSibling.classList.contains('hint')?el.nextElementSibling.nextElementSibling:el.nextElementSibling):el;if(!t)return;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');}
+function pageTitle(pg){if(pg.id==='pg-home')return 'Startseite';var h=pg.querySelector('.fhead h1,.hero h1');return h?h.textContent:'';}
+function crumb(pg,el){var c=D.getElementById('crumb');var t=pageTitle(pg);
+ if(pg.id==='pg-home'){c.innerHTML='<b><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"vertical-align:-2px\" aria-label=\"Startseite\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/></svg> Startseite</b>';D.title='TI4 Strategie-Kompendium';return;}
+ var mid=cur.f?'<a href="#home">Fraktionen</a> › ':(pg.id==='pg-about'?'':'<a href="#home">Grundlagen</a> › ');
+ c.innerHTML='<a href="#home"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"vertical-align:-2px\" aria-label=\"Startseite\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/></svg></a> › '+mid+'<b>'+esc(t)+'</b>';D.title=t+' · TI4 Kompendium';}
+function markAside(pg,id){D.querySelectorAll('aside a.cur').forEach(function(a){a.classList.remove('cur')});
+ var key=cur.f?cur.f.id:(pg.querySelector('.fhead[id]')||{}).id||id;
+ var a=D.querySelector('aside .agb a[href="#'+key+'"]')||D.querySelector('aside .agb a[href="#'+id+'"]')||D.querySelector('aside a[href="#'+key+'"]');if(a){a.classList.add('cur');D.querySelectorAll('aside details.ag details.fx[open]').forEach(function(x){if(!x.contains(a))x.open=false});var d=a.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}
+  var r=a.getBoundingClientRect(),asd=D.querySelector('aside');if(r.top<0||r.bottom>window.innerHeight)a.scrollIntoView({block:'nearest'});}}
+function go(id){if(location.hash==='#'+id)route();else location.hash=id;}
+window.TI4nav=go;
+window.addEventListener('hashchange',route);
+function addRecent(id){var i=P.recent.indexOf(id);if(i>-1)P.recent.splice(i,1);P.recent.unshift(id);P.recent=P.recent.slice(0,6);save();renderAsMe();}
+function renderAsMe(){var el=D.getElementById('asMe');if(!el)return;var h='';
+ var fav=P.fav.map(function(i){return FI[i]}).filter(Boolean);
+ if(fav.length)h+='<div class="mh">★ FAVORITEN</div>'+fav.map(function(f){return '<a href="#'+f.id+'">'+badge(f)+'<span>'+esc(f.name.replace(/^(Das|Die|Der) /,''))+'</span></a>'}).join('');
+ var rec=P.recent.map(function(i){return FI[i]}).filter(Boolean).filter(function(f){return P.fav.indexOf(f.id)<0}).slice(0,3);
+ if(rec.length)h+='<div class="mh">ZULETZT</div>'+rec.map(function(f){return '<a href="#'+f.id+'">'+badge(f)+'<span>'+esc(f.name.replace(/^(Das|Die|Der) /,''))+'</span></a>'}).join('');
+ el.innerHTML=h;if(cur&&cur.f){var c=el.querySelector('a[href="#'+cur.f.id+'"]');if(c)c.classList.add('cur');}}
+/* Gruppen auf/zu merken */
+(function(){P.grp=P.grp||{};D.querySelectorAll('aside details.ag').forEach(function(d){var g=d.dataset.g;if(g in P.grp)d.open=P.grp[g];
+ d.addEventListener('toggle',function(){if(D.getElementById('q').value.trim())return;P.grp[g]=d.open;save();});});})();
+
+/* ---------- Startseite ---------- */
+var home=D.getElementById('home');
+home.innerHTML='<div class="home-hero"><div class="kick">TWILIGHT IMPERIUM 4 · GRUNDSPIEL · PROPHEZEIUNG DER KÖNIGE · CODEX · THUNDER\'S EDGE</div><h1>Strategie-Kompendium</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft. Wähle unten eine Fraktion – oder starte mit einer der Abkürzungen.</p></div>'+
+ '<div class="tiles">'+
+ '<a class="tile" href="#galerie" data-scroll="1" style="--tc:#5cc8ff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>Alle Fraktionen</b><span>Alle 30 auf einen Blick, mit Filtern</span></a>'+
+ '<a class="tile" href="#zd" style="--tc:#ff9f43"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-1.5 2.6 7 .4 11.5-2.6s7.5-6.8 5.5-7.4"/></svg></div><b>Am Spieltisch</b><span>Eure Fraktionen, Nachbarn, Gegner</span></a>'+
+ '<a class="tile" href="#zcmp" style="--tc:#a98bff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div><b>Vergleichen</b><span>Zwei Fraktionen nebeneinander</span></a>'+
+ '<a class="tile" href="#zhl" style="--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><b>Grundlagen lernen</b><span>Der Lernpfad in 10 Schritten – unten</span></a></div>'+
+ '<div class="hrow"><h2>Dein Lernpfad</h2><small>10 Grundlagen-Schritte, danach deine Fraktion</small></div><ol class="lpath lp8"><li><a href="#zhl"><span class="ln">1</span><b>Begriffe</b></a></li><li><a href="#za0"><span class="ln">2</span><b>Strategie</b></a></li><li><a href="#ztb"><span class="ln">3</span><b>Technologien</b></a></li><li><a href="#zc"><span class="ln">4</span><b>Fraktion wählen</b></a></li><li><a href="#zb"><span class="ln">5</span><b>Expedition</b></a></li><li><a href="#zrel"><span class="ln">6</span><b>Relikte</b></a></li><li><a href="#zlp"><span class="ln">7</span><b>Legendäre Planeten</b></a></li><li><a href="#zd"><span class="ln">8</span><b>Tisch &amp; Gegner</b></a></li><li><a href="#zcmp"><span class="ln">9</span><b>Vergleichen</b></a></li><li><a href="#zgl"><span class="ln">10</span><b>Deutsche Namen</b></a></li><li><a href="#galerie" class="lpgo"><span class="ln">→</span><b>Fraktion lesen</b></a></li></ol>'+
+ '<div id="hLists"></div>'+
+ '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small></div>'+
+ '<div class="filters"><input id="gQ" type="search" placeholder="Name oder Spielstil filtern, z. B. „Handel“ …" aria-label="Fraktionen filtern">'+
+ '<div class="fgroup" data-k="o" role="group" aria-label="Erweiterung"><button type="button" data-v="" aria-pressed="true">Alle</button><button type="button" data-v="base">Grundspiel</button><button type="button" data-v="pok">Prophezeiung</button><button type="button" data-v="te">Thunder\'s Edge</button></div>'+
+ '<div class="fgroup" data-k="d" role="group" aria-label="Schwierigkeit"><button type="button" data-v="" aria-pressed="true">Jede Schwierigkeit</button><button type="button" data-v="Niedrig">Leicht</button><button type="button" data-v="Mittel">Mittel</button><button type="button" data-v="Hoch">Schwer</button></div>'+
+ '<div class="fgroup" data-k="f" role="group" aria-label="Favoriten"><button type="button" data-v="1" aria-pressed="false">★ Nur Favoriten</button></div></div>'+
+ '<div class="sortbar"><label>Sortieren nach <select id="gSort"><option value="">Name (A–Z)</option><option value="_avg">Gesamtwert (Durchschnitt)</option><option value="Mobilität">Mobilität</option><option value="Kampfkraft">Kampfkraft</option><option value="Wirtschaft">Wirtschaft</option><option value="Diplomatie">Diplomatie</option><option value="Expansion">Expansion</option><option value="Verteidigung">Verteidigung</option><option value="Spielende">Spielende</option><option value="Fehlertoleranz">Fehlertoleranz</option><option value="_diff">Schwierigkeit (leicht zuerst)</option></select></label><label>Stark in <select id="gStr"><option value="">– egal –</option><option value="Mobilität">Mobilität</option><option value="Kampfkraft">Kampfkraft</option><option value="Wirtschaft">Wirtschaft</option><option value="Diplomatie">Diplomatie</option><option value="Expansion">Expansion</option><option value="Verteidigung">Verteidigung</option><option value="Spielende">Spielende</option><option value="Fehlertoleranz">Fehlertoleranz</option></select></label><label>mindestens <select id="gMin"><option>6</option><option selected>7</option><option>8</option><option>9</option></select></label><span class="sinfo" id="gStrHint" tabindex="0" title="Werte aus dem Stärkeprofil jeder Fraktion (1–10, ◆ Einschätzung)" aria-label="Werte aus dem Stärkeprofil jeder Fraktion, 1 bis 10, Einschätzung"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span></div>'+
+ '<div class="gallery" id="gal"></div>'+
+ '<p class="note" style="margin-top:22px"><b>Tipps:</b> Mit <b>/</b> springst du in die Suche, mit <b>←</b> und <b>→</b> blätterst du zwischen Fraktionen, mit <b>1–5</b> wechselst du die Reiter. Oben rechts stellst du Einsteiger- oder Profi-Ansicht, Schriftgröße und Hell/Dunkel ein. Unterstrichene Begriffe kannst du antippen.</p>';
+var G={q:'',o:'',d:'',f:'',sort:'',str:'',min:7};
+var DIFF={Niedrig:'d1',Mittel:'d2',Hoch:'d3'},DIFFN={Niedrig:'Leicht',Mittel:'Mittel',Hoch:'Schwer'};
+function rv1(f,k){var v=k==='_avg'?f.avg:(f.rt[k]||0);var lab=k==='_avg'?'Gesamt':k;return '<span class="grv"><span>'+esc(lab)+'</span><i><em style="width:'+(v*10)+'%"></em></i><b>'+String(Math.round(v*10)/10).replace('.',',')+'</b></span>';}
+function rv(f){var ks=[];if(G.sort&&G.sort!=='_diff')ks.push(G.sort);if(G.str&&ks.indexOf(G.str)<0)ks.push(G.str);return ks.map(function(k){return rv1(f,k)}).join('');}
+function card(f){return '<a class="gcard" href="#'+f.id+'" style="--cc:'+f.c+'">'+badge(f,'big')+'<b>'+esc(f.name)+'</b>'+rv(f)+'<span class="gt">'+esc(f.tags.join(' · '))+'</span><span class="gq">'+esc(f.quote)+'</span><span class="gbadges"><span class="gb">'+esc(ONAME[oKey(f.origin)])+'</span><span class="gb '+(DIFF[f.diff]||'')+'">'+esc(DIFFN[f.diff]||f.diff)+'</span></span>'+
+ '<button type="button" class="gstar" data-id="'+f.id+'" aria-pressed="'+(isFav(f.id)?'true':'false')+'" aria-label="Favorit '+esc(f.name)+'">'+(isFav(f.id)?'★':'☆')+'</button></a>';}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function renderGal(){var q=norm(G.q.trim());
+ var L=F.filter(function(f){return(!G.o||oKey(f.origin)===G.o)&&(!G.d||f.diff===G.d)&&(!G.f||isFav(f.id))&&(!q||norm(f.name+' '+f.tags.join(' ')+' '+f.quote+' '+f.origin).indexOf(q)>-1)&&(!G.str||(f.rt[G.str]||0)>=G.min)});
+ var DO={Niedrig:0,Mittel:1,Hoch:2},nm=function(f){return f.name.replace(/^(Das|Die|Der) /,'')};
+ L.sort(function(a,b){var d=0;if(G.sort==='_avg')d=b.avg-a.avg;else if(G.sort==='_diff')d=(DO[a.diff]||0)-(DO[b.diff]||0);else if(G.sort)d=(b.rt[G.sort]||0)-(a.rt[G.sort]||0);return d||nm(a).localeCompare(nm(b),'de')});
+ D.getElementById('gal').innerHTML=L.length?L.map(card).join(''):'<div class="gempty">Keine Fraktion passt zu diesen Filtern. <button type="button" class="chip" id="gReset">Filter zurücksetzen</button></div>';
+ D.getElementById('gCount').textContent=(L.length===F.length?'30 Fraktionen':L.length+' von 30')+(G.sort?' · sortiert nach '+(G.sort==='_avg'?'Gesamtwert':G.sort==='_diff'?'Schwierigkeit':G.sort):'');}
+home.addEventListener('click',function(e){
+ var s=e.target.closest('.gstar');if(s){e.preventDefault();e.stopPropagation();toggleFav(s.dataset.id);if(G.f)renderGal();return;}
+ var fb=e.target.closest('.fgroup button');if(fb){var g=fb.parentNode,k=g.dataset.k;
+  if(k==='f'){G.f=G.f?'':'1';fb.setAttribute('aria-pressed',G.f?'true':'false');}
+  else{G[k]=fb.dataset.v;[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b===fb?'true':'false')});}
+  renderGal();return;}
+ if(e.target.id==='gReset'){G={q:'',o:'',d:'',f:'',sort:G.sort,str:'',min:7};D.getElementById('gQ').value='';D.getElementById('gStr').value='';D.getElementById('gMin').value='7';[].forEach.call(home.querySelectorAll('.fgroup'),function(g){[].forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',(i===0&&g.dataset.k!=='f')?'true':'false')})});renderGal();return;}
+ var t=e.target.closest('a[data-scroll]');if(t){e.preventDefault();D.getElementById('galerie').scrollIntoView({behavior:'smooth'});setTimeout(function(){D.getElementById('gQ').focus({preventScroll:true})},400);}
+});
+D.getElementById('gQ').addEventListener('input',function(){G.q=this.value;renderGal()});
+['gSort','gStr','gMin'].forEach(function(id){D.getElementById(id).addEventListener('change',function(){G.sort=D.getElementById('gSort').value;G.str=D.getElementById('gStr').value;G.min=+D.getElementById('gMin').value;D.getElementById('gMin').disabled=!G.str;P.gsort=G.sort;save();renderGal()})});
+if(P.gsort){G.sort=P.gsort;D.getElementById('gSort').value=P.gsort;}D.getElementById('gMin').disabled=true;
+function chip(f){return '<a class="chip" href="#'+f.id+'" style="--cc:'+f.c+'">'+badge(f)+esc(f.name)+'</a>'}
+function renderHomeLists(){var h='';
+ if(P.last&&P.last!=='home'){var el=D.getElementById(P.last);if(el){var pg=pageOf(el);var t=pageTitle(pg);var sub=el.classList.contains('sub')?' – '+el.childNodes[0].textContent.replace(/^\d+ · /,'').trim():'';
+  h+='<div class="hrow"><h2>Weiterlesen</h2></div><div class="chips"><a class="chip" href="#'+esc(P.last)+'">↩ '+esc(t+sub)+'</a></div>';}}
+ var fav=P.fav.map(function(i){return FI[i]}).filter(Boolean);
+ if(fav.length)h+='<div class="hrow"><h2>★ Deine Favoriten</h2></div><div class="chips">'+fav.map(chip).join('')+'</div>';
+ var rec=P.recent.map(function(i){return FI[i]}).filter(Boolean).filter(function(f){return !isFav(f.id)});
+ if(rec.length)h+='<div class="hrow"><h2>Zuletzt angesehen</h2></div><div class="chips">'+rec.map(chip).join('')+'</div>';
+ D.getElementById('hLists').innerHTML=h;}
+
+/* ---------- Begriffe zum Antippen ---------- */
+var GL=[
+['Massenprodukte?n?','Massenprodukte','Deine Handelsware für andere Spieler. Gibst du sie weiter, werden sie beim Empfänger zu Handelswaren. Aufgefüllt werden sie über die Strategiekarte Handel.'],
+['Handelswaren?','Handelswaren','Spielgeld: Jede Handelsware zählt als 1 Ressource oder 1 Einfluss.'],
+['Kommandomarkern?','Kommandomarker','Deine Währung für Züge. Sie liegen in drei Bereichen: Taktik (Aktionen), Flotte (wie viele Schiffe pro System) und Strategie (Sekundärfähigkeiten nutzen).'],
+['Strategiemarkern?','Strategiemarker','Ein Kommandomarker aus deinem Strategiebereich. Damit nutzt du die Sekundärfähigkeit der Strategiekarte eines anderen Spielers – oder bezahlst manche Fraktionsfähigkeiten.'],
+['Strategiepools?','Strategiepool','Der Strategiebereich auf deinem Kommandoblatt. Marker dort nutzt du für Sekundärfähigkeiten.'],
+['Flottenpools?','Flottenpool','Der Flottenbereich auf deinem Kommandoblatt. Er begrenzt, wie viele Schiffe (ohne Jäger) in einem System stehen dürfen.'],
+['PVS','PVS','Planetares Verteidigungssystem: schießt mit Weltraumkanone auf Schiffe und schützt mit Planetarem Schild vor Bombardement.'],
+['Schadensresistenz','Schadensresistenz','Die Einheit ignoriert einen Treffer und wird dafür nur beschädigt. Erst ein zweiter Treffer zerstört sie.'],
+['Jägerabwehr','Jägerabwehr','Manche Schiffe – vor allem Zerstörer – schießen vor dem Raumkampf gezielt auf gegnerische Jäger.'],
+['Bombardements?','Bombardement','Schiffe beschießen vor der Landung die Bodentruppen auf einem Planeten.'],
+['Weltraumkanonen?','Weltraumkanone','Fähigkeit z. B. von PVS: schießt auf Schiffe, die in das System oder ein Nachbarsystem kommen.'],
+['Planetare[nr]? Schild','Planetarer Schild','Verhindert Bombardement auf diesen Planeten.'],
+['Quantensprünge?n?','Quantensprung','Die besondere Fraktionsfähigkeit aus Thunder’s Edge. Du schaltest ihn mit deinem ersten Expeditions-Segment frei.'],
+['Expeditions?(?:-Segment(?:e|s)?)?','Expedition','Neu in Thunder’s Edge: Am Ende deines Zuges bezahlst du ein Segment (z. B. 3 Handelswaren). Dein erstes Segment schaltet deinen Quantensprung frei.'],
+['Zerbrochenen? Dimension','Zerbrochene Dimension','Zusätzlicher Spielbereich aus Thunder’s Edge. Seine Planeten bringen Relikte, einer sogar einen Siegpunkt.'],
+['Mecatol Rex','Mecatol Rex','Der Planet in der Mitte. Wer ihn zuerst erobert, startet die Agendaphase. Mit der Strategiekarte Imperium bringt er einen Siegpunkt.'],
+['Vertragskarten?','Vertragskarte','Jede Fraktion hat Vertragskarten, die sie anderen geben kann – meist als Teil einer Abmachung.'],
+['Raumwerften?','Raumwerft','Das Gebäude, in dem du Einheiten baust. Wie viel du bauen kannst, zeigt der Wert Produktion.'],
+['Relikte?n?','Relikt','Mächtige Einzelkarte. Du bekommst sie z. B. aus 3 passenden Fragmenten oder von Planeten der Zerbrochenen Dimension.'],
+['Fragmente?n?','Fragment','Bekommst du beim Erkunden. Drei passende Fragmente tauschst du gegen ein Relikt.'],
+['Wilde[nm]? Raum|Wilder Raum','Wilder Raum','Leere Systeme ohne Planeten mit einem Erkundungsmarker. Deine Schiffe dort können ihn erkunden.'],
+['Spezialisierung(?:en)?','Technologie-Spezialisierung','Farbiges Symbol auf manchen Planeten. Beim Erforschen ersetzt es eine Voraussetzung dieser Farbe.'],
+['Abwartez[uü]ge?','Abwartezug','Eine billige Aktion statt zu passen – so siehst du erst, was die anderen tun.'],
+['Startbereichs?','Startbereich','Die Systeme um dein Heimatsystem, die du in den ersten Runden normalerweise besetzt.'],
+['Agenda-?[pP]hase','Agendaphase','Ab der Eroberung von Mecatol Rex wird jede Runde über zwei Gesetze abgestimmt. Deine Stimmen entsprechen dem Einfluss deiner Planeten.'],
+['Geheimauftr[aä]ge?n?','Geheimauftrag','Ein Auftrag, den nur du kennst. Erfüllst du ihn, bekommst du einen Siegpunkt.'],
+['Kriegssonnen?','Kriegssonne','Das stärkste Schiff im Spiel. Ihr Bombardement ignoriert Planetare Schilde.'],
+['Koexist\\w*','Koexistenz','Eigene Einheiten stehen mit denen eines anderen Spielers auf demselben Planeten, ohne dass gekämpft wird.'],
+['Statusphase','Statusphase','Rundenende: Aufträge werten, neue Kommandomarker nehmen, Planeten und Karten bereitmachen.'],
+['Aktionsphase','Aktionsphase','Reihum macht jeder eine Aktion, bis alle gepasst haben.'],
+['Strategiephase','Strategiephase','Rundenbeginn: Jeder wählt eine Strategiekarte.'],
+['erschöpf(?:en|t|e|st)','Erschöpfen','Karte oder Planet umdrehen – für diese Runde verbraucht. In der Statusphase wird alles wieder bereitgemacht.'],
+['Wurmloch-Nexus','Wurmloch-Nexus','Ein Sondersystem, das über Wurmlöcher erreichbar ist. Dort liegt der Planet Mallice.'],
+['Gravitationsstrudels?','Gravitationsstrudel','Anomalie: Schiffe, die hindurchfliegen, bekommen +1 Bewegung, können aber zerstört werden.'],
+['Asteroidenfelde?r?n?','Asteroidenfeld','Anomalie: Schiffe dürfen sich nicht hinein oder hindurch bewegen (Ausnahmen über Technologien).'],
+['Synergie','Synergie','Die zwei Technologiefarben auf der Quantensprung-Karte. Technologien dieser Farben zählen beim Forschen wahlweise als die andere Farbe.'],
+['Kommandant(?:en)?','Kommandant','Anführer, den du über eine Bedingung freischaltest. Danach wirkt er dauerhaft.'],
+['Helden?','Held','Anführer, den du mit 3 erfüllten Aufträgen freischaltest. Er wirkt einmal im Spiel, dafür sehr stark.'],
+['Aufwertung(?:en)?','Aufwertung','Technologie, die eine Einheit verbessert, z. B. Träger II.']
+];
+var GLRE=new RegExp('(?<![\\p{L}\\d-])('+GL.map(function(g){return g[0]}).join('|')+')(?![\\p{L}\\d])','u');
+var GLONE=GL.map(function(g){return new RegExp('^(?:'+g[0]+')$','u')});
+var SKIP=/^(A|BUTTON|SELECT|OPTION|INPUT|TEXTAREA|H1|H2|SCRIPT|STYLE|TH|LABEL|SUMMARY)$/;
+function glossPage(root){var scope=root.classList.contains('fpage')?root.querySelector('.tabp.on'):root;if(!scope||scope.dataset.gl)return;scope.dataset.gl='1';
+ var used={},walker=D.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentNode;while(p&&p!==scope){if(SKIP.test(p.nodeName)||(p.classList&&(p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabnext')||p.classList.contains('chk'))))return NodeFilter.FILTER_REJECT;p=p.parentNode;}
+  return GLRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){var txt=n.nodeValue,re=new RegExp(GLRE.source,'gu'),m,last=0,frag=null;
+  while((m=re.exec(txt))){var gi=-1;for(var i=0;i<GLONE.length;i++){if(GLONE[i].test(m[1])){gi=i;break;}}if(gi<0||used[gi])continue;used[gi]=1;
+   frag=frag||D.createDocumentFragment();frag.appendChild(D.createTextNode(txt.slice(last,m.index)));
+   var s=D.createElement('span');s.className='gl';s.tabIndex=0;s.dataset.g=gi;s.setAttribute('role','button');s.setAttribute('aria-label',m[1]+' – Erklärung anzeigen');s.textContent=m[1];frag.appendChild(s);last=m.index+m[1].length;}
+  if(frag){frag.appendChild(D.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n);}});}
+function showPop(el){var g=GL[+el.dataset.g];pop.innerHTML='<b>'+esc(g[1])+'</b>'+esc(g[2]);pop.classList.add('on');
+ var r=el.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24);pop.style.maxWidth=w+'px';
+ var x=Math.max(12,Math.min(r.left,window.innerWidth-w-12)),y=r.bottom+8;pop.style.left=x+'px';pop.style.top=y+'px';
+ var ph=pop.offsetHeight;if(y+ph>window.innerHeight-10)pop.style.top=Math.max(10,r.top-ph-8)+'px';pop._el=el;}
+function hidePop(){pop.classList.remove('on');pop._el=null}
+D.addEventListener('click',function(e){var g=e.target.closest('.gl');if(g){if(pop._el===g)hidePop();else showPop(g);return;}if(!e.target.closest('#glpop'))hidePop();});
+D.addEventListener('mouseover',function(e){var g=e.target.closest('.gl');if(g&&matchMedia('(hover:hover)').matches)showPop(g)});
+D.addEventListener('mouseout',function(e){var g=e.target.closest('.gl');if(g&&matchMedia('(hover:hover)').matches&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.gl')===g))hidePop()});
+D.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('gl'))showPop(e.target)});
+window.addEventListener('scroll',function(){if(pop.classList.contains('on'))hidePop()},{passive:true});
+
+/* ---------- Tastatur ---------- */
+D.addEventListener('keydown',function(e){var t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.nodeName);
+ if(e.key==='Escape'){hidePop();if(typing)t.blur();return;}
+ if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='/'){e.preventDefault();var q=D.getElementById('q');if(matchMedia('(max-width:1100px)').matches){B.classList.add('nav-open');}q.focus();return;}
+ if(e.key==='Enter'&&t.classList&&t.classList.contains('gl')){showPop(t);return;}
+ if(!cur.f)return;
+ if(t.closest&&t.closest('.tabs'))return;
+ if(e.key==='ArrowRight'){step(1)}else if(e.key==='ArrowLeft'){step(-1)}
+ else if(/^[1-5]$/.test(e.key)){var b=cur.f.sec.querySelectorAll('.tabbtn')[+e.key-1];if(b&&b.offsetParent!==null)setTab(cur.f,b.dataset.tab,true)}
+});
+
+/* ---------- Kopf schrumpft ---------- */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(cur.f&&en.target===cur.f.sec.querySelector('.fhead'))B.classList.toggle('hmin',!en.isIntersecting&&en.boundingClientRect.top<0)})},{rootMargin:'-60px 0px 0px 0px'});
+ F.forEach(function(f){io.observe(f.sec.querySelector('.fhead'))});}
+D.getElementById('tbmini').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+/* ---------- Start ---------- */
+var q=D.getElementById('q');q.placeholder='Suchen … (Taste /)';
+applyPrefs();renderGal();route();
+})();
+;
+(function(){var TT=/*@tooltips*/,D=document,pop=D.getElementById('glpop');
+var names=Object.keys(TT).sort(function(a,b){return b.length-a.length});
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var RE=new RegExp('(?<![\\p{L}\\d-])('+names.map(function(n){return n.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}).join('|')+')(?![\\p{L}\\d])','gu');
+var SK=/^(A|BUTTON|SELECT|OPTION|INPUT|TEXTAREA|H1|H2|H3|SCRIPT|STYLE|TH|LABEL|SUMMARY|SVG)$/i;
+function bad(p,root){while(p&&p!==root){if(SK.test(p.nodeName)||(p.classList&&(p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabbtn'))))return true;p=p.parentNode}return false}
+window.ttPage=function(root){if(!root||root.dataset.tt)return;root.dataset.tt='1';
+ var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){RE.lastIndex=0;return RE.test(n.nodeValue)&&!bad(n.parentNode,root)?1:3}}),L=[];
+ while(w.nextNode())L.push(w.currentNode);
+ L.forEach(function(n){var t=n.nodeValue,m,last=0,f=D.createDocumentFragment();RE.lastIndex=0;
+  while((m=RE.exec(t))){f.appendChild(D.createTextNode(t.slice(last,m.index)));var s=D.createElement('span');s.className='tt';s.tabIndex=0;s.dataset.t=m[1];s.textContent=m[1];f.appendChild(s);last=m.index+m[1].length}
+  f.appendChild(D.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n)})};
+function show(el){var d=TT[el.dataset.t];if(!d)return;
+ pop.innerHTML='<b>'+esc(el.dataset.t)+'</b><span class="ttm">'+esc(d[3])+' · '+esc(d[0])+' · Voraussetzung: '+esc(d[1])+'</span>'+esc(d[2]);pop.classList.add('on','ttp');
+ var r=el.getBoundingClientRect(),wd=Math.min(340,innerWidth-24);pop.style.maxWidth=wd+'px';var x=Math.max(12,Math.min(r.left,innerWidth-wd-12)),y=r.bottom+8;pop.style.left=x+'px';pop.style.top=y+'px';
+ var ph=pop.offsetHeight;if(y+ph>innerHeight-10)pop.style.top=Math.max(10,r.top-ph-8)+'px';pop._el=el}
+function hide(){pop.classList.remove('on','ttp');pop._el=null}
+var hov=matchMedia('(hover:hover)');
+D.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.tt');if(t&&hov.matches)show(t)});
+D.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('.tt');if(t&&hov.matches&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.tt')===t))hide()});
+D.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tt');if(t){if(t.closest('a'))return;e.stopPropagation();show(t)}},true);
+D.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('tt'))show(e.target)});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+function run(){var p=D.querySelector('.page.on');if(p)ttPage(p)}
+addEventListener('hashchange',function(){setTimeout(run,0)});run();
+})();
+;
+addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){if(!d.open){d.dataset.pc="1";d.open=true}})});addEventListener("afterprint",function(){document.querySelectorAll("details[data-pc]").forEach(function(d){d.open=false;delete d.dataset.pc})});

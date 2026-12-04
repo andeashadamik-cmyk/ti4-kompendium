@@ -1,11 +1,12 @@
 """Baut das TI4-Kompendium für GitHub Pages.
 
 Ablauf:
-  1. Setzt die Kompendium-HTML aus vorlage/ und daten/fraktionen/*.yaml zusammen
-  2. Prüft sie (Schreibfehler in YAML, Sprungmarken, doppelte IDs, Vollständigkeit)
-  3. Erzeugt site/index.html (+ App-Dateien für Tablet/Handy, offline nutzbar)
-  4. Legt die fertige HTML auch als site/TI4_Strategie_Kompendium.html zum Herunterladen ab
-  5. Baut das Kurzkarten-PDF site/TI4_Kurzkarten_A5.pdf
+  1. Setzt das Kompendium aus vorlage/ (Aufbau, design.css, app.js) und daten/fraktionen/*.yaml zusammen
+  2. Prüft es (Schreibfehler in YAML, Sprungmarken, doppelte IDs, Vollständigkeit)
+  3. Erzeugt die Webseite in site/ (+ App-Dateien, offline nutzbar)
+  4. Legt eine Einzeldatei site/TI4_Strategie_Kompendium.html zum Herunterladen ab
+  5. Klicktests und Kontrastprüfung im Browser
+  6. Baut das Kurzkarten-PDF site/TI4_Kurzkarten_A5.pdf
 
 Lokal starten:  python tools/bauen.py
 """
@@ -17,14 +18,16 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from zusammensetzen import zusammensetzen
 
 SITE = ROOT / 'site'
+CHROME = os.environ.get('CHROME') or None
 FEHLER, WARN = [], []
 
 # ---------- 1. Zusammensetzen ----------
-S, yamlfehler = zusammensetzen(ROOT)
+S, _, yamlfehler = zusammensetzen(ROOT, einzeldatei=True)
 if yamlfehler:
     print('Die Webseite wurde NICHT neu gebaut – bitte diese Stellen korrigieren:\n')
     for f in yamlfehler: print('FEHLER:', f)
     sys.exit(1)
+WEB, APP, _ = zusammensetzen(ROOT, einzeldatei=False)
 VERSION = (re.search(r'<title>TI4 Strategie-Kompendium v(\d+)', S) or [0, '?'])[1]
 print(f'Zusammengesetzt: Kompendium v{VERSION}')
 
@@ -51,11 +54,23 @@ KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-colo
         '<meta name="apple-mobile-web-app-capable" content="yes">')
 SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
-(SITE / 'index.html').write_text(S.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
+(SITE / 'index.html').write_text(WEB.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
+(SITE / 'app.js').write_text(APP, encoding='utf-8')
+shutil.copy(ROOT / 'vorlage' / 'design.css', SITE / 'design.css')
 (SITE / 'TI4_Strategie_Kompendium.html').write_text(S, encoding='utf-8')
 for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
+print(f'Webseite: index.html {len(WEB) // 1024} KB + design.css + app.js')
 
-# ---------- 5. Daten für die Kurzkarten ----------
+# ---------- 5. Klicktests & Kontrast ----------
+try:
+    from browsertests import pruefen
+    f_, w_ = pruefen(SITE / 'index.html', CHROME)
+    FEHLER += f_; WARN += w_
+    print('Klicktests: ' + ('bestanden' if not f_ else f'{len(f_)} fehlgeschlagen'))
+except Exception as ex:
+    WARN.append(f'Klicktests nicht ausgeführt: {ex}')
+
+# ---------- 6. Daten für die Kurzkarten ----------
 S2 = re.sub(r'<svg.*?</svg>', '', S, flags=re.S)
 def P(x): return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', x)).strip())
 def sec(t, f, k):
@@ -106,7 +121,7 @@ for f in FIDS:
         WARN.append(f'{f}: Daten für die Kurzkarte konnten nicht gelesen werden ({e})')
 (SITE / 'daten' / 'fraktionen.json').write_text(json.dumps(C, ensure_ascii=False, indent=1), encoding='utf-8')
 
-# ---------- 6. Kurzkarten ----------
+# ---------- 7. Kurzkarten ----------
 QS = json.loads((ROOT / 'daten' / 'quellen_kurz.json').read_text(encoding='utf-8'))
 e = html.escape
 cl = lambda x: x.replace('✔ QUELLE', '').strip()
@@ -120,12 +135,12 @@ VDC = {'✔': '#0b8a55', '◐': '#a66f00', '✘': '#c4223e'}
 CSS = (ROOT / 'tools' / 'kurzkarten.css').read_text(encoding='utf-8')
 seiten = []
 toc = ''.join(f'<div><span style="background:{d["col"]}"></span>{i + 2:>2} · {e(d["name"])}</div>' for i, d in enumerate(C))
-seiten.append(f'''<div class="pg" style="--c:#2b3a8f"><div class="band" style="padding:10mm 6mm 8mm;display:block"><div class="tags"><span>Grundspiel</span><span>Prophezeiung der Könige</span><span>Codex</span><span>Thunder's Edge</span></div><h1 style="font-size:22pt">Kurzkarten</h1><div class="en" style="font-size:8pt">30 Fraktionen auf je einer Seite · Stand v{VERSION}</div></div>
+seiten.append(f"""<div class="pg" style="--c:#2b3a8f"><div class="band" style="padding:10mm 6mm 8mm;display:block"><div class="tags"><span>Grundspiel</span><span>Prophezeiung der Könige</span><span>Codex</span><span>Thunder's Edge</span></div><h1 style="font-size:22pt">Kurzkarten</h1><div class="en" style="font-size:8pt">30 Fraktionen auf je einer Seite · Stand v{VERSION}</div></div>
 <div style="padding:4mm 5mm 0;font-size:8pt;line-height:1.38"><div class="intro"><b>So nutzt du die Karten:</b> Jede Seite zeigt eine Fraktion – Heimatsystem, Grundidee, Fähigkeiten, Quantensprung, Anführer, Fraktionstechnologien, Stärkeprofil, die erste Runde, den Weg zum Sieg und typische Fehler. Ein {Q} markiert Tipps, die mit Quellen geprüft wurden; alles andere ist Einschätzung. Details stehen im Kompendium.</div>
 <p style="margin-top:1.5mm"><b>Fraktionstechnologien:</b> <b style="color:#0b8a55">✔</b> lohnt sich · <b style="color:#a66f00">◐</b> situativ · <b style="color:#c4223e">✘</b> eher nicht. <b>II</b> = aufgewertete Einheit · <b>Ω</b> = überarbeitete Kartenversion.</p>
 <p style="margin-top:1.5mm"><b>Drucken:</b> direkt auf A5 oder auf A4 mit „2 Seiten pro Blatt“.</p></div>
 <div class="toc">{toc}</div>
-<div class="ft" style="margin-top:auto"><span>Fan-Material · kein offizielles Produkt · Twilight Imperium © Fantasy Flight Games / Asmodee</span><span>Begriffe wie in der deutschen Box</span></div></div>''')
+<div class="ft" style="margin-top:auto"><span>Fan-Material · kein offizielles Produkt · Twilight Imperium © Fantasy Flight Games / Asmodee</span><span>Begriffe wie in der deutschen Box</span></div></div>""")
 for i, d in enumerate(C):
     st = d['stat']
     home = ' · '.join(f'{e(n)} <b>{r}/{x}</b>' for n, r, x in d['home'])
@@ -141,7 +156,7 @@ for i, d in enumerate(C):
     err = ''.join(li(f'{e(cl(x))}{Q if "QUELLE" in x else ""}', j, 2, 6) for j, x in enumerate(d['err'][:4]))
     bars = ''.join(f'<div><span>{e(a)}</span><i><em style="width:{v * 10}%"></em></i><b>{("%g" % v).replace(".", ",")}</b></div>' for a, v in d['rt'])
     tags = ''.join(f'<span>{e(x)}</span>' for x in d['tags'])
-    seiten.append(f'''<div class="pg" style="--c:{d['col']};--fcol:{d['fcol']}"><div class="band"><div class="badge">{e(d['code'])}</div><div><div class="tags">{tags}</div><h1>{e(d['name'])}</h1><div class="en">Englisch: {e(d['en'])}</div></div></div>
+    seiten.append(f"""<div class="pg" style="--c:{d['col']};--fcol:{d['fcol']}"><div class="band"><div class="badge">{e(d['code'])}</div><div><div class="tags">{tags}</div><h1>{e(d['name'])}</h1><div class="en">Englisch: {e(d['en'])}</div></div></div>
 <div class="facts"><div><small>Heimatsystem (Ressourcen/Einfluss)</small>{home}</div><div><small>Massenprod.</small>{e(st.get('Massenprodukte', ''))}</div><div><small>Start-Technologie</small>{e(st.get('Start-Technologie', ''))}</div><div><small>Quantensprung</small>{e(d['bt'])}</div></div>
 <div class="fit"><div class="intro">{e(d['intro'])}</div><div class="bars">{bars}</div>
 <div class="g"><div><h2>Fähigkeiten</h2><ul>{abil}</ul><h2>Quantensprung: {e(d['bt'])}</h2><p>{sh(d['bttip'])}</p><h2>Anführer</h2><ul>{lead}</ul></div>
@@ -150,18 +165,18 @@ for i, d in enumerate(C):
 <h2>Technologiepfad</h2><div class="path">{path}</div>
 <div class="box win"><b>► Weg zum Sieg</b><div class="g" style="margin-top:.3mm"><div><b>Punktequellen</b><ul>{pts}</ul></div><div><b>Siegzug</b><ol>{zug}</ol></div></div><p style="margin-top:.4mm"><b>Held:</b> {sh(d['held'])}</p></div>
 <div class="g"><div class="box warn"><b>⚠ Achtung</b><ul>{err}</ul></div><div class="box src"><b>► Aus den Quellen</b><p>{e(QS.get(d['id'], ''))}</p></div></div>
-</div><div class="ft"><span>TI4 Kurzkarten · v{VERSION} · Stärkeprofil 1–10 (◆ Einschätzung)</span><span>{i + 2} / {len(C) + 1}</span></div></div>''')
-JS = '''<script>for(const f of document.querySelectorAll(".fit")){let s=7.4,cut=0;const ov=()=>f.scrollHeight>f.clientHeight+1;
+</div><div class="ft"><span>TI4 Kurzkarten · v{VERSION} · Stärkeprofil 1–10 (◆ Einschätzung)</span><span>{i + 2} / {len(C) + 1}</span></div></div>""")
+JS = """<script>for(const f of document.querySelectorAll(".fit")){let s=7.4,cut=0;const ov=()=>f.scrollHeight>f.clientHeight+1;
 while(ov()&&s>6.55){s-=.1;f.style.fontSize=s+"pt"}
 const tr=[...f.querySelectorAll(".tr")].sort((a,b)=>(+b.dataset.p)-(+a.dataset.p));while(ov()&&tr.length){tr.shift().remove();cut++}
 const shs=[...f.querySelectorAll(".sh")].reverse();while(ov()&&shs.length){const x=shs.shift();x.textContent=x.dataset.s;cut++}
-f.dataset.cut=cut;f.dataset.ov=ov()?1:0}</script>'''
+f.dataset.cut=cut;f.dataset.ov=ov()?1:0}</script>"""
 karten = SITE / '_kurzkarten.html'
 karten.write_text(f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(seiten)}{JS}</body></html>', encoding='utf-8')
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path=os.environ.get('CHROME') or None); p = b.new_page()
+        b = pw.chromium.launch(executable_path=CHROME); p = b.new_page()
         p.goto(karten.as_uri()); p.wait_for_timeout(1000)
         r = p.evaluate("[...document.querySelectorAll('.fit')].map(f=>[+f.dataset.cut,+f.dataset.ov])")
         for d, (cut, ov) in zip(C, r):
