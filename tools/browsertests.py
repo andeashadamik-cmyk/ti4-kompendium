@@ -30,8 +30,8 @@ def pruefen(index_pfad, chrome=None):
         def fraktion():
             p.locator('#gal .gcard').first.click(); p.wait_for_timeout(300)
             if not p.locator('.page.on.fpage').count(): return 'Fraktionsseite öffnet nicht'
-            for tab in ['ov', 'r1', 'ld', 'win']:
-                p.locator(f'.page.on .tabbtn[data-tab="win"]').click(); p.wait_for_timeout(150)
+            for tab in ['ov', 'ld', 'tech', 'win']:
+                p.locator(f'.page.on .tabbtn[data-tab="{tab}"]').click(); p.wait_for_timeout(150)
                 if not p.locator(f'.page.on .tabp.on[data-tab={tab}]').count(): return f'Reiter {tab} zeigt nichts'
             return True
         test('Fraktion und Reiter', fraktion)
