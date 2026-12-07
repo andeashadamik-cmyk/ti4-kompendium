@@ -247,8 +247,7 @@ function route(){
  if(pg.style.display==='none')pg.style.display='';
  var scrollTo=null;
  if(cur.f){var tp=el.closest('.tabp');var t=tp?tp.dataset.tab:(P.tabs[cur.f.id]&&!(P.mode==='easy'&&P.tabs[cur.f.id]==='qc')?P.tabs[cur.f.id]:'ov');
-  setTab(cur.f,t,false);
-  if(tp&&el.id!==cur.f.id&&tp.querySelector('.sub')!==el){scrollTo=el;}
+  if(tp&&el.id!==cur.f.id&&tp.querySelector('.sub')!==el){scrollTo=el;}setTab(cur.f,t,false);
   else if(tp){var tabs=cur.f.sec.querySelector('.tabs');window.scrollTo(0,0);scrollTo=null;}
   addRecent(cur.f.id);}
  if(scrollTo){requestAnimationFrame(function(){scrollTo.scrollIntoView({block:'start'});flash(scrollTo)})}
