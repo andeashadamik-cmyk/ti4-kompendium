@@ -2,6 +2,7 @@
 
 Ablauf:
   1. Setzt das Kompendium aus vorlage/ (Aufbau, design.css, app.js) und daten/fraktionen/*.yaml zusammen
+     und ordnet die Fraktionsseiten neu an (tools/umbau_fraktionen.py)
   2. Prüft es (Schreibfehler in YAML, Sprungmarken, doppelte IDs, Vollständigkeit)
   3. Erzeugt die Webseite in site/ (+ App-Dateien, offline nutzbar)
   4. Legt eine Einzeldatei site/TI4_Strategie_Kompendium.html zum Herunterladen ab
@@ -16,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from zusammensetzen import zusammensetzen
+from umbau_fraktionen import umbauen
 
 SITE = ROOT / 'site'
 CHROME = os.environ.get('CHROME') or None
@@ -28,6 +30,9 @@ if yamlfehler:
     for f in yamlfehler: print('FEHLER:', f)
     sys.exit(1)
 WEB, APP, _ = zusammensetzen(ROOT, einzeldatei=False)
+S, WEB, APP, umbaufehler, n_umbau = umbauen(S, WEB, APP)
+FEHLER += umbaufehler
+print(f'Neue Fraktionsstruktur: {n_umbau} Fraktionen umgebaut')
 VERSION = (re.search(r'<title>TI4 Strategie-Kompendium v(\d+)', S) or [0, '?'])[1]
 print(f'Zusammengesetzt: Kompendium v{VERSION}')
 
@@ -91,9 +96,9 @@ for f in FIDS:
         k = re.search(r'<div class="kick ktags".*?</div>', t, re.S)
         d['tags'] = [P(x) for x in re.findall(r'<span class="kt[^"]*">(.*?)</span>', k.group(0))] if k else []
         d['en'] = suche(r'<b>EN:</b>(.*?)<span', t).split(' · ')[0]
-        d['stat'] = dict((P(x), P(y)) for x, y in re.findall(r'<div class="stat"><small>(.*?)</small><b>(.*?)</b>', t))
+        d['stat'] = dict((P(x), P(y)) for x, y in re.findall(r'<div class="stat[^"]*"><small>(.*?)</small><b>(.*?)</b>', t))
         d['intro'] = suche(r'Kurz erklärt für Einsteiger</h3><p[^>]*>(.*?)</p>', t)
-        hb = re.search(r'class="card homebox">(.*?)</div><div class="card profile"', t, re.S)
+        hb = re.search(r'<table class="hsys">(.*?)</table>', t, re.S) or re.search(r'class="card homebox">(.*?)</div><div class="card profile"', t, re.S)
         d['home'] = [(P(n), P(r), P(i)) for n, r, i in re.findall(r'<tr><td><b>(.*?)</b>.*?</td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td></tr>', hb.group(1))] if hb else []
         pr = t[t.find('class="card profile"'):]
         d['rt'] = [(P(x), float(P(v).replace(',', '.'))) for x, v in re.findall(r'<tr><td style="width:180px">(.*?)</td><td>.*?</td><td style="width:50px">(.*?)</td></tr>', pr, re.S)][:8]
