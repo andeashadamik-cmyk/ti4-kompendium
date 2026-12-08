@@ -628,3 +628,15 @@ body.light .gb.d1, body.light .kt.d1 { color: #0b6e45 } body.light .gb.d2, body.
 body.light aside .cnt { color: #a3162f }
 body.light .lpath .ln { color: #fff }
 .tip a { color: var(--blue) }
+
+/* v44: Technologie-Tooltips in Technologiefarbe, Quantensprung-Tooltip weiß */
+.tc-b { --ttc: #4aa8ff } .tc-g { --ttc: #3fcf7f } .tc-y { --ttc: #e8c43a } .tc-r { --ttc: #ff6b6b } .tc-u { --ttc: #a98bff } .tc-x { --ttc: var(--ok) }
+body.light .tc-b { --ttc: #1f6fc0 } body.light .tc-g { --ttc: #13854f } body.light .tc-y { --ttc: #8a6100 } body.light .tc-r { --ttc: #c8323f } body.light .tc-u { --ttc: #6a45d0 }
+.tt[class*="tc-"] { text-decoration-color: color-mix(in srgb,var(--ttc) 85%,transparent) }
+.tt[class*="tc-"]:hover,.tt[class*="tc-"]:focus { background: color-mix(in srgb,var(--ttc) 16%,transparent) }
+#glpop.ttp[class*="tc-"] { border-color: var(--ttc); border-left-width: 4px }
+#glpop.ttp[class*="tc-"] b { color: var(--ttc) }
+.qs { text-decoration: underline dotted color-mix(in srgb,var(--tx) 70%,transparent); text-underline-offset: 3px; cursor: help; border-radius: 3px }
+.qs:hover,.qs:focus { background: color-mix(in srgb,var(--tx) 12%,transparent); outline: none }
+#glpop.qsp { border-color: var(--tx); border-left-width: 4px }
+#glpop.qsp b { color: var(--tx) }
