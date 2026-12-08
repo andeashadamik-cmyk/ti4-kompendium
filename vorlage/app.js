@@ -293,9 +293,10 @@ home.innerHTML='<div class="home-hero"><div class="kick">TWILIGHT IMPERIUM 4 · 
  '<div class="tiles">'+
  '<a class="tile" href="#galerie" data-scroll="1" style="--tc:#5cc8ff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>Alle Fraktionen</b><span>Alle 30 auf einen Blick, mit Filtern</span></a>'+
  '<a class="tile" href="#zd" style="--tc:#ff9f43"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-1.5 2.6 7 .4 11.5-2.6s7.5-6.8 5.5-7.4"/></svg></div><b>Am Spieltisch</b><span>Eure Fraktionen, Nachbarn, Gegner</span></a>'+
+ '<a class="tile" href="#zst" style="--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><b>Spielhilfe</b><span>Rundenablauf &amp; Timing zum Nachschlagen</span></a>'+
  '<a class="tile" href="#zcmp" style="--tc:#a98bff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div><b>Vergleichen</b><span>Zwei Fraktionen nebeneinander</span></a>'+
- '<a class="tile" href="#zhl" style="--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><b>Grundlagen lernen</b><span>Der Lernpfad in 10 Schritten – unten</span></a></div>'+
- '<div class="hrow"><h2>Dein Lernpfad</h2><small>10 Grundlagen-Schritte, danach deine Fraktion</small></div><ol class="lpath lp8"><li><a href="#zhl"><span class="ln">1</span><b>Begriffe</b></a></li><li><a href="#za0"><span class="ln">2</span><b>Strategie</b></a></li><li><a href="#ztb"><span class="ln">3</span><b>Technologien</b></a></li><li><a href="#zc"><span class="ln">4</span><b>Fraktion wählen</b></a></li><li><a href="#zb"><span class="ln">5</span><b>Expedition</b></a></li><li><a href="#zrel"><span class="ln">6</span><b>Relikte</b></a></li><li><a href="#zlp"><span class="ln">7</span><b>Legendäre Planeten</b></a></li><li><a href="#zd"><span class="ln">8</span><b>Tisch &amp; Gegner</b></a></li><li><a href="#zcmp"><span class="ln">9</span><b>Vergleichen</b></a></li><li><a href="#zgl"><span class="ln">10</span><b>Deutsche Namen</b></a></li><li><a href="#galerie" class="lpgo"><span class="ln">→</span><b>Fraktion lesen</b></a></li></ol>'+
+ '<a class="tile" href="#zhl" style="--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><b>Grundlagen lernen</b><span>Der Lernpfad in 13 Schritten – unten</span></a></div>'+
+ '<div class="hrow"><h2>Dein Lernpfad</h2><small>13 Grundlagen-Schritte, danach deine Fraktion</small></div><ol class="lpath lp8"><li><a href="#zhl"><span class="ln">1</span><b>Begriffe</b></a></li><li><a href="#za0"><span class="ln">2</span><b>Strategie</b></a></li><li><a href="#ztb"><span class="ln">3</span><b>Technologien</b></a></li><li><a href="#zak"><span class="ln">4</span><b>Aktionskarten</b></a></li><li><a href="#zag"><span class="ln">5</span><b>Agenden</b></a></li><li><a href="#zc"><span class="ln">6</span><b>Fraktion wählen</b></a></li><li><a href="#zb"><span class="ln">7</span><b>Expedition</b></a></li><li><a href="#zex"><span class="ln">8</span><b>Erkundung</b></a></li><li><a href="#zrel"><span class="ln">9</span><b>Relikte</b></a></li><li><a href="#zlp"><span class="ln">10</span><b>Legendäre Planeten</b></a></li><li><a href="#zd"><span class="ln">11</span><b>Tisch &amp; Gegner</b></a></li><li><a href="#zcmp"><span class="ln">12</span><b>Vergleichen</b></a></li><li><a href="#zgl"><span class="ln">13</span><b>Deutsche Namen</b></a></li><li><a href="#galerie" class="lpgo"><span class="ln">→</span><b>Fraktion lesen</b></a></li></ol>'+
  '<div id="hLists"></div>'+
  '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small></div>'+
  '<div class="filters"><input id="gQ" type="search" placeholder="Name oder Spielstil filtern, z. B. „Handel“ …" aria-label="Fraktionen filtern">'+
@@ -668,4 +669,64 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
 
  function init(){[].forEach.call(D.querySelectorAll('main .page:not(.fpage)'),bar)}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* ---------- v46: Handy-Bedienung, Tooltip-Karte, Einsteiger-Modus ---------- */
+(function(){
+ if(window.TI4_UX46)return;window.TI4_UX46=1;
+ var D=document,B=D.body;
+ var small=matchMedia('(max-width:640px)'),touchish=matchMedia('(max-width:900px)');
+
+ /* ===== 5. Fraktionsseite: Reiter per Wischen wechseln ===== */
+ var NOSWIPE='.stats,.tabs,.ttree,table,.tdrop,.uxbar,.shnav,pre,input,select,textarea,#glpop,[data-noswipe]';
+ function hScrollable(el){while(el&&el!==D.body){if(el.scrollWidth>el.clientWidth+4){var o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}el=el.parentElement}return false}
+ var sx=0,sy=0,st=0,ok=false;
+ D.addEventListener('touchstart',function(e){ok=false;if(e.touches.length!==1||!touchish.matches)return;
+  var t=e.target;if(!t.closest||!t.closest('.page.on.fpage .tabp.on'))return;if(t.closest(NOSWIPE)||hScrollable(t))return;
+  var x=e.touches[0].clientX;if(x<24||x>innerWidth-24)return;/* Systemgesten am Rand nicht stören */
+  sx=x;sy=e.touches[0].clientY;st=Date.now();ok=true},{passive:true});
+ D.addEventListener('touchend',function(e){if(!ok)return;ok=false;var c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy;
+  if(Date.now()-st>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
+  var sec=D.querySelector('.page.on.fpage');if(!sec)return;
+  var btns=[].slice.call(sec.querySelectorAll('.tabbtn')).filter(function(b){return b.offsetParent!==null});
+  var i=btns.findIndex(function(b){return b.getAttribute('aria-selected')==='true'});if(i<0)return;
+  var n=btns[i+(dx<0?1:-1)];if(!n){edge(sec,dx<0?'r':'l');return}
+  sec.classList.remove('swl','swr');void sec.offsetWidth;sec.classList.add(dx<0?'swl':'swr');
+  n.click();n.scrollIntoView({block:'nearest',inline:'nearest'});
+  setTimeout(function(){sec.classList.remove('swl','swr')},320)},{passive:true});
+ function edge(sec,d){var p=sec.querySelector('.tabp.on');if(!p)return;p.classList.remove('swe-l','swe-r');void p.offsetWidth;p.classList.add('swe-'+d);setTimeout(function(){p.classList.remove('swe-l','swe-r')},300)}
+ /* Einmaliger Hinweis */
+ (function(){var K='ti4swipe';try{if(localStorage.getItem(K))return}catch(e){return}
+  function hint(){if(!small.matches||!D.querySelector('.page.on.fpage'))return;var x=D.getElementById('toast');if(!x)return;
+   x.textContent='Tipp: Nach links oder rechts wischen wechselt den Reiter';x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(function(){x.classList.remove('on')},3200);
+   try{localStorage.setItem(K,'1')}catch(e){}removeEventListener('hashchange',later)}
+  function later(){setTimeout(hint,600)}addEventListener('hashchange',later);later()})();
+
+ /* ===== 6. Tooltips auf dem Handy: Karte unten mit ✕ ===== */
+ var pop=D.getElementById('glpop');
+ if(pop){
+  function addX(){if(!pop.classList.contains('on')||pop.querySelector('.popx'))return;
+   var b=D.createElement('button');b.type='button';b.className='popx';b.setAttribute('aria-label','Erklärung schließen');b.textContent='✕';
+   b.addEventListener('click',function(e){e.stopPropagation();close()});pop.insertBefore(b,pop.firstChild);
+   if(small.matches){pop.scrollTop=0}}
+  var shownAt=0;
+  function close(){pop.classList.remove('on','ttp','qsp');pop._el=null;if(D.activeElement&&D.activeElement.closest&&D.activeElement.closest('.gl,.tt,.qs'))D.activeElement.blur()}
+  new MutationObserver(function(){if(pop.classList.contains('on')&&!pop._seen){shownAt=Date.now()}pop._seen=pop.classList.contains('on');addX()}).observe(pop,{childList:true,attributes:true,attributeFilter:['class']});
+  /* Antippen: Fokus öffnet, der folgende Klick darf nicht gleich wieder schließen */
+  D.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.gl');if(g&&pop._el===g&&pop.classList.contains('on')&&Date.now()-shownAt<600)e.stopPropagation()},true);
+  /* Tippen daneben schließt – auch bei Technologie- und Quantensprung-Tooltips */
+  D.addEventListener('click',function(e){if(!pop.classList.contains('on'))return;var t=e.target;
+   if(t.closest&&(t.closest('#glpop')||t.closest('.gl,.tt,.qs')))return;close()},true);
+  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close()});
+  /* Auf dem Handy nicht beim Scrollen der Seite schließen, wenn die Karte offen ist (sie sitzt fest unten) */
+  pop.addEventListener('touchmove',function(e){e.stopPropagation()},{passive:true});
+ }
+
+ /* ===== 8. Einsteiger-Modus: Quellenzeilen und Prüf-Hinweise markieren ===== */
+ var SRC=/^\s*(Quellen?|Weitere Quellen|Kartentext|Belege?)\s*:/i;
+ function tagSources(root){[].forEach.call((root||D).querySelectorAll('p.hint,p.note,div.hint'),function(p){if(!p.classList.contains('srcline')&&SRC.test(p.textContent))p.classList.add('srcline')});
+  [].forEach.call((root||D).querySelectorAll('.mk,.chk'),function(m){if(m.closest('.legend'))return;if(m.classList.contains('chk')||/prüfen|ohne quelle|widersprüchlich|uneinig/i.test(m.textContent))m.classList.add('mk-chk')})}
+ tagSources(D);
+ /* Fraktionsseiten werden beim Bauen eingesetzt – trotzdem nach jedem Seitenwechsel nachziehen */
+ addEventListener('hashchange',function(){setTimeout(function(){var p=D.querySelector('.page.on');if(p&&!p.dataset.src){p.dataset.src='1';tagSources(p)}},0)});
 })();
