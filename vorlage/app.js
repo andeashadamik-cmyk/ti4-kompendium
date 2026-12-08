@@ -455,3 +455,49 @@ addEventListener('hashchange',function(){setTimeout(run,0)});run();
 })();
 ;
 addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){if(!d.open){d.dataset.pc="1";d.open=true}})});addEventListener("afterprint",function(){document.querySelectorAll("details[data-pc]").forEach(function(d){d.open=false;delete d.dataset.pc})});
+
+/* ---------- v43: Karten in den Übersichten (Technologie, Aktions-, Agenda-, Erkundungskarten) aufklappen statt springen ---------- */
+(function(){
+ if(window.TI4_AUFKLAPPEN)return;window.TI4_AUFKLAPPEN=1;
+ var D=document;
+ var st=D.createElement('style');
+ st.textContent='.ttree a.tnode{position:relative;padding-right:26px!important;cursor:pointer}'
+  +'.ttree a.tnode::after{content:"\\25BE";position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:.55;font-size:.9em}'
+  +'.ttree a.tnode.topen{box-shadow:0 0 0 2px var(--tc,var(--c))}'
+  +'.ttree a.tnode.topen::after{content:"\\25B4";opacity:1}'
+  +'.tdrop{margin:4px 0 10px;animation:tdIn .18s ease-out}'
+  +'.tdrop .tdrop-card{margin:0!important;font-size:.9em;box-shadow:0 8px 22px rgba(0,0,0,.28)}'
+  +'.tdrop .tdrop-card h3{font-size:1.02em}'
+  +'.tdrop-x{display:block;width:100%;margin-top:6px;padding:6px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--mu);font:inherit;font-size:.8em;cursor:pointer}'
+  +'.tdrop-x:hover,.tdrop-x:focus-visible{color:var(--tx);border-color:var(--tc,var(--c))}'
+  +'@keyframes tdIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}'
+  +'@media(prefers-reduced-motion:reduce){.tdrop{animation:none}}'
+  +'@media print{.tdrop{display:none}}';
+ D.head.appendChild(st);
+ function init(){
+  [].forEach.call(D.querySelectorAll('.ttree'),function(t){
+   var h=t.previousElementSibling;
+   if(h&&h.classList.contains('hinfo'))h.innerHTML=h.innerHTML.replace('Ein Klick springt zur Karte.','Ein Klick klappt die Karte auf, ein zweiter Klick schließt sie wieder.');
+   [].forEach.call(t.querySelectorAll('a.tnode'),function(n){n.setAttribute('role','button');n.setAttribute('aria-expanded','false');});
+  });
+ }
+ function zu(d){d._node.classList.remove('topen');d._node.setAttribute('aria-expanded','false');d.parentNode&&d.parentNode.removeChild(d);}
+ D.addEventListener('click',function(e){
+  var n=e.target.closest&&e.target.closest('.ttree a.tnode');if(!n)return;
+  var src=D.getElementById(decodeURIComponent((n.getAttribute('href')||'').slice(1)));if(!src)return;
+  e.preventDefault();e.stopPropagation();
+  var tree=n.closest('.ttree'),offen=tree.querySelector('.tdrop'),gleich=offen&&offen._node===n;
+  if(offen)zu(offen);
+  if(gleich)return;
+  var d=D.createElement('div');d.className='tdrop';d._node=n;
+  var c=src.cloneNode(true);c.removeAttribute('id');[].forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
+  c.classList.add('tdrop-card');
+  var b=D.createElement('button');b.type='button';b.className='tdrop-x';b.textContent='▴ Schließen';
+  b.addEventListener('click',function(ev){ev.stopPropagation();zu(d);n.focus();});
+  d.appendChild(c);d.appendChild(b);
+  n.parentNode.insertBefore(d,n.nextSibling);
+  n.classList.add('topen');n.setAttribute('aria-expanded','true');
+  var r=d.getBoundingClientRect();if(r.bottom>window.innerHeight)d.scrollIntoView({block:'nearest',behavior:'smooth'});
+ },true);
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
+})();
