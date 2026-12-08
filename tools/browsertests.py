@@ -46,7 +46,7 @@ def pruefen(index_pfad, chrome=None):
         test('Tooltip', tooltip)
         def lernpfad():
             p.goto(url + '#zhl'); p.wait_for_timeout(300); n = 1
-            for _ in range(15):
+            for _ in range(40):
                 nx = p.locator('.page.on .gpager a.nx')
                 if not nx.count(): break
                 nx.click(); p.wait_for_timeout(150)
