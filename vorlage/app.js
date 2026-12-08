@@ -642,7 +642,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   top.parentNode.insertBefore(b,top);
   var F={vd:'',ed:''};
   function apply(){var n=0;cards.forEach(function(c){var ok=(!F.vd||c._vd===F.vd)&&(!F.ed||c._ed===F.ed);c.classList.toggle('uxhide',!ok);if(ok)n++;
-    var nd=tree.querySelector('a.tnode[href="#'+c.id+'"]');if(nd)nd.classList.toggle('uxdim',!ok)});
+    var nd=pg.querySelector('.ttree a.tnode[href="#'+c.id+'"]');if(nd)nd.classList.toggle('uxdim',!ok)});
    [].forEach.call(pg.querySelectorAll('.ftgrid'),function(g){var any=g.querySelector('.card[id]:not(.uxhide)');g.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'));
     var h=g.previousElementSibling;if(h&&h.classList.contains('tcolh'))h.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'))});
    b.querySelector('.uxn').textContent=(F.vd||F.ed)?n+' von '+cards.length+' Karten':cards.length+' Karten'}

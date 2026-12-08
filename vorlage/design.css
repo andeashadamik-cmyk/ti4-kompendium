@@ -745,3 +745,5 @@ body.light .tch small,body.light .tlvn,body.light .uxl,body.light .uxn,body.ligh
 .sknr { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #06101f; font-weight: 800; font-size: .8em; margin-right: 4px; vertical-align: 2px }
 .sklab { margin: 10px 0 2px; font-size: .74em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mu) }
 .skc .rule + .sklab { margin-top: 8px }
+.skalt { margin-top: 10px; font-size: .86em } .skalt summary { cursor: pointer; color: var(--mu); font-weight: 600 } .skalt p { margin: 6px 0 0 }
+.tebox { border-left: 4px solid var(--c); margin: 4px 0 18px }
