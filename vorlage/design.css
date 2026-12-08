@@ -724,3 +724,19 @@ body.easy .srcline,body.easy .mk-chk,body.easy .chk { display: none!important }
 .shcheck li::before { content: counter(ck); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--c); display: grid; place-items: center; font-size: .78em; font-weight: 800; color: var(--c) }
 body.light .shrun li::before { color: #fff }
 @media print { .shnav { display: none } #glpop .popx { display: none } }
+
+/* v47: Feinschliff – einheitlicher Fokusrahmen und Kontraste */
+:root { --focus: #7fd4ff }
+body.light { --focus: #1659a8 }
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible,
+.tabbtn:focus-visible,.tnode:focus-visible,.gcard:focus-visible,.tile:focus-visible,.chip:focus-visible,.uxc:focus-visible,.uxt:focus-visible,.uxmk:focus-visible,.uxhd:focus-visible,
+.gl:focus-visible,.tt:focus-visible,.qs:focus-visible,#qres a:focus-visible,.shnav a:focus-visible,.tbar button:focus-visible,.btn:focus-visible,.sinfo:focus-visible,#glpop .popx:focus-visible {
+  outline: 2px solid var(--focus)!important; outline-offset: 2px!important; border-radius: 6px }
+.tabbtn:focus-visible,.uxc:focus-visible,.uxt:focus-visible,.uxmk:focus-visible,.shnav a:focus-visible,#glpop .popx:focus-visible,#uxBack:focus-visible { border-radius: 999px }
+input#q:focus-visible { outline-offset: 0!important }
+aside a:focus-visible,aside summary:focus-visible { outline-offset: -2px!important }
+/* Heller Modus: Kapitelnummer, Summenzeile, Hinweistexte */
+body.light .fhead .em.gi2 { color: color-mix(in srgb,var(--c) 45%,#0b1020); background: color-mix(in srgb,var(--c) 16%,#fff); border-color: color-mix(in srgb,var(--c) 60%,#0b1020) }
+body.light .stats2 .hsys tr.hsum td { color: color-mix(in srgb,var(--c) 45%,#0b1020) }
+body.light .tch small,body.light .tlvn,body.light .uxl,body.light .uxn,body.light .st-leg { color: #4a5578 }
+@media (prefers-contrast:more) { .hint,.st-leg,.tlvn,.uxl,.uxn { color: var(--tx)!important } }
