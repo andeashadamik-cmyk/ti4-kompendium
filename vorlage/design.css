@@ -740,3 +740,8 @@ body.light .fhead .em.gi2 { color: color-mix(in srgb,var(--c) 45%,#0b1020); back
 body.light .stats2 .hsys tr.hsum td { color: color-mix(in srgb,var(--c) 45%,#0b1020) }
 body.light .tch small,body.light .tlvn,body.light .uxl,body.light .uxn,body.light .st-leg { color: #4a5578 }
 @media (prefers-contrast:more) { .hint,.st-leg,.tlvn,.uxl,.uxn { color: var(--tx)!important } }
+
+/* v48: Strategiekarten */
+.sknr { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #06101f; font-weight: 800; font-size: .8em; margin-right: 4px; vertical-align: 2px }
+.sklab { margin: 10px 0 2px; font-size: .74em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mu) }
+.skc .rule + .sklab { margin-top: 8px }
