@@ -640,3 +640,42 @@ body.light .tc-b { --ttc: #1f6fc0 } body.light .tc-g { --ttc: #13854f } body.lig
 .qs:hover,.qs:focus { background: color-mix(in srgb,var(--tx) 12%,transparent); outline: none }
 #glpop.qsp { border-color: var(--tx); border-left-width: 4px }
 #glpop.qsp b { color: var(--tx) }
+
+/* v45: Bedienung – Zurück-Knopf, Kartensuche, Filter, Lernfortschritt */
+#uxBack { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(16px); opacity: 0; z-index: 94; display: flex; align-items: center; gap: 8px; max-width: min(92vw,520px); padding: 10px 12px 10px 16px; border-radius: 999px; border: 1px solid var(--blue); background: var(--panel2); color: var(--tx); font: inherit; font-size: .88em; font-weight: 600; box-shadow: 0 10px 30px #0007; cursor: pointer; transition: opacity .2s,transform .2s }
+#uxBack.on { opacity: 1; transform: translateX(-50%) }
+#uxBack .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#uxBack .x { margin-left: 4px; padding: 2px 7px; border-radius: 999px; color: var(--mu); font-weight: 400 }
+#uxBack .x:hover { background: color-mix(in srgb,var(--tx) 12%,transparent); color: var(--tx) }
+#uxBack:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+@media (max-width:700px) { #uxBack { bottom: 76px } }
+#qres .qtop { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tx); border-top: 1px solid #ffffff14 }
+#qres .uxcards .qtop:first-child { border-top: 0 }
+#qres .qg { color: var(--blue); font-weight: 700; padding-top: 8px }
+body.light #qres .qtop { border-color: #1a224014 }
+.uxbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel) }
+.uxg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.uxr { margin-left: auto }
+.uxl,.uxn { font-size: .74em; color: var(--mu); text-transform: uppercase; letter-spacing: .08em; margin-right: 2px }
+.uxn { text-transform: none; letter-spacing: 0; font-size: .8em }
+.uxc,.uxt { border: 1px solid var(--line); background: transparent; color: var(--tx); font: inherit; font-size: .8em; padding: 4px 10px; border-radius: 999px; cursor: pointer; min-height: 30px }
+.uxc:hover,.uxt:hover { border-color: var(--c,var(--blue)) }
+.uxc.on { background: color-mix(in srgb,var(--c,var(--blue)) 22%,transparent); border-color: var(--c,var(--blue)); font-weight: 700 }
+.uxc:focus-visible,.uxt:focus-visible,.uxhd:focus-visible,.uxmk:focus-visible { outline: 2px solid var(--c,var(--blue)); outline-offset: 2px }
+.uxhide { display: none!important }
+.ttree a.tnode.uxdim { opacity: .32 }
+.uxhd { cursor: pointer }
+.card.uxkz > :not(.ftc-h) { display: none }
+.card.uxkz { padding-bottom: 10px }
+.tdrop .card.uxkz > :not(.ftc-h) { display: revert }
+.uxprog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 14px; font-size: .82em; color: var(--mu) }
+.uxpb { flex: 1 1 160px; max-width: 260px; height: 6px; border-radius: 999px; background: color-mix(in srgb,var(--tx) 12%,transparent); overflow: hidden }
+.uxpf { height: 100%; width: 0; background: var(--c,var(--blue)); border-radius: 999px; transition: width .3s }
+.uxmk { border: 1px solid var(--line); background: transparent; color: var(--tx); font: inherit; font-size: .95em; padding: 3px 10px; border-radius: 999px; cursor: pointer }
+.uxmk[aria-pressed="true"] { border-color: var(--ok); color: var(--ok) }
+aside details.fx.uxdone > summary .gi { background: var(--ok); border-color: var(--ok); color: #06231a }
+aside details.fx.uxdone > summary .gi::after { content: "✓"; position: absolute; font-size: .62em; margin: -12px 0 0 12px; color: var(--ok) }
+aside details.fx > summary .gi { position: relative }
+.uxcnt { font-weight: 600; color: var(--ok); letter-spacing: 0 }
+@media print { #uxBack,.uxbar,.uxprog { display: none!important } .card.uxkz > * { display: revert!important } .uxhide { display: revert!important } }
+@media (prefers-reduced-motion:reduce) { #uxBack,.uxpf { transition: none } }

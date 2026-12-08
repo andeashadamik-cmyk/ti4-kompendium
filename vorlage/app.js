@@ -544,3 +544,128 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
  D.addEventListener('keydown',function(e){if(e.key==='Escape')hide();else if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('qs'))show(e.target)});
  addEventListener('scroll',function(){if(pop.classList.contains('qsp'))hide()},{passive:true});
 })();
+
+/* ---------- v45: Bedienung – Zurück-Knopf, Kartensuche, Filter, Lernfortschritt ---------- */
+(function(){
+ if(window.TI4_UX45)return;window.TI4_UX45=1;
+ var D=document,B=D.body,LS='ti4ux';
+ var S=(function(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}})();S.read=S.read||[];
+ function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')}
+ function curHash(){return decodeURIComponent(location.hash.slice(1))||'home'}
+ function titleFor(id){var el=D.getElementById(id);if(!el)return 'vorherige Stelle';var pg=el.closest('.page');
+  var h=pg&&pg.querySelector('.fhead h1');var t=h?h.textContent.replace(/^\d+ · /,''):'Startseite';
+  var sub=el.classList.contains('sub')?el:null;if(!sub&&pg){var subs=pg.querySelectorAll('.sub'),y=scrollY+120;[].forEach.call(subs,function(s){if(s.offsetParent&&s.getBoundingClientRect().top+scrollY<=y)sub=s})}
+  if(sub)t+=' · '+sub.childNodes[0].textContent.replace(/^\d+ · /,'').trim();return t}
+
+ /* ===== 1. Zurück zur letzten Stelle ===== */
+ var back=D.createElement('button');back.type='button';back.id='uxBack';back.hidden=true;
+ back.innerHTML='<span aria-hidden="true">←</span> <span class="t"></span><span class="x" role="button" aria-label="Ausblenden">✕</span>';B.appendChild(back);
+ var stack=null,skip=false,hideT;
+ function remember(){stack={hash:curHash(),y:scrollY,label:titleFor(curHash())}}
+ function showBack(){if(!stack)return;back.querySelector('.t').textContent='Zurück zu '+stack.label;back.hidden=false;back.classList.add('on');
+  clearTimeout(hideT);hideT=setTimeout(function(){back.classList.remove('on');setTimeout(function(){back.hidden=true},250)},12000)}
+ D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+  if(a.closest('aside,#topbar,.pager,.tabs,.ttree,#qres')||a.classList.contains('nx'))return;
+  var h=decodeURIComponent(a.getAttribute('href').slice(1));if(!h||h===curHash())return;remember();skip=true},true);
+ var nav0=window.TI4nav;if(nav0)window.TI4nav=function(id){if(!skip){remember();skip=true}nav0(id)};
+ addEventListener('hashchange',function(){if(skip){skip=false;setTimeout(showBack,60)}else if(!back._going){back.classList.remove('on');back.hidden=true}});
+ back.addEventListener('click',function(e){if(e.target.classList.contains('x')){back.classList.remove('on');back.hidden=true;stack=null;return}
+  if(!stack)return;var s=stack;stack=null;back.classList.remove('on');back.hidden=true;back._going=1;
+  if(curHash()===s.hash)scrollTo(0,s.y);else location.hash=s.hash;
+  setTimeout(function(){scrollTo(0,s.y);back._going=0},90)});
+
+ /* ===== 2. Kartensuche: gruppiert, mit Vorschau, öffnet aufgeklappt ===== */
+ var TYP=[['tech-','Technologie'],['ac-','Aktionskarte'],['ag-','Agenda'],['ex-','Erkundung'],['rel-','Relikt'],['lp-','Legendärer Planet']];
+ var CI=null;
+ function buildCI(){CI=[];[].forEach.call(D.querySelectorAll('main .card[id]'),function(c){
+  var t=null;TYP.forEach(function(p){if(c.id.indexOf(p[0])===0)t=p[1]});if(!t)return;
+  var h=c.querySelector('h3');if(!h)return;var nm=h.textContent.replace(/\s+/g,' ').trim();
+  var r=c.querySelector('.rule');var pv=(r?r.textContent:c.textContent).replace(/\s+/g,' ').trim();
+  CI.push({id:c.id,typ:t,name:nm,pv:pv,n:norm(nm),all:norm(c.textContent)})})}
+ var q=D.getElementById('q'),res=D.getElementById('qres'),tq;
+ function cardHits(){var v=norm(q.value.trim());if(v.length<2)return '';if(!CI)buildCI();
+  var w=v.split(/\s+/).filter(Boolean);
+  var hits=CI.filter(function(c){return w.every(function(x){return c.all.indexOf(x)>-1})});
+  hits.sort(function(a,b){return (a.n.indexOf(w[0])>-1?0:1)-(b.n.indexOf(w[0])>-1?0:1)});
+  var g={};hits.slice(0,30).forEach(function(c){(g[c.typ]=g[c.typ]||[]).push(c)});
+  var out='';TYP.forEach(function(p){var L=g[p[1]];if(!L)return;
+   out+='<div class="qh qg">'+esc(p[1])+(L.length>1?' ('+L.length+')':'')+'</div>'+L.map(function(c){
+    return '<a href="#'+c.id+'" data-id="'+c.id+'" data-card="1">'+esc(c.name)+'<small>'+esc(c.pv.slice(0,120))+(c.pv.length>120?' …':'')+'</small></a>'}).join('')});
+  return out}
+ function inject(){if(!q||!res)return;var old=res.querySelector('.uxcards');if(old)old.remove();var h=cardHits();if(!h)return;
+  var head=res.querySelector('.qh:not(.qg)');if(head&&/Keine Treffer/.test(head.textContent))head.textContent='Keine Abschnitte gefunden';
+  var box=D.createElement('div');box.className='uxcards';box.innerHTML='<div class="qh qtop">Karten</div>'+h+'<div class="qh qtop">Abschnitte</div>';
+  res.insertBefore(box,res.firstChild);res.classList.add('on')}
+ if(q&&res){
+  q.addEventListener('input',function(){clearTimeout(tq);tq=setTimeout(inject,170)});
+  res.addEventListener('click',function(e){var a=e.target.closest('a[data-card]');if(!a)return;e.preventDefault();e.stopPropagation();openCard(a.dataset.id)},true);
+  q.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var f=res.querySelector('a');if(f&&f.dataset.card){e.preventDefault();e.stopImmediatePropagation();openCard(f.dataset.id)}},true);
+  res.addEventListener('keydown',function(e){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;var L=[].slice.call(res.querySelectorAll('a')),i=L.indexOf(D.activeElement);if(i<0)return;
+   e.preventDefault();e.stopImmediatePropagation();if(e.key==='ArrowDown'&&L[i+1])L[i+1].focus();else if(e.key==='ArrowUp')(i>0?L[i-1]:q).focus()},true);
+ }
+ function clearSearch(){if(!q)return;q.value='';q.dispatchEvent(new Event('input'));res.classList.remove('on');if(matchMedia('(max-width:1100px)').matches)B.classList.remove('nav-open')}
+ function openCard(id){var card=D.getElementById(id);if(!card)return;clearSearch();
+  var pg=card.closest('.page'),node=pg&&pg.querySelector('.ttree a.tnode[href="#'+id+'"]');
+  remember();skip=true;
+  if(!node){window.TI4nav?window.TI4nav(id):(location.hash=id);return}
+  var tree=node.closest('.ttree'),s=tree.previousElementSibling;while(s&&!s.classList.contains('sub'))s=s.previousElementSibling;
+  location.hash=s?s.id:id;
+  setTimeout(function(){var o=tree.querySelector('.tdrop');if(!(o&&o._node===node))node.click();node.scrollIntoView({block:'center'});node.focus({preventScroll:true})},120)}
+ window.TI4openCard=openCard;
+
+ /* ===== 3. Filter und Ein-/Ausklappen in den Kartenübersichten ===== */
+ var ED=[['Grundspiel','Grundspiel'],['Prophezeiung','Prophezeiung der Könige'],['Codex','Codex'],["Thunder",'Thunder’s Edge']];
+ function edOf(c){var t=((c.querySelector('.tag')||{}).textContent||'')+' '+[].map.call(c.querySelectorAll('.hint'),function(h){return /Erweiterung/.test(h.textContent)?h.textContent:''}).join(' ');
+  t=t.toLowerCase();for(var i=0;i<ED.length;i++)if(t.indexOf(ED[i][0].toLowerCase())>-1)return ED[i][1];return ''}
+ function vdOf(c){var v=c.querySelector('.ftc-h .vd');return v?v.textContent.replace(/^[^\wÄÖÜäöü]+/,'').trim():''}
+ function bar(pg){var tree=pg.querySelector('.ttree');if(!tree||pg.querySelector('.uxbar'))return;
+  var cards=[].slice.call(pg.querySelectorAll('.ftgrid > .card[id]'));if(cards.length<4)return;
+  var vds=[],eds=[];cards.forEach(function(c){c._vd=vdOf(c);c._ed=edOf(c);if(c._vd&&vds.indexOf(c._vd)<0)vds.push(c._vd);if(c._ed&&eds.indexOf(c._ed)<0)eds.push(c._ed)});
+  var RK=['Sehr stark','Stark','Lohnt sich','Große Wirkung','Gut','Situativ','Mittlere Wirkung','Ordentlich','Kleine Wirkung','Riskant','Eher nicht','Fraktionsplanet'];vds.sort(function(a,b){var i=RK.indexOf(a),j=RK.indexOf(b);return (i<0?99:i)-(j<0?99:j)});eds.sort(function(a,b){var o=ED.map(function(e){return e[1]});return o.indexOf(a)-o.indexOf(b)});
+  var b=D.createElement('div');b.className='uxbar';b.setAttribute('role','group');b.setAttribute('aria-label','Karten filtern');
+  function grp(lbl,key,vals){if(vals.length<2)return '';return '<div class="uxg"><span class="uxl">'+lbl+'</span><button type="button" class="uxc on" data-k="'+key+'" data-v="" aria-pressed="true">Alle</button>'+
+   vals.map(function(v){return '<button type="button" class="uxc" data-k="'+key+'" data-v="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>'}).join('')+'</div>'}
+  b.innerHTML=grp('Bewertung','vd',vds)+grp('Erweiterung','ed',eds)+
+   '<div class="uxg uxr"><span class="uxn" aria-live="polite"></span><button type="button" class="uxt" data-a="zu">Details einklappen</button><button type="button" class="uxt" data-a="auf">Details ausklappen</button></div>';
+  var first=cards[0].closest('.ftgrid'),anchor=first.previousElementSibling&&first.previousElementSibling.classList.contains('tcolh')?first.previousElementSibling:first;
+  var top=anchor;var sub=null,p=anchor.previousElementSibling;while(p&&!sub){if(p.classList.contains('sub'))sub=p;p=p.previousElementSibling}
+  if(sub){var after=sub.nextElementSibling;while(after&&after.classList&&after.classList.contains('hinfo'))after=after.nextElementSibling;top=after||anchor}
+  top.parentNode.insertBefore(b,top);
+  var F={vd:'',ed:''};
+  function apply(){var n=0;cards.forEach(function(c){var ok=(!F.vd||c._vd===F.vd)&&(!F.ed||c._ed===F.ed);c.classList.toggle('uxhide',!ok);if(ok)n++;
+    var nd=tree.querySelector('a.tnode[href="#'+c.id+'"]');if(nd)nd.classList.toggle('uxdim',!ok)});
+   [].forEach.call(pg.querySelectorAll('.ftgrid'),function(g){var any=g.querySelector('.card[id]:not(.uxhide)');g.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'));
+    var h=g.previousElementSibling;if(h&&h.classList.contains('tcolh'))h.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'))});
+   b.querySelector('.uxn').textContent=(F.vd||F.ed)?n+' von '+cards.length+' Karten':cards.length+' Karten'}
+  b.addEventListener('click',function(e){var c=e.target.closest('.uxc');if(c){F[c.dataset.k]=c.dataset.v;[].forEach.call(b.querySelectorAll('.uxc[data-k="'+c.dataset.k+'"]'),function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});apply();return}
+   var t=e.target.closest('.uxt');if(t)cards.forEach(function(c){c.classList.toggle('uxkz',t.dataset.a==='zu');var h=c.querySelector('.ftc-h');if(h)h.setAttribute('aria-expanded',t.dataset.a==='zu'?'false':'true')})});
+  cards.forEach(function(c){var h=c.querySelector('.ftc-h');if(!h)return;h.classList.add('uxhd');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','true');
+   h.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs,.gl'))return;var z=!c.classList.contains('uxkz');c.classList.toggle('uxkz',z);h.setAttribute('aria-expanded',z?'false':'true')});
+   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
+  apply()}
+
+ /* ===== 4. Fortschritt im Lernpfad ===== */
+ var CH=[].slice.call(D.querySelectorAll('.page:not(.fpage) .fhead[id]')).filter(function(f){var k=f.querySelector('.kick');return k&&/GRUNDLAGEN · SCHRITT/.test(k.textContent)});
+ var NCH=CH.length;
+ function navEntry(id){var a=D.querySelector('aside details.fx a[href="#'+id+'"]');return a&&a.closest('details.fx')}
+ function renderProg(){var done=CH.filter(function(f){return S.read.indexOf(f.id)>-1}).length;
+  CH.forEach(function(f){var d=navEntry(f.id),r=S.read.indexOf(f.id)>-1;if(d)d.classList.toggle('uxdone',r);
+   var pb=f.parentNode.querySelector('.uxprog');if(pb){pb.querySelector('.uxpf').style.width=Math.round(done/NCH*100)+'%';
+    pb.querySelector('.uxpt').textContent=done+' von '+NCH+' Kapiteln gelesen'+(r?' · dieses ✓':'');
+    var mb=pb.querySelector('.uxmk');mb.textContent=r?'Als ungelesen markieren':'Als gelesen markieren';mb.setAttribute('aria-pressed',r?'true':'false')}});
+  var sm=D.querySelector('aside details.ag[data-g="grund"] > summary .agt');if(sm){var c=sm.querySelector('.uxcnt');if(!c){c=D.createElement('span');c.className='uxcnt';sm.appendChild(c)}c.textContent=' '+done+'/'+NCH}}
+ function mark(id,on){var i=S.read.indexOf(id);if(on&&i<0)S.read.push(id);if(!on&&i>-1)S.read.splice(i,1);save();renderProg()}
+ CH.forEach(function(f){var pb=D.createElement('div');pb.className='uxprog';
+  pb.innerHTML='<div class="uxpb" aria-hidden="true"><div class="uxpf"></div></div><span class="uxpt"></span><button type="button" class="uxmk">Als gelesen markieren</button>';
+  f.insertAdjacentElement('afterend',pb);
+  pb.querySelector('.uxmk').addEventListener('click',function(){mark(f.id,S.read.indexOf(f.id)<0)});
+  var pg=f.closest('.page'),pager=pg.querySelector('.gpager');
+  if(pager&&'IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&pg.classList.contains('on')&&S.read.indexOf(f.id)<0){mark(f.id,true)}})},{threshold:.6}).observe(pager)}
+  if(pager)pager.addEventListener('click',function(e){if(e.target.closest('a.nx'))mark(f.id,true)},true)});
+ renderProg();
+
+ function init(){[].forEach.call(D.querySelectorAll('main .page:not(.fpage)'),bar)}
+ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
+})();
