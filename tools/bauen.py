@@ -75,6 +75,9 @@ for p in pfade:
     (SITE / p).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / p, SITE / p)
 sw = (SITE / 'sw.js').read_text(encoding='utf-8')
 (SITE / 'sw.js').write_text(sw.replace("/*@bilder*/", ''.join(f", '{p}'" for p in pfade)), encoding='utf-8')
+for f in FIDS if BILDER else []:
+    fehlt = [a for a in ('wappen', 'agent', 'kommandant', 'held') if a not in BILDER.get(f, {})]
+    if fehlt: WARN.append(f'{f}: Bild fehlt ({", ".join(fehlt)})')
 print(f'Bilder: {len(pfade)} für {len(BILDER)} Fraktionen')
 print(f'Webseite: index.html {len(WEB) // 1024} KB + design.css + app.js')
 

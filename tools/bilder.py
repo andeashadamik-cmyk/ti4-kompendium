@@ -1,13 +1,15 @@
 """Fügt Wappen und Anführer-Porträts ein – wird von bauen.py aufgerufen.
 
 Bilder liegen in bilder/<fraktion>/ als wappen.webp, agent.webp, kommandant.webp, held.webp.
+Weitere Porträts: agent2/agent3 (Nomade: drei Agenten-Karten) und held2/held3 (Keleres: drei
+mögliche Helden auf einer Karte).
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
 """
 import re, json, base64
 from pathlib import Path
 
-ARTEN = ('wappen', 'agent', 'kommandant', 'held')
+ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3')
 NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
 HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen und Porträts © Fantasy Flight Games / Asmodee.</p>'
 
@@ -54,12 +56,21 @@ def einbauen(seite, bilder, einzeldatei):
                 if tiefe == 0: ende = i + m.start(); break
             t = t[:ende] + f'<div class="hp{klein} bi-{f}-held" aria-hidden="true"></div>' + t[ende:]
 
+        zahl = {}
+        n_karten = {k: len(re.findall(rf'<span class="tag">{k}</span><h3', t)) for k in NAMEN}
+
         def karte(m):
-            art = NAMEN[m.group(2)]
-            if art not in arten: return m.group(0)
-            return (f'{m.group(1)}<div class="lk"><div class="lp bi-{f}-{art}" role="img" '
-                    f'aria-label="Porträt: {re.sub("<[^>]+>", "", m.group(4))}"></div><div>'
-                    f'<span class="tag">{m.group(2)}</span>{m.group(3)}</div></div>')
+            tag, art = m.group(2), NAMEN[m.group(2)]
+            zahl[tag] = zahl.get(tag, 0) + 1
+            if n_karten[tag] > 1: da = [art if zahl[tag] == 1 else f'{art}{zahl[tag]}']
+            else: da = [art, art + '2', art + '3']
+            da = [x for x in da if x in arten]
+            if not da: return m.group(0)
+            name = re.sub('<[^>]+>', '', m.group(4))
+            portraets = ''.join(f'<div class="lp bi-{f}-{x}" role="img" aria-label="Porträt: {name}"></div>' for x in da)
+            mehr = ' mehr' if len(da) > 1 else ''
+            return (f'{m.group(1)}<div class="lk{mehr}">{portraets}<div class="lt">'
+                    f'<span class="tag">{tag}</span>{m.group(3)}</div></div>')
         t = re.sub(r'(<div class="card[^"]*">)<span class="tag">(AGENT|KOMMANDANT|HELD)</span>(<h3[^>]*>(.*?)</h3>)', karte, t)
         seite = seite[:a] + t + HINWEIS + seite[z:]
         # Kleine Abzeichen (Seitenleiste und Übersichtstabelle)
