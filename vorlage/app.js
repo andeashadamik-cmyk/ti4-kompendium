@@ -126,17 +126,22 @@ function cell(f,k){var d=document.createElement('div');d.className='cc';d.datase
  else if(k==='sp'){var o=(window.TI4OPP||{})[f.id];d.innerHTML=o?'<ul><li><b>Gefahr:</b> '+esc(o.threat)+'</li><li><b>Will von dir:</b> '+esc(o.wants)+'</li><li><b>Wie begegnen:</b> '+esc(o.counter)+'</li></ul>':'<p class="hint">Kein Eintrag.</p>';}
  else d.appendChild(block(f.id,k));
  d.insertAdjacentHTML('beforeend','<p class="hint"><a href="#'+f.id+(k==='ov'||k==='sp'?'':'-'+k)+'">→ im Kompendium</a></p>');return d;}
+/* Herkunft und Schwierigkeit unter dem Namen */
+function kicks(f,z){var k=(f.sec.querySelector('.fhead .kick').dataset.raw||f.sec.querySelector('.fhead .kick').textContent),d=(k.match(/SCHWIERIGKEIT (\w+)/)||[])[1],n={NIEDRIG:['d1','Leicht'],MITTEL:['d2','Mittel'],HOCH:['d3','Schwer']}[d];
+ if(n)z.innerHTML='<span class="kt '+n[0]+'">'+n[1]+'</span>';}
 function render(){var a=byId(cA.value),b=byId(cB.value);if(!a||!b){cOut.innerHTML='<p class="hint">Wähle zwei Fraktionen.</p>';return;}
  try{localStorage.setItem(CKEY,JSON.stringify({a:a.id,b:b.id}))}catch(e){}
  var g=document.createElement('div');g.className='cmp';
- [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> ';h.appendChild(document.createTextNode(f.name));g.appendChild(h);});
+ [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> ';var hn=document.createElement('div');hn.innerHTML='<b>'+esc(f.name)+'</b><small></small>';h.appendChild(hn);kicks(f,hn.lastChild);g.appendChild(h);});
  var ra=rates(a),rb=rates(b),keys=Object.keys(ra);
- var t=document.createElement('div');t.className='crow';t.textContent='Bewertung im Vergleich ◆ Einschätzung';g.appendChild(t);
+ var t=document.createElement('div');t.className='crow cbw';t.innerHTML='Bewertung im Vergleich<small>◆ Einschätzung</small>';g.appendChild(t);
  var bx=document.createElement('div');bx.className='card';bx.style.gridColumn='1/-1';
- bx.innerHTML=keys.map(function(k){var x=ra[k]||0,y=rb[k]||0;
-  return '<div class="cbar"><span>'+esc(k)+'</span><div class="bar"><i style="width:'+x*10+'%;background:'+a.c+'"></i></div><b'+(x>y?' style="color:var(--ok)"':'')+'>'+x+'</b><div class="bar"><i style="width:'+y*10+'%;background:'+b.c+'"></i></div><b'+(y>x?' style="color:var(--ok)"':'')+'>'+y+'</b></div>'}).join('<div style="height:6px"></div>');
+ bx.className='card cbx';bx.style.setProperty('--ca',a.c);bx.style.setProperty('--cb',b.c);
+ function vorn(f,c,q){return '<div style="--cc:'+c+'"><small>'+esc(f.name)+' liegt vorn bei</small><b>'+(q.length?q.map(esc).join(' · '):'keinem Wert')+'</b></div>'}
+ bx.innerHTML='<div class="cvor">'+vorn(a,a.c,keys.filter(function(k){return (ra[k]||0)>(rb[k]||0)}))+vorn(b,b.c,keys.filter(function(k){return (rb[k]||0)>(ra[k]||0)}))+'</div>'+keys.map(function(k){var x=ra[k]||0,y=rb[k]||0;
+  return '<div class="cbar'+(x>y?' va':y>x?' vb':'')+'"><b>'+x+'</b><div class="bar"><i style="width:'+x*10+'%"></i></div><span>'+esc(k)+'</span><div class="bar"><i style="width:'+y*10+'%"></i></div><b>'+y+'</b></div>'}).join('');
  g.appendChild(bx);
- ROWS.forEach(function(r){var k=r[0],t=document.createElement(k==='ov'?'div':'details');t.className='cdet';
+ ROWS.forEach(function(r){var k=r[0],t=document.createElement(k==='ov'?'div':'details');t.className='cdet';t.dataset.k=k;
   var h=document.createElement(k==='ov'?'div':'summary');h.className='crow';h.textContent=r[1];t.appendChild(h);
   var w=document.createElement('div');w.className='cpair';w.appendChild(cell(a,k));w.appendChild(cell(b,k));t.appendChild(w);
   if(k!=='ov'){t.open=!!AUF[k];t.addEventListener('toggle',function(){AUF[k]=t.open?1:0});}
