@@ -1588,7 +1588,7 @@ main .hc2 { background: #0a0f22b0; border: 1px solid #ffffff50; color: #fff!impo
 .syl .sy + .sy { margin-left: -.1em; }
 .uchip .sy { width: 28px; height: 22px; vertical-align: -6px; margin-right: 5px; }
 .stat small .sy { width: 1.7em; height: 1.7em; vertical-align: -.5em; }
-.tt[class*="tc-"]::before { content: ''; display: inline-block; width: 1em; height: 1em; margin-right: .25em; vertical-align: -.12em; background: center / contain no-repeat; }
+.tt[class*="tc-"]:not(:where(.tc-u, .tc-x))::before { content: ''; display: inline-block; width: 1em; height: 1em; margin-right: .25em; vertical-align: -.12em; background: center / contain no-repeat; }
 #glpop b > .sy { width: 40px; height: 40px; vertical-align: middle; }
 .skb { float: right; position: relative; z-index: 1; width: 104px; aspect-ratio: 400 / 499; margin: 8px 0 8px 14px; padding: 0; border: 0; background-color: transparent; background-position: center; background-size: contain; background-repeat: no-repeat; cursor: zoom-in; }
 .skb.gross { float: none; display: block; width: min(100%, 340px); margin: 12px auto; cursor: zoom-out; }
