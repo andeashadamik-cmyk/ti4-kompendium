@@ -64,6 +64,19 @@ def stimmung_einbauen(seite, bilder, einzeldatei):
     return seite.replace('</head>', kopf + '</head>', 1)
 
 
+def schaubilder(root):
+    """{name: Bytes} für die Schaubilder der Spielhilfe (erzeugt mit tools/schaubilder/)"""
+    return {p.stem: p.read_bytes() for p in sorted((Path(root) / 'bilder' / 'schaubild').glob('*.webp'))}
+
+
+def schaubilder_einbauen(seite, bilder, einzeldatei):
+    """Prüft die Verweise; in der Einzeldatei stecken die Bilder in der HTML"""
+    for k in sorted(set(re.findall(r'bilder/schaubild/([\w-]+)\.webp', seite))):
+        if k not in bilder: raise SystemExit(f'FEHLER: bilder/schaubild/{k}.webp fehlt')
+        if einzeldatei: seite = seite.replace(f'bilder/schaubild/{k}.webp', data_uri(bilder[k]))
+    return seite
+
+
 def data_uri(b): return 'data:image/webp;base64,' + base64.b64encode(b).decode()
 
 

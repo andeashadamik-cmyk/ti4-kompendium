@@ -132,7 +132,7 @@ var CKEY='ti4cmp';try{var sv=JSON.parse(localStorage.getItem(CKEY)||'{}');if(sv.
 if(!cB.value||cB.value===cA.value)cB.selectedIndex=Math.min(1,cB.options.length-1);
 function block(fid,k){var s=document.getElementById(fid+'-'+k);var w=document.createElement('div');if(!s)return w;
  var n=s.nextElementSibling;while(n&&!n.classList.contains('sub')&&!n.classList.contains('top')){
-  if(!(k==='dp'&&n.classList.contains('fix'))){var c=n.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});w.appendChild(c);}
+  if(!(k==='dp'&&n.classList.contains('fix'))){var c=n.cloneNode(true);c.removeAttribute('id');if(c.classList.contains('fkbar')){n=n.nextElementSibling;continue}[c].concat([].slice.call(c.querySelectorAll('.fk,.fkh'))).forEach(function(x){x.classList.remove('fk','uxkz','fkh');['role','tabindex','aria-expanded'].forEach(function(q){x.removeAttribute(q)})});c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});w.appendChild(c);}
   n=n.nextElementSibling;}
  if(k==='ck'){var t=w.querySelectorAll('.card');var keep=t[t.length-1];w.innerHTML='';if(keep)w.appendChild(keep);}
  return w;}
@@ -248,7 +248,7 @@ F.forEach(function(f){
 });
 function setTab(f,t,user){
  [].forEach.call(f.sec.querySelectorAll('.tabbtn'),function(b){var on=b.dataset.tab===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
- [].forEach.call(f.sec.querySelectorAll('.tabp'),function(p){p.classList.toggle('on',p.dataset.tab===t)});
+ f.sec.dataset.cur=t;[].forEach.call(f.sec.querySelectorAll('.tabp'),function(p){p.classList.toggle('on',p.dataset.tab===t)});
  P.tabs[f.id]=t;save();
  if(user){var tabs=f.sec.querySelector('.tabs');var fixed=getComputedStyle(tabs).position==='fixed';var an=fixed?f.sec.querySelector('.tabp.on'):tabs;var y=an.getBoundingClientRect().top+window.scrollY-tbh()-(fixed?10:0);
   if(window.scrollY>y)window.scrollTo(0,y);
@@ -313,13 +313,14 @@ var home=D.getElementById('home');
 home.innerHTML='<div class="home-hero'+(window.TI4START?' band':'')+'"><div class="kick">TWILIGHT IMPERIUM 4 · GRUNDSPIEL · PROPHEZEIUNG DER KÖNIGE · CODEX · THUNDER\'S EDGE</div><h1>Strategie-Kompendium</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft. Wähle unten eine Fraktion – oder starte mit einer der Abkürzungen.</p></div>'+
  '<div class="tiles'+(window.TI4START?' mitbild':'')+'">'+
  '<a class="tile" href="#galerie" data-scroll="1" style="--sk:var(--sk-fraktion);--tc:#5cc8ff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>Alle Fraktionen</b><span>Alle 30 auf einen Blick, mit Filtern</span></a>'+
+ '<a class="tile" href="#zcb" style="--sk:var(--sk-zc);--tc:#f0c24a"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.9.4-1.3 1-1.3 2M12 17h.01"/></svg></div><b>Fraktionsberater</b><span>6 Fragen, 3 passende Fraktionen</span></a>'+
  '<a class="tile" href="#zd" style="--sk:var(--sk-zag);--tc:#ff9f43"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-1.5 2.6 7 .4 11.5-2.6s7.5-6.8 5.5-7.4"/></svg></div><b>Am Spieltisch</b><span>Eure Fraktionen, Nachbarn, Gegner</span></a>'+
  '<a class="tile" href="#zst" style="--sk:var(--sk-zst);--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><b>Spielhilfe</b><span>Rundenablauf &amp; Timing zum Nachschlagen</span></a>'+
  '<a class="tile" href="#zcmp" style="--sk:var(--sk-zc);--tc:#a98bff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div><b>Vergleichen</b><span>Zwei Fraktionen nebeneinander</span></a>'+
- '<a class="tile" href="#zhl" style="--sk:var(--sk-zhl);--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><b>Grundlagen lernen</b><span>Der Lernpfad in 16 Schritten – unten</span></a></div>'+
+ '<a class="tile" href="#zhl" style="--sk:var(--sk-zhl);--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><b>Grundlagen lernen</b><span>Der Lernpfad in 15 Schritten – unten</span></a></div>'+
  '<div class="hrow" id="lernpfad"><h2>Dein Lernpfad</h2><small id="lpInfo">15 Grundlagen-Schritte, danach deine Fraktion</small><a class="lpnext" id="lpNext" href="#zhl">Los geht’s →</a></div><ol class="lpath lp8'+(window.TI4START?' mitbild':'')+'"><li><a href="#zhl" style="--sk:var(--sk-zhl)"><span class="ln">1</span><b>Begriffe</b></a></li><li><a href="#za" style="--sk:var(--sk-za)"><span class="ln">2</span><b>Strategie</b></a></li><li><a href="#zsk" style="--sk:var(--sk-zsk)"><span class="ln">3</span><b>Strategiekarten</b></a></li><li><a href="#zau" style="--sk:var(--sk-zau)"><span class="ln">4</span><b>Aufträge</b></a></li><li><a href="#ztb" style="--sk:var(--sk-ztb)"><span class="ln">5</span><b>Technologien</b></a></li><li><a href="#zak" style="--sk:var(--sk-zak)"><span class="ln">6</span><b>Aktionskarten</b></a></li><li><a href="#zag" style="--sk:var(--sk-zag)"><span class="ln">7</span><b>Agenden</b></a></li><li><a href="#zc" style="--sk:var(--sk-zc)"><span class="ln">8</span><b>Fraktion wählen</b></a></li><li><a href="#zb" style="--sk:var(--sk-zb)"><span class="ln">9</span><b>Expedition</b></a></li><li><a href="#zge" style="--sk:var(--sk-zge)"><span class="ln">10</span><b>Ereignisse</b></a></li><li><a href="#zex" style="--sk:var(--sk-zex)"><span class="ln">11</span><b>Erkundung</b></a></li><li><a href="#zrel" style="--sk:var(--sk-zrel)"><span class="ln">12</span><b>Relikte</b></a></li><li><a href="#zlp" style="--sk:var(--sk-zlp)"><span class="ln">13</span><b>Legendäre Planeten</b></a></li><li><a href="#zd" style="--sk:var(--sk-zd)"><span class="ln">14</span><b>Tisch &amp; Gegner</b></a></li><li><a href="#zcmp" style="--sk:var(--sk-zcmp)"><span class="ln">15</span><b>Vergleichen</b></a></li><li><a href="#galerie" class="lpgo"><span class="ln">→</span><b>Fraktion lesen</b></a></li></ol>'+
  '<div id="hLists"></div>'+
- '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small></div>'+
+ '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small><a class="lpnext" href="#zcb">Welche passt zu mir? →</a></div>'+
  '<div class="filters"><input id="gQ" type="search" placeholder="Name oder Spielstil filtern, z. B. „Handel“ …" aria-label="Fraktionen filtern"><button type="button" id="gMore" aria-expanded="false">Filter &amp; Sortierung<span></span></button>'+
  '<div class="fgroup" data-k="o" role="group" aria-label="Erweiterung"><button type="button" data-v="" aria-pressed="true">Alle</button><button type="button" data-v="base">Grundspiel</button><button type="button" data-v="pok">Prophezeiung</button><button type="button" data-v="te">Thunder\'s Edge</button></div>'+
  '<div class="fgroup" data-k="d" role="group" aria-label="Schwierigkeit"><button type="button" data-v="" aria-pressed="true">Jede Schwierigkeit</button><button type="button" data-v="Niedrig">Leicht</button><button type="button" data-v="Mittel">Mittel</button><button type="button" data-v="Hoch">Schwer</button></div>'+
@@ -363,6 +364,76 @@ function renderHomeLists(){var h='';
  var rec=P.recent.map(function(i){return FI[i]}).filter(Boolean).filter(function(f){return !isFav(f.id)});
  if(rec.length)h+='<div class="hrow"><h2>Zuletzt angesehen</h2></div><div class="chips">'+rec.map(chip).join('')+'</div>';
  D.getElementById('hLists').innerHTML=h;}
+
+/* ---------- Fraktionsberater: 6 Fragen, 3 Vorschläge ---------- */
+(function(){var W=D.getElementById('rat');if(!W)return;
+ var B='bilder/schaubild/';
+ var IC={stern:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',blitz:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',berg:'<path d="M3 20l6-11 4 6 2-3 6 8z"/><path d="M9 9l1.5-4L12 9"/>',waage:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',rad:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',kasten:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>'};
+ function ic(n,k){var o='';for(var i=0;i<(k||1);i++)o+='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';return '<span class="rai">'+o+'</span>'}
+ var Q=[
+ {f:'Was macht dir am meisten Spaß?',a:[['kampf','Kämpfen','Große Flotten, offene Schlachten',B+'taktik-3.webp'],['handel','Handeln und verhandeln','Reich werden, Abmachungen treffen',B+'rat-handel.webp'],['tech','Technologien','Forschen und Aufträge erfüllen','ztb'],['raum','Ausbreiten','Viele Planeten, schnelle Schiffe',B+'taktik-2.webp'],['politik','Politik','Abstimmungen und Bündnisse',B+'runde-4.webp'],['trick','Tricks und Überraschungen','Karten, Timing, unerwartete Züge','zak']]},
+ {f:'Wie viel Erfahrung hast du mit Twilight Imperium?',a:[['neu','Neu dabei','Meine ersten Partien',ic('stern')],['mittel','Etwas','Ich kenne den Ablauf',ic('stern',2)],['viel','Viel','Ich suche eine Herausforderung',ic('stern',3)]]},
+ {f:'Wie willst du mit deinen Nachbarn umgehen?',a:[['frieden','Friedlich','Lieber reden als schießen','zc'],['abwehr','Abschrecken','Wer mich angreift, bereut es',B+'rat-schild.webp'],['angriff','Angreifen','Ich hole mir, was ich brauche',B+'inv-1.webp']]},
+ {f:'Wann willst du stark sein?',a:[['frueh','Früh','Schnell viele Planeten besetzen',ic('blitz')],['spaet','Spät','Im Finale den Sieg holen',ic('berg')],['egal','Egal','Beides ist mir recht',ic('waage')]]},
+ {f:'Wie ungewöhnlich darf die Fraktion sein?',a:[['klassisch','Klassisch','Leicht verständliche Stärken',ic('waage')],['anders','Ganz anders','Eigene, verrückte Regeln',ic('rad')],['egal','Egal','Überrasch mich',ic('stern')]]},
+ {f:'Mit welchen Erweiterungen spielt ihr?',a:[['base','Nur Grundspiel','17 Fraktionen',ic('kasten')],['pok','Mit Prophezeiung der Könige','24 Fraktionen',ic('kasten',2)],['te','Mit allen','Alle 30 Fraktionen',ic('kasten',3)]]}];
+ /* Spielstil-Tabelle des Kapitels als Quelle für Neigungen */
+ var ST=[].map.call(D.querySelector('#zc1').nextElementSibling.querySelectorAll('tr'),function(t){return [].map.call(t.querySelectorAll('a'),function(a){return a.getAttribute('href').slice(1)})}).filter(function(x){return x.length});
+ var STIL={kampf:[0],handel:[1],tech:[2],trick:[3,5],politik:[4],raum:[]};
+ function hat(i,f){return (ST[i]||[]).indexOf(f.id)>-1}
+ var KS=['Mobilität','Kampfkraft','Wirtschaft','Diplomatie','Expansion','Verteidigung','Spielende','Fehlertoleranz'],M={};
+ KS.forEach(function(k){var v=F.map(function(f){return f.rt[k]||0}),m=v.reduce(function(a,b){return a+b},0)/v.length,sd=Math.sqrt(v.reduce(function(a,b){return a+(b-m)*(b-m)},0)/v.length)||1;M[k]=[m,sd]});
+ function z(f,k){return ((f.rt[k]||0)-M[k][0])/M[k][1]}
+ function zahl(v){return String(v).replace('.',',')}
+ var STREIT=['hacan','jolnar','arborec'];
+ /* Neigung aus den Spielstil-Etiketten der Fraktion */
+ var TAG={kampf:/kampf|kriegssonnen|schlacht|opferschiff|zerstörer|befreiung|invasion/i,handel:/handel|wirtschaft|diplomatie|piraterie/i,tech:/techno/i,raum:/mobil|expansion|erkundung|träger|wegekontrolle/i,politik:/abstimm|politik|diplomatie|intrigen|mecatol/i,trick:/hinterhalt|piraterie|aktionskarten|überraschung|initiative|wurml|intrigen|raub|indoktrination|agenten/i};
+ function etikett(a,f){return f.tags.filter(function(t){return TAG[a].test(t)})[0]}
+ function roh(A){return F.filter(function(f){var o=oKey(f.origin);return A[5]==='te'||o==='base'&&!/CODEX/i.test(f.origin)||(A[5]==='pok'&&o==='pok')}).map(function(f){
+  var p=0,G=[];function plus(v,t){p+=v;if(t&&v>.45)G.push([v,t])}
+  /* halb Vergleich mit den anderen Fraktionen, halb die eigenen Stärken */
+  function w(k,g){plus((z(f,k)*.55+((f.rt[k]||0)-f.avg)*.3)*g,k+' '+zahl(f.rt[k])+' von 10')}
+  var a=A[0];if(a==='kampf')w('Kampfkraft',1.3);if(a==='handel'){w('Wirtschaft',.8);w('Diplomatie',.6)}if(a==='raum'){w('Expansion',1.2);w('Mobilität',.9)}if(a==='politik')w('Diplomatie',.6);if(a==='trick')w('Mobilität',.35);if(a==='tech')w('Spielende',.3);
+  if(STIL[a].some(function(i){return hat(i,f)}))plus(a==='tech'||a==='politik'||a==='trick'?2.6:1.5,{kampf:'gemacht für große Schlachten',handel:'lebt von Handel und Abmachungen',tech:'stark bei Technologien',politik:'stark bei Abstimmungen',trick:'steckt voller Überraschungen'}[a]);
+  var et=etikett(a,f);if(et)plus(1.3,'Spielstil: '+et);
+  if(A[1]==='neu'){plus(f.diff==='Niedrig'?1.4:f.diff==='Mittel'?-1:-4,f.diff==='Niedrig'?'leicht zu lernen':'');plus(z(f,'Fehlertoleranz')*.5,'verzeiht Fehler');if(STREIT.indexOf(f.id)>-1)p-=1.1}
+  if(A[1]==='mittel')plus(f.diff==='Hoch'?-1.2:.2);if(A[1]==='viel')plus(f.diff==='Hoch'?1.1:f.diff==='Mittel'?.5:-.3,f.diff==='Hoch'?'anspruchsvoll zu spielen':'');
+  if(A[2]==='frieden'){w('Diplomatie',.7);plus(-z(f,'Kampfkraft')*.2)}if(A[2]==='abwehr')w('Verteidigung',1);if(A[2]==='angriff')w('Kampfkraft',.8);
+  if(A[3]==='frueh')w('Expansion',.8);if(A[3]==='spaet')w('Spielende',.8);
+  var x=hat(6,f);if(A[4]==='anders')plus(x?1.9:0,'spielt sich ganz anders als die übrigen');if(A[4]==='klassisch')plus(x?-1.6:.2);
+  var seen={};G=G.sort(function(a,b){return b[0]-a[0]}).filter(function(g){if(seen[g[1]])return false;seen[g[1]]=1;return true});
+  return {f:f,p:p,g:G.slice(0,3).map(function(g){return g[1]})}})}
+ /* Allrounder lägen sonst fast immer vorn: ein Teil der durchschnittlichen Punktzahl wird abgezogen */
+ var MI=null;
+ function mittel(){if(MI)return MI;MI={};var n=0,O=Q.map(function(q){return q.a.map(function(a){return a[0]})});O[5]=['te'];
+  (function rec(a){if(a.length<6){O[a.length].forEach(function(v){rec(a.concat(v))});return}n++;roh(a).forEach(function(x){MI[x.f.id]=(MI[x.f.id]||0)+x.p})})([]);
+  Object.keys(MI).forEach(function(k){MI[k]/=n});return MI}
+ function werte(A){var m=mittel();return roh(A).filter(function(x){return !(A[1]==='neu'&&x.f.diff==='Hoch')}).map(function(x){x.p-=m[x.f.id]*.7;return x}).sort(function(a,b){return b.p-a.p})}
+ window.TI4RAT=function(A){return werte(A).slice(0,3).map(function(x){return x.f.id})};
+ var A=[],n=0;
+ function bild(x){return x.charAt(0)==='<'?x:x.indexOf('/')>-1?'<span class="rab"><img src="'+x+'" alt="" width="1040" height="650" loading="lazy"></span>':'<span class="rab" style="background-image:var(--sk-'+x+')"></span>'}
+ function frage(fok){var q=Q[n],mitB=q.a.some(function(a){return a[3].charAt(0)!=='<'});
+  W.innerHTML='<div class="rak"><button type="button" class="raz"'+(n?'':' disabled')+'>← Zurück</button><div class="rap" aria-hidden="true">'+Q.map(function(_,i){return '<i class="'+(i<n?'ok':i===n?'an':'')+'"></i>'}).join('')+'</div><span class="ran">Frage '+(n+1)+' von '+Q.length+'</span></div><h3 class="raf" tabindex="-1">'+esc(q.f)+'</h3><div class="raa'+(mitB?' mb':'')+(q.a.length>3?' v6':'')+'">'+q.a.map(function(a){return '<button type="button" class="rac'+(A[n]===a[0]?' an':'')+'" data-v="'+a[0]+'">'+bild(a[3])+'<span class="rat1"><b>'+esc(a[1])+'</b><small>'+esc(a[2])+'</small></span></button>'}).join('')+'</div>';
+  if(fok)W.querySelector('.raf').focus({preventScroll:true})}
+ function ergebnis(){var L=werte(A).slice(0,3);
+  W.innerHTML='<div class="rak"><button type="button" class="raz">← Zurück</button><span class="ran">Dein Ergebnis</span></div><h3 class="raf" tabindex="-1">Diese drei passen zu dir</h3><div class="rae">'+L.map(function(x,i){var f=x.f,con=f.sec.querySelector('.con li');
+   return '<article class="rar'+(i?'':' erst')+'" style="--cc:'+f.c+'">'+'<div class="rab2" aria-hidden="true">'+(hatBild(f.id,'held')?'<span class="rah bi-'+f.id+'-held"></span>':'')+'</div><div class="rai2"><span class="rarg">'+(i?'Platz '+(i+1):'Beste Wahl')+'</span><h4>'+badge(f)+esc(f.name)+'</h4><p>'+esc(f.quote)+'</p><ul>'+x.g.map(function(g){return '<li>'+esc(g.charAt(0).toUpperCase()+g.slice(1))+'</li>'}).join('')+'</ul>'+(con?'<p class="rax"><b>Bedenke:</b> '+esc(con.textContent.trim())+'</p>':'')+'<a class="btn" href="#'+f.id+'">Fraktion ansehen →</a></div></article>'}).join('')+'</div><div class="ram"><button type="button" class="btn raneu">Neu starten</button><button type="button" class="btn rav">Platz 1 und 2 vergleichen</button></div>';
+  W.dataset.a=L[0].f.id;W.dataset.b=L[1].f.id;W.querySelector('.raf').focus({preventScroll:true})}
+ function hoch(){var y=D.getElementById('zcb').getBoundingClientRect().top;if(y<0||y>innerHeight*.6)scrollTo(0,y+scrollY-70)}
+ W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('rac')){A[n]=b.dataset.v;n++;if(n<Q.length)frage(true);else ergebnis();hoch()}
+  else if(b.classList.contains('raz')){n=Math.max(0,n-1);frage(true);hoch()}
+  else if(b.classList.contains('raneu')){A=[];n=0;frage(true);hoch()}
+  else if(b.classList.contains('rav')){var a=D.getElementById('cA'),c=D.getElementById('cB');a.value=W.dataset.a;c.value=W.dataset.b;a.dispatchEvent(new Event('change'));location.hash='zcmp'}});
+ frage(false);})();
+
+/* ---------- Schaubilder: am PC großes Bild mit Schrittliste, am Handy zum Wischen ---------- */
+[].forEach.call(D.querySelectorAll('.sbild'),function(o){var L=[].slice.call(o.children);
+ function an(l){L.forEach(function(x){x.classList.toggle('an',x===l);x.querySelector('.sbt').setAttribute('aria-current',x===l?'step':'false')})}
+ L.forEach(function(l,i){var t=l.querySelector('.sbt');t.tabIndex=0;t.addEventListener('mouseenter',function(){an(l)});t.addEventListener('focus',function(){an(l)});t.addEventListener('click',function(){an(l)})});
+ var p=D.createElement('div');p.className='sbp';p.setAttribute('aria-hidden','true');p.innerHTML=L.map(function(){return '<i></i>'}).join('');o.parentNode.insertBefore(p,o.nextSibling);
+ function punkt(){var k=0,b=1e9;L.forEach(function(l,i){var d=Math.abs(l.offsetLeft-o.offsetLeft-o.scrollLeft);if(d<b){b=d;k=i}});if(o.scrollLeft+o.clientWidth>=o.scrollWidth-4&&o.scrollWidth>o.clientWidth+4)k=L.length-1;[].forEach.call(p.children,function(x,i){x.classList.toggle('an',i===k)})}
+ o.addEventListener('scroll',punkt,{passive:true});punkt()});
 
 /* ---------- Begriffe zum Antippen ---------- */
 var GL=[
@@ -651,14 +722,28 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   t=t.toLowerCase();for(var i=0;i<ED.length;i++)if(t.indexOf(ED[i][0].toLowerCase())>-1)return ED[i][1];return ''}
  function vdOf(c){var v=c.querySelector('.ftc-h .vd');return v?v.textContent.replace(/^[^\wÄÖÜäöü]+/,'').trim():''}
  /* Kurzansicht: Karten zeigen zuerst nur Name, Bewertung und Kartentext */
- function klapp(c,zu){c.classList.toggle('uxkz',zu);var h=c.querySelector('.ftc-h');if(h)h.setAttribute('aria-expanded',zu?'false':'true')}
- function zeig(){var c=D.getElementById(curHash());c=c&&c.closest('.ftgrid > .card');if(c&&c.closest('.kurz'))klapp(c,false)}
+ var ALLE=[];
+ function setAnsicht(zu){ALLE.forEach(function(c){klapp(c,zu)});S.lang=zu?0:1;save();knoepfe()}
+ function knoepfe(){[].forEach.call(D.querySelectorAll('.uxt.uxc'),function(x){var on=(x.dataset.a==='auf')===!!S.lang;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})}
+ function klapp(c,zu){c.classList.toggle('uxkz',zu);var h=c.querySelector('.fkh,.ftc-h');if(h)h.setAttribute('aria-expanded',zu?'false':'true')}
+ function zeig(){var c=D.getElementById(curHash());c=c&&c.closest('.kurz .ftgrid > .card, .fk');if(c)klapp(c,false)}
+ /* Fraktionsseiten: Kopf und Kartentext bleiben stehen, Erklärung und Tipps klappen auf */
+ function fkarten(){[].forEach.call(D.querySelectorAll('.fpage .tabp'),function(t){var n=0;
+  [].forEach.call(t.querySelectorAll('.card'),function(c){var kern=c.querySelector(':scope > .rule');
+   if(!kern&&c.classList.contains('tpc'))kern=[].filter.call(c.children,function(x){return x.tagName==='P'&&!x.classList.contains('hint')})[0];
+   if(!kern)return;var h=c.querySelector(':scope > .ftc-h, :scope > .lk, :scope > h3');if(!h)return;
+   if(![].some.call(c.children,function(x){return x!==h&&x!==kern}))return;
+   n++;c.classList.add('fk');h.classList.add('fkh');kern.classList.add('fkk');h.tabIndex=0;h.setAttribute('role','button');ALLE.push(c);klapp(c,!S.lang);
+   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();klapp(c,!c.classList.contains('uxkz'))}});
+   c.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs,.gl,button'))return;var zu=c.classList.contains('uxkz');if(zu)klapp(c,false);else if(h.contains(e.target))klapp(c,true)})});
+  if(n){var b=D.createElement('div');b.className='uxbar fkbar';b.setAttribute('role','group');b.setAttribute('aria-label','Ansicht der Karten');b.innerHTML='<span class="fkt">Antippen zeigt mehr</span><div class="uxg uxr"><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
+   b.addEventListener('click',function(e){var x=e.target.closest('.uxt');if(x)setAnsicht(x.dataset.a==='zu')});
+   var i=t.querySelector(':scope > .inreiter');t.insertBefore(b,i?i.nextSibling:t.firstChild)}})}
  function bar(pg){var tree=pg.querySelector('.ttree');if(!tree||pg.querySelector('.uxbar'))return;
   var cards=[].slice.call(pg.querySelectorAll('.ftgrid > .card[id]'));if(cards.length<4)return;
   var vds=[],eds=[];cards.forEach(function(c){c._vd=vdOf(c);c._ed=edOf(c);if(c._vd&&vds.indexOf(c._vd)<0)vds.push(c._vd);if(c._ed&&eds.indexOf(c._ed)<0)eds.push(c._ed)});
   var RK=['Komplexität 1','Komplexität 2','Komplexität 3','Sehr gefragt','Sehr stark','Stark','Lohnt sich','Leicht','Mittel','Schwer','Große Wirkung','Gut','Situativ','Mittlere Wirkung','Ordentlich','Kleine Wirkung','Riskant','Eher nicht','Fraktionsplanet'];vds.sort(function(a,b){var i=RK.indexOf(a),j=RK.indexOf(b);return (i<0?99:i)-(j<0?99:j)});eds.sort(function(a,b){var o=ED.map(function(e){return e[1]});return o.indexOf(a)-o.indexOf(b)});
   pg.classList.add('kurz');
-  function ansicht(){[].forEach.call(b.querySelectorAll('.uxt.uxc'),function(x){var on=(x.dataset.a==='auf')===!!S.lang;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})}
   var b=D.createElement('div');b.className='uxbar';b.setAttribute('role','group');b.setAttribute('aria-label','Karten filtern');
   function grp(lbl,key,vals){if(vals.length<2)return '';return '<div class="uxg"><span class="uxl">'+lbl+'</span><button type="button" class="uxc on" data-k="'+key+'" data-v="" aria-pressed="true">Alle</button>'+
    vals.map(function(v){return '<button type="button" class="uxc" data-k="'+key+'" data-v="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>'}).join('')+'</div>'}
@@ -675,12 +760,13 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
     var h=g.previousElementSibling;if(h&&h.classList.contains('tcolh'))h.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'))});
    b.querySelector('.uxn').textContent=(F.vd||F.ed)?n+' von '+cards.length+' Karten':cards.length+' Karten'}
   b.addEventListener('click',function(e){var c=e.target.closest('.uxc:not(.uxt)');if(c){F[c.dataset.k]=c.dataset.v;[].forEach.call(b.querySelectorAll('.uxc[data-k="'+c.dataset.k+'"]'),function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});apply();return}
-   var t=e.target.closest('.uxt');if(!t)return;var zu=t.dataset.a==='zu';cards.forEach(function(c){klapp(c,zu)});S.lang=zu?0:1;save();ansicht()});
+   var t=e.target.closest('.uxt');if(!t)return;var zu=t.dataset.a==='zu';setAnsicht(zu)});
+  ALLE=ALLE.concat(cards);
   cards.forEach(function(c){var h=c.querySelector('.ftc-h');if(!h)return;h.classList.add('uxhd');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','true');
    c.addEventListener('click',function(e){if(!c.classList.contains('uxkz')||h.contains(e.target)||e.target.closest('a,.tt,.qs,.gl'))return;klapp(c,false)});
    h.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs,.gl'))return;var z=!c.classList.contains('uxkz');c.classList.toggle('uxkz',z);h.setAttribute('aria-expanded',z?'false':'true')});
    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
-  if(!S.lang)cards.forEach(function(c){klapp(c,true)});ansicht();
+  if(!S.lang)cards.forEach(function(c){klapp(c,true)});
   apply()}
 
  /* ===== 4. Fortschritt im Lernpfad ===== */
@@ -709,7 +795,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   if(pager)pager.addEventListener('click',function(e){if(e.target.closest('a.nx'))mark(f.id,true)},true)});
  renderProg();
 
- function init(){[].forEach.call(D.querySelectorAll('main .page:not(.fpage)'),bar);zeig();addEventListener('hashchange',zeig)}
+ function init(){[].forEach.call(D.querySelectorAll('main .page:not(.fpage)'),bar);fkarten();knoepfe();zeig();addEventListener('hashchange',zeig)}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 })();
 
@@ -720,7 +806,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
  var small=matchMedia('(max-width:640px)'),touchish=matchMedia('(max-width:900px)');
 
  /* ===== 5. Fraktionsseite: Reiter per Wischen wechseln ===== */
- var NOSWIPE='.stats,.tabs,.ttree,table,.tdrop,.uxbar,.shnav,pre,input,select,textarea,#glpop,[data-noswipe]';
+ var NOSWIPE='.sbild,.stats,.tabs,.ttree,table,.tdrop,.uxbar,.shnav,pre,input,select,textarea,#glpop,[data-noswipe]';
  function hScrollable(el){while(el&&el!==D.body){if(el.scrollWidth>el.clientWidth+4){var o=getComputedStyle(el).overflowX;if(o==='auto'||o==='scroll')return true}el=el.parentElement}return false}
  var sx=0,sy=0,st=0,ok=false;
  D.addEventListener('touchstart',function(e){ok=false;if(e.touches.length!==1||!touchish.matches)return;
