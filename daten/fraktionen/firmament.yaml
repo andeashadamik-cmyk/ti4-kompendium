@@ -58,7 +58,7 @@ geschichte:
 fraktionstechnologien:
 - name: Plane Splitter
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Gelb (Anzahl nicht belegt)
+  voraussetzung: 2× Gelb
   kartentext: >-
     Wenn du sie bekommst, kommt die Zerbrochene Dimension ins Spiel. Wird beim Obsidian umgedreht.
   bedeutung: Du entscheidest, wann die Zerbrochene Dimension kommt.
@@ -68,7 +68,7 @@ fraktionstechnologien:
   warum: Zieht alle in die Zerbrochene Dimension – auch Gegner.
 - name: Neural Parasite
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Grün (Anzahl nicht belegt)
+  voraussetzung: 2× Grün
   kartentext: >-
     Zu Beginn der Statusphase darfst du 1 Infanterie auf einen Planeten in deinem Heimatsystem setzen.
     Wird beim Obsidian umgedreht (dann zerstört sie fremde Infanterie).

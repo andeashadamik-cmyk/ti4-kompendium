@@ -73,7 +73,7 @@ fraktionstechnologien:
 - name: Floating Factory II
   art: EINHEITEN-AUFWERTUNG (RAUMWERFT)
   voraussetzung: 2× Blau
-  kartentext: Bewegung 2, Kapazität 5, PRODUKTION 7.
+  kartentext: Steht im Weltraum. Bewegung 2, Kapazität 5, PRODUKTION 7. Wird sie blockiert, ist sie zerstört.
   bedeutung: Deine fliegenden Raumwerften werden schneller und bauen mehr.
   tipp: >-
     Mit Bewegung 2 kann die Werft der Flotte folgen und direkt an der Front bauen.

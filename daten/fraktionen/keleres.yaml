@@ -63,7 +63,7 @@ geschichte:
 fraktionstechnologien:
 - name: Agency Supply Network
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Gelb (Anzahl nicht belegt)
+  voraussetzung: 2× Gelb
   kartentext: >-
     Thunder's-Edge-Version: Einmal pro Aktion, wenn du die PRODUKTION einer Einheit nutzt, darfst du die
     PRODUKTION einer anderen Einheit in einem beliebigen System nutzen.
@@ -75,7 +75,7 @@ fraktionstechnologien:
   quelle: true
 - name: Executive Order
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: nicht belegt
+  voraussetzung: 2× Gelb
   kartentext: >-
     AKTION: Erschöpfen und die oberste oder unterste Agenda-Karte ziehen; alle stimmen sofort darüber
     ab, als wärst du Sprecher. Du darfst Handelswaren und Ressourcen als Stimmen nutzen.

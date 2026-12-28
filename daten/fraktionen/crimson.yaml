@@ -54,7 +54,7 @@ geschichte:
 fraktionstechnologien:
 - name: Subatomic Splicer
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Gelb (Anzahl nicht belegt)
+  voraussetzung: 1× Gelb
   kartentext: >-
     Wird eines deiner Schiffe zerstört, darfst du ein Schiff desselben Typs an einer Raumwerft in deinem
     Heimatsystem bauen.
@@ -65,7 +65,7 @@ fraktionstechnologien:
   warum: Du musst den Nachbau trotzdem bezahlen.
 - name: Exile II
   art: EINHEITEN-AUFWERTUNG (ZERSTÖRER)
-  voraussetzung: nicht belegt
+  voraussetzung: 2× Rot
   kartentext: >-
     Kampf 7, Jägerabwehr 6 (x3). Nach jedem Kampf bis zu 2 Systeme entfernt darfst du einen aktiven oder
     inaktiven Breach legen.

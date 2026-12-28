@@ -65,7 +65,7 @@ fraktionstechnologien:
 - name: Spec Ops II
   art: EINHEITEN-AUFWERTUNG (INFANTERIE)
   voraussetzung: 2× Grün
-  kartentext: 'Kampf 6. Wird die Einheit zerstört: bei 5+ kehrt sie zurück.'
+  kartentext: 'Kampf 6. Wird die Einheit zerstört: bei 5+ kehrt sie zu Beginn deines nächsten Zuges in dein Heimatsystem zurück.'
   bedeutung: Deine Infanterie ist die beste im Spiel und kommt oft wieder.
   tipp: Zusammen mit Orbital Drop hältst du Planeten fast immer.
   empfehlung: ja

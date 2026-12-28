@@ -52,7 +52,7 @@ geschichte:
 fraktionstechnologien:
 - name: Radical Advancement
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Grün (Anzahl nicht belegt)
+  voraussetzung: 2× Grün
   kartentext: >-
     Zu Beginn der Statusphase darfst du eine Technologie (keine Aufwertung) gegen eine gleichfarbige mit
     genau 1 Voraussetzung mehr tauschen.
@@ -63,7 +63,7 @@ fraktionstechnologien:
   warum: Jede Runde eine bessere Technologie ohne Kosten.
 - name: Hydrothermal Mining
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Grün (Anzahl nicht belegt)
+  voraussetzung: 1× Grün
   kartentext: 'Zu Beginn der Statusphase: 1 Handelsware pro Ozean-Karte im Spiel.'
   bedeutung: Mehr Koexistenz bringt mehr Geld.
   tipp: Lohnt sich ab 2–3 Ozean-Karten.

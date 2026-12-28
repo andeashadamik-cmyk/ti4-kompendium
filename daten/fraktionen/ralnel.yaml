@@ -56,7 +56,7 @@ geschichte:
 fraktionstechnologien:
 - name: Nanomachines
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: nicht belegt
+  voraussetzung: 1× Rot
   kartentext: >-
     Drei AKTIONEN (jeweils Karte erschöpfen): 1 PVS setzen, alle beschädigten Einheiten reparieren oder
     1 Aktionskarte abwerfen und 1 ziehen.
@@ -67,7 +67,7 @@ fraktionstechnologien:
   warum: Laut Statistik in über 90 % der Partien gewählt.
 - name: Linkship II
   art: EINHEITEN-AUFWERTUNG (ZERSTÖRER)
-  voraussetzung: nicht belegt
+  voraussetzung: 2× Rot
   kartentext: >-
     Kampf 8, Bewegung 4, Jägerabwehr 6 (x3). Kann die Weltraumkanone eines Gebäudes im System nutzen;
     jedes Linkship darf dasselbe Gebäude nutzen.

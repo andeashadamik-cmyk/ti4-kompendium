@@ -56,7 +56,7 @@
  "Dark Energy Tap": [
   "Blau",
   "keine",
-  "Mehr Erkundung und sichere Rückzüge. Nach einer Taktikaktion in einem System mit Erkundungsmarker (Wilder Raum) mit deinen Schiffen: erkunde ihn. Deine Schiffe dürfen sich in angrenzende leere Systeme zurückziehen.",
+  "Mehr Erkundung und sichere Rückzüge. Nach einer Taktikaktion in einem System mit Erkundungsmarker (Wilder Raum) mit deinen Schiffen: erkunde ihn. Deine Schiffe dürfen sich in angrenzende Systeme ohne fremde Einheiten zurückziehen, auch wenn dort nichts von dir ist.",
   "Allgemeine Technologie"
  ],
  "Neurostimulator": [
@@ -74,13 +74,13 @@
  "Dacxive-Animatoren": [
   "Grün",
   "1× Grün",
-  "Eroberte Planeten sind sofort besser verteidigt. Nachdem du einen Bodenkampf gewonnen hast, darfst du 1 Infanterie aus deinem Vorrat auf diesen Planeten setzen.",
+  "Eroberte Planeten sind sofort besser verteidigt. Nachdem du einen Bodenkampf gewonnen hast, darfst du 1 Infanterie aus deinem Nachschub auf diesen Planeten setzen.",
   "Allgemeine Technologie"
  ],
  "Dacxive Animators": [
   "Grün",
   "1× Grün",
-  "Eroberte Planeten sind sofort besser verteidigt. Nachdem du einen Bodenkampf gewonnen hast, darfst du 1 Infanterie aus deinem Vorrat auf diesen Planeten setzen.",
+  "Eroberte Planeten sind sofort besser verteidigt. Nachdem du einen Bodenkampf gewonnen hast, darfst du 1 Infanterie aus deinem Nachschub auf diesen Planeten setzen.",
   "Allgemeine Technologie"
  ],
  "Hypermetabolismus": [
@@ -128,13 +128,13 @@
  "Psychoarchäologie": [
   "Grün",
   "keine",
-  "Spezialisierungen werden nie verbraucht und bringen Geld. Spezialisierungen deiner Planeten zählen auch, wenn die Planeten erschöpft sind. Aktionsphase: Planet mit Spezialisierung erschöpfen = 1 Handelsware.",
+  "Spezialisierungen werden nie verbraucht und bringen Geld. Du nutzt Spezialisierungen deiner Planeten, ohne sie zu erschöpfen – auch bei schon erschöpften Planeten. Aktionsphase: Planet mit Spezialisierung erschöpfen = 1 Handelsware.",
   "Allgemeine Technologie"
  ],
  "Psychoarchaeology": [
   "Grün",
   "keine",
-  "Spezialisierungen werden nie verbraucht und bringen Geld. Spezialisierungen deiner Planeten zählen auch, wenn die Planeten erschöpft sind. Aktionsphase: Planet mit Spezialisierung erschöpfen = 1 Handelsware.",
+  "Spezialisierungen werden nie verbraucht und bringen Geld. Du nutzt Spezialisierungen deiner Planeten, ohne sie zu erschöpfen – auch bei schon erschöpften Planeten. Aktionsphase: Planet mit Spezialisierung erschöpfen = 1 Handelsware.",
   "Allgemeine Technologie"
  ],
  "Sarween-Werkzeuge": [
@@ -152,37 +152,37 @@
  "Graviton-Lasersystem": [
   "Gelb",
   "1× Gelb",
-  "Deine PVS treffen die teuren Schiffe statt Jäger. Bevor deine Einheiten WELTRAUMKANONE einsetzen, darfst du diese Karte erschöpfen: Treffer müssen Nicht-Jäger-Schiffen zugewiesen werden.",
+  "Deine PVS treffen die teuren Schiffe statt Jäger. Bevor deine Einheiten WELTRAUMKANONE einsetzen, darfst du diese Karte erschöpfen: Treffer müssen Nicht-Jäger-Schiffen zugewiesen werden, falls möglich.",
   "Allgemeine Technologie"
  ],
  "Graviton Laser System": [
   "Gelb",
   "1× Gelb",
-  "Deine PVS treffen die teuren Schiffe statt Jäger. Bevor deine Einheiten WELTRAUMKANONE einsetzen, darfst du diese Karte erschöpfen: Treffer müssen Nicht-Jäger-Schiffen zugewiesen werden.",
+  "Deine PVS treffen die teuren Schiffe statt Jäger. Bevor deine Einheiten WELTRAUMKANONE einsetzen, darfst du diese Karte erschöpfen: Treffer müssen Nicht-Jäger-Schiffen zugewiesen werden, falls möglich.",
   "Allgemeine Technologie"
  ],
  "Transit-Dioden": [
   "Gelb",
   "2× Gelb",
-  "Bodentruppen springen ohne Träger an jede Stelle. AKTION: Erschöpfen, um bis zu 4 deiner Bodentruppen auf eigene Planeten umzusetzen.",
+  "Bodentruppen springen ohne Träger an jede Stelle. Zu Beginn deines Zuges in der Aktionsphase erschöpfen, um bis zu 4 deiner Bodentruppen auf eigene Planeten umzusetzen.",
   "Allgemeine Technologie"
  ],
  "Transit Diodes": [
   "Gelb",
   "2× Gelb",
-  "Bodentruppen springen ohne Träger an jede Stelle. AKTION: Erschöpfen, um bis zu 4 deiner Bodentruppen auf eigene Planeten umzusetzen.",
+  "Bodentruppen springen ohne Träger an jede Stelle. Zu Beginn deines Zuges in der Aktionsphase erschöpfen, um bis zu 4 deiner Bodentruppen auf eigene Planeten umzusetzen.",
   "Allgemeine Technologie"
  ],
  "Integrierte Wirtschaft": [
   "Gelb",
   "3× Gelb",
-  "Jeder eroberte Planet wird sofort ein kleiner Bauplatz. Nachdem du einen Planeten erobert hast: Baue dort Einheiten im Wert bis zu seinen Ressourcen.",
+  "Jeder eroberte Planet wird sofort ein kleiner Bauplatz. Nachdem du die Kontrolle über einen Planeten erlangt hast: Produziere dort Einheiten, die zusammen höchstens so viel kosten wie sein Ressourcenwert.",
   "Allgemeine Technologie"
  ],
  "Integrated Economy": [
   "Gelb",
   "3× Gelb",
-  "Jeder eroberte Planet wird sofort ein kleiner Bauplatz. Nachdem du einen Planeten erobert hast: Baue dort Einheiten im Wert bis zu seinen Ressourcen.",
+  "Jeder eroberte Planet wird sofort ein kleiner Bauplatz. Nachdem du die Kontrolle über einen Planeten erlangt hast: Produziere dort Einheiten, die zusammen höchstens so viel kosten wie sein Ressourcenwert.",
   "Allgemeine Technologie"
  ],
  "Scanlink Drone Network": [
@@ -266,7 +266,7 @@
  "Self-Assembly Routines": [
   "Rot",
   "1× Rot",
-  "Kostenlose Mechs und etwas Geld. Nach einer Produktion erschöpfen, um 1 Mech auf einen eigenen Planeten im System zu setzen. Wird ein Mech zerstört: +1 Handelsware.",
+  "Kostenlose Mechs und etwas Geld. Nach einer Produktion erschöpfen, um 1 Mech auf einen eigenen Planeten im System zu setzen. Wird einer deiner Mechs zerstört: +1 Handelsware.",
   "Allgemeine Technologie"
  ],
  "Träger II": [
@@ -308,13 +308,13 @@
  "Schlachtschiff II": [
   "Aufwertung",
   "2× Blau, 1× Gelb",
-  "Schnelle, robuste Hauptschiffe. Kampf 5, Bewegung 2, Bombardement 5, Schadensresistenz; kann nicht durch „Direct Hit“ zerstört werden.",
+  "Schnelle, robuste Hauptschiffe. Kampf 5, Bewegung 2, Kapazität 1, Bombardement 5, Schadensresistenz; kann nicht durch „Direct Hit“ zerstört werden.",
   "Einheiten-Aufwertung"
  ],
  "Dreadnought II": [
   "Aufwertung",
   "2× Blau, 1× Gelb",
-  "Schnelle, robuste Hauptschiffe. Kampf 5, Bewegung 2, Bombardement 5, Schadensresistenz; kann nicht durch „Direct Hit“ zerstört werden.",
+  "Schnelle, robuste Hauptschiffe. Kampf 5, Bewegung 2, Kapazität 1, Bombardement 5, Schadensresistenz; kann nicht durch „Direct Hit“ zerstört werden.",
   "Einheiten-Aufwertung"
  ],
  "Jäger II": [
@@ -332,13 +332,13 @@
  "Infanterie II": [
   "Aufwertung",
   "2× Grün",
-  "Zähe Bodentruppen. Kampf 7. Wird sie zerstört: bei 6+ kehrt sie in der nächsten Runde auf deinen Heimatplaneten zurück.",
+  "Zähe Bodentruppen. Kampf 7. Wird sie zerstört: bei 6+ kehrt sie zu Beginn deines nächsten Zuges auf einen Planeten in deinem Heimatsystem zurück.",
   "Einheiten-Aufwertung"
  ],
  "Infantry II": [
   "Aufwertung",
   "2× Grün",
-  "Zähe Bodentruppen. Kampf 7. Wird sie zerstört: bei 6+ kehrt sie in der nächsten Runde auf deinen Heimatplaneten zurück.",
+  "Zähe Bodentruppen. Kampf 7. Wird sie zerstört: bei 6+ kehrt sie zu Beginn deines nächsten Zuges auf einen Planeten in deinem Heimatsystem zurück.",
   "Einheiten-Aufwertung"
  ],
  "PVS II": [

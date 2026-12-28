@@ -57,7 +57,7 @@ geschichte:
 fraktionstechnologien:
 - name: Proxima Targeting VI
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: Rot (Anzahl nicht belegt)
+  voraussetzung: 1× Rot
   kartentext: >-
     Für jede galvanisierte Einheit hebt sie 1 Bombardement-Treffer gegen deine Bodentruppen auf. Zu Beginn
     eines Bodenkampfs darfst du Bombardement 8 (x3) gegen Gegner werfen – dann aber auch gegen dich.
@@ -70,7 +70,7 @@ fraktionstechnologien:
 - name: 4X41C „Helios“ V2
   englisch: 4X41C "Helios" V2
   art: EINHEITEN-AUFWERTUNG (RAUMWERFT)
-  voraussetzung: nicht belegt
+  voraussetzung: 2× Gelb
   kartentext: PRODUKTION = Ressourcen des Planeten +4; Ressourcen des Planeten +2.
   bedeutung: Deine Raumwerften machen Planeten wertvoller.
   tipp: Auf Planeten mit hohen Ressourcen bauen.
