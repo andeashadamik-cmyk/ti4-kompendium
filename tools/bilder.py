@@ -6,7 +6,7 @@ mögliche Helden auf einer Karte).
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
 Stimmungsbilder (KI-erzeugt mit Higgsfield) liegen in bilder/stimmung/: start.webp für die
 Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.webp = Agendakarten.
-Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: zhl_zgl.webp.
+Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: za_zau.webp.
 fraktion.webp ist der Hintergrund aller Fraktionsköpfe (wird in der Fraktionsfarbe eingefärbt).
 In klein/ liegen dieselben Motive als Vorschau (480 × 320) für die Kacheln der Startseite.
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
