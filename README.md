@@ -20,11 +20,11 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 1. Kompendium aus `vorlage/` und `daten/` zusammensetzen
 2. Prüfen: Schreibfehler in den YAML-Dateien, Sprungmarken, doppelte IDs, alle 30 Fraktionen
 3. Webseite bauen (`index.html`, `design.css`, `app.js`)
-4. **Klicktests im Browser:** Galerie, Fraktion mit allen Reitern, Suche, Tooltip, Lernpfad, Sortieren
-5. **Kontrastprüfung** im dunklen und hellen Modus (als Hinweis)
+4. **Klicktests im Browser:** Galerie, Fraktion mit allen Reitern, Suche, Tooltip, Lernpfad, Sortieren, Handy-Ansicht (Seitenbreite, Menü)
+5. **Kontrastprüfung** im dunklen und hellen Modus (unter 2:1 Fehler, sonst Hinweis)
 6. Kurzkarten-PDF bauen und auf GitHub Pages veröffentlichen
 
-Schlägt Schritt 2 oder 4 fehl, wird **nicht** veröffentlicht – die letzte gute Version bleibt online.
+Schlägt Schritt 2, 4 oder 5 fehl, wird **nicht** veröffentlicht – die letzte gute Version bleibt online.
 
 ## Adressen
 - Kompendium: `…/ti4-kompendium/`

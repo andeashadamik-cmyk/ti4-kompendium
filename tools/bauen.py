@@ -49,6 +49,9 @@ for f in FIDS:
     a = S.index(f'data-fid="{f}"'); t = S[a:S.index('</section>', a)]
     if t.count('<div') != t.count('</div>'): FEHLER.append(f'{f}: <div>-Struktur unausgeglichen')
     if 'Wert prüfen' in t: WARN.append(f'{f}: enthält noch „Wert prüfen“')
+CSS_TEXT = (ROOT / 'vorlage' / 'design.css').read_text(encoding='utf-8')
+if '/* ENDE' not in CSS_TEXT[-200:] or CSS_TEXT.count('{') != CSS_TEXT.count('}'):
+    FEHLER.append('design.css ist unvollständig – vermutlich beim Einfügen abgeschnitten (letzte Zeile muss mit „/* ENDE“ beginnen)')
 print(f'Prüfung: {len(FIDS)} Fraktionen, {len(ids)} IDs, {len(links)} Sprungmarken')
 
 # ---------- 3./4. Webseite ----------

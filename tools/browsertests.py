@@ -60,13 +60,33 @@ def pruefen(index_pfad, chrome=None):
         test('Sortieren nach Stärke', sortieren)
         if js: F.append('JavaScript-Fehler: ' + js[0])
         c.close()
+        # Handy: keine Seite breiter als der Bildschirm, Menü lässt sich öffnen, Reiter sichtbar
+        c = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True); p = c.new_page()
+        p.goto(url + '#home'); p.wait_for_timeout(400)
+        def handy_breite():
+            breit = []
+            for h in p.evaluate("[...document.querySelectorAll('.page')].map(function(x){return (x.querySelector('.fhead[id],[id]')||x).id})"):
+                p.evaluate('h=>{location.hash=h}', h); p.wait_for_timeout(40)
+                w = p.evaluate('document.documentElement.scrollWidth')
+                if w > 391: breit.append(f'#{h} ({w} px)')
+            return True if not breit else 'breiter als der Bildschirm (390 px): ' + ', '.join(breit[:5])
+        test('Handy: Seitenbreite', handy_breite)
+        def handy_menue():
+            p.goto(url + '#home'); p.wait_for_timeout(300)
+            sicht = "document.querySelector('aside').getBoundingClientRect().right > 0"
+            if p.evaluate(sicht): return 'Seitenleiste verdeckt den Inhalt'
+            p.locator('#menuBtn').click(); p.wait_for_timeout(400)
+            return True if p.evaluate(sicht) else 'Menü öffnet nicht'
+        test('Handy: Menü', handy_menue)
+        c.close()
         for thema in ('dark', 'light'):
             for h in ('home', 'sol', 'sol-r1', 'ztb'):
                 c = b.new_context(viewport={'width': 1400, 'height': 1000})
                 c.add_init_script("localStorage.setItem('ti4ui',JSON.stringify({theme:'%s',mode:'pro',fs:15.5,fav:[],recent:[],tabs:{}}))" % thema)
                 q = c.new_page(); q.goto(url + '#' + h); q.wait_for_timeout(300)
                 for k, (cr, txt) in q.evaluate(KONTRAST_JS).items():
-                    W.append(f'Kontrast {thema} #{h}: {k} „{txt}“ nur {cr}:1')
+                    # unter 2:1 ist Text praktisch unlesbar -> Fehler, sonst nur Hinweis
+                    (F if float(cr) < 2 else W).append(f'Kontrast {thema} #{h}: {k} „{txt}“ nur {cr}:1')
                 c.close()
         b.close()
-    return F, sorted(set(W))
+    return sorted(set(F)), sorted(set(W))
