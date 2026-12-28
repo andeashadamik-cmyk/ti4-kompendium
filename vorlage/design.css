@@ -1210,4 +1210,20 @@ main .fpage .fhead.mitbild h1 { text-shadow: 0 2px 14px #0a0f22; }
 @media (prefers-reduced-motion: reduce) { .mitbild .tile:before, .lp8.mitbild a:before, .gcard > .gp { transition: none; } }
 @media print { #unav { display: none!important; } }
 
+/* --- 17. KURZANSICHT DER KARTEN: Name, Bewertung, Kartentext – Rest beim Antippen --- */
+.kurz .ftgrid { gap: 12px; align-items: start; }
+.kurz .ftgrid > .card { position: relative; padding-right: 44px; }
+.kurz .ftgrid > .card:after { content: "▴"; position: absolute; right: 16px; bottom: 12px; color: var(--mu); pointer-events: none; }
+.kurz .ftgrid > .card.uxkz:after { content: "▾"; }
+.kurz .ftgrid > .card.uxkz { cursor: pointer; padding-top: 12px; padding-bottom: 12px; }
+.kurz .ftgrid > .card.uxkz:hover { border-color: color-mix(in srgb, var(--tc, var(--blue)) 60%, transparent); }
+.kurz .ftgrid > .card.uxkz > .rule { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: 8px 0 0; padding-top: 0; padding-bottom: 0; font-size: .9em; line-height: 1.5; }
+@media (max-width: 640px) {
+  .kurz .ftgrid > .card { padding: 12px 34px 12px 14px; }
+  .kurz .ftgrid > .card:after { right: 13px; }
+  .kurz .ftgrid > .card > .ftc-h > .vd { position: absolute; top: 10px; right: 12px; font-size: .74em; padding: 3px 9px; }
+  .kurz .ftgrid h3 { font-size: 1.02em; }
+  .kurz .ftgrid h3 .hint { font-size: .78em; }
+}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
