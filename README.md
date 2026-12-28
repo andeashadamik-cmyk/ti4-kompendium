@@ -13,6 +13,7 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 | `vorlage/design.css` | Das gesamte Aussehen in einer Datei | Nein (über Copilot) |
 | `vorlage/app.js` | Bedienung: Reiter, Suche, Tooltips, Galerie … | Nein |
 | `tools/` | Bau-Skript, Klicktests, Kontrastprüfung | Nein |
+| `bilder/` | Wappen und Porträts je Fraktion (`wappen`, `agent`, `kommandant`, `held` als `.webp`); fehlt eins, erscheint das Kürzel. © Fantasy Flight Games / Asmodee. Ordner löschen = Bilder weg | Ja |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
 | `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
 

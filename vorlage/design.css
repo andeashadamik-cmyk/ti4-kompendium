@@ -1070,4 +1070,46 @@ body.light .lp8 .lpgo .ln { background: linear-gradient(135deg, #1766a8, #6a45d0
 @media print { #uxBack,.uxbar,.uxprog { display: none!important } .card.uxkz > * { display: revert!important } .uxhide { display: revert!important } }
 @media print { .shnav { display: none } #glpop .popx { display: none } }
 
+/* --- 14. WAPPEN & PORTRÄTS (Bilder aus bilder/, eingefügt von tools/bilder.py) --- */
+.fi.wp, .fhead .em.fi.wp { color: transparent!important; background: #0b1022 center/76% no-repeat; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fc) 75%, transparent); overflow: hidden; }
+aside .fl b.fi.wp { background-size: 82%; }
+.gcard .fi.big.wp { width: 52px; height: 52px; box-shadow: inset 0 0 0 2px var(--cc), 0 0 18px color-mix(in srgb, var(--cc) 45%, transparent); }
+.fhead .em.fi.wp { width: 92px; height: 92px; box-shadow: inset 0 0 0 2px var(--fc), 0 0 40px color-mix(in srgb, var(--fc) 45%, transparent); }
+
+.hp, .lp, .gp { background: #0b1022 center 20%/cover no-repeat; }
+.fpage .fhead.mitbild { position: relative; min-height: 236px; padding: 20px 260px 20px 24px; margin: 6px 0 14px; border-radius: 18px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); background: radial-gradient(ellipse 60% 130% at 100% 50%, color-mix(in srgb, var(--c) 48%, transparent), transparent 75%), linear-gradient(100deg, #0d1329, #131a35), #0f1530; }
+.fhead.mitbild > .hp { position: absolute; right: 24px; top: 14px; width: 164px; height: 208px; border-radius: 12px; border: 2px solid color-mix(in srgb, var(--c) 75%, #fff 10%); box-shadow: 0 8px 30px #000a, 0 0 34px color-mix(in srgb, var(--c) 45%, transparent); }
+.fhead.mitbild > .hp.klein { width: 131px; height: 172px; top: 32px; }
+/* Der Kopf bleibt auch im hellen Modus dunkel – deshalb hier feste helle Schrift */
+.fpage .fhead.mitbild { --tx: #e8edff; --mu: #b4bfe2; color: var(--tx); }
+main .fpage .fhead.mitbild h1 { color: #fff; background: none; -webkit-text-fill-color: #fff; }
+.fhead.mitbild .hint, .fhead.mitbild .hint b { color: var(--mu)!important; }
+.fhead.mitbild .kt:not(.ko) { color: #e8edff!important; background: #ffffff14; border-color: #ffffff38; }
+.fhead.mitbild .kt.d1 { color: #6ff0b4!important; } .fhead.mitbild .kt.d2 { color: #ffd98a!important; } .fhead.mitbild .kt.d3 { color: #ffa3b2!important; }
+
+.gcard:has(> .gp) { padding-top: 138px; }
+.gcard > .gp { position: absolute; top: 0; left: 0; right: 0; height: 128px; border-radius: 11px 11px 0 0; background-size: 118px auto; background-position: right 0 top 0; background-color: #0b1022; background-repeat: no-repeat; box-shadow: inset 0 -34px 30px -18px color-mix(in srgb, var(--cc) 40%, transparent); }
+.gcard > .gp:before { content: ""; position: absolute; inset: 0 auto 0 calc(100% - 119px); width: 42px; background: linear-gradient(90deg, #0b1022, transparent); }
+.gcard:has(> .gp) .fi.big { position: absolute; top: 34px; left: 16px; width: 60px; height: 60px; }
+.gcard:has(> .gp) .gstar { z-index: 2; color: #dbe3ff; background: #0b1022b0; }
+.gcard:has(> .gp) .gstar[aria-pressed="true"] { color: #ffcf6b; }
+
+.lk { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.lk > div:last-child { min-width: 0; }
+.lp { flex: none; width: 104px; height: 132px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent); }
+.bildrecht { margin: 22px 0 0; font-size: .74em; color: var(--mu); }
+
+@media (max-width: 640px) {
+  .fpage .fhead.mitbild { min-height: 146px; padding: 12px 118px 12px 12px; margin: 4px 0 8px; border-radius: 14px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .fhead.mitbild .em.fi.wp { width: 48px; height: 48px; box-shadow: inset 0 0 0 1.5px var(--fc); }
+  .fhead.mitbild > .hp, .fhead.mitbild > .hp.klein { width: 96px; height: 122px; right: 12px; top: 12px; }
+  .fpage .fhead.mitbild .ktags { white-space: normal; max-width: 100%!important; }
+  .gcard > .gp { background-size: 100px auto; }
+  .gcard > .gp:before { left: calc(100% - 101px); width: 30px; }
+  .gcard:has(> .gp) .fi.big { width: 46px; height: 46px; left: 10px; top: 40px; }
+  .gcard:has(> .gp) .gstar { top: 4px; right: 4px; }
+  .lp { width: 88px; height: 112px; }
+}
+@media print { .fi.wp, .hp, .lp, .fhead.mitbild { -webkit-print-color-adjust: exact; print-color-adjust: exact } }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

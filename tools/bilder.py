@@ -1,0 +1,73 @@
+"""Fügt Wappen und Anführer-Porträts ein – wird von bauen.py aufgerufen.
+
+Bilder liegen in bilder/<fraktion>/ als wappen.webp, agent.webp, kommandant.webp, held.webp.
+Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
+Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
+"""
+import re, json, base64
+from pathlib import Path
+
+ARTEN = ('wappen', 'agent', 'kommandant', 'held')
+NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
+HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen und Porträts © Fantasy Flight Games / Asmodee.</p>'
+
+
+def breite(b):
+    """Breite einer WebP-Datei (VP8, VP8L oder VP8X)."""
+    art = b[12:16]
+    if art == b'VP8X': return int.from_bytes(b[24:27], 'little') + 1
+    if art == b'VP8L': return (int.from_bytes(b[21:25], 'little') & 0x3fff) + 1
+    return int.from_bytes(b[26:28], 'little') & 0x3fff
+
+
+def lesen(root):
+    """{fraktion: {art: Bytes}} für alle vorhandenen Bilder"""
+    da = {}
+    for p in sorted((Path(root) / 'bilder').glob('*/*.webp')):
+        if p.stem in ARTEN: da.setdefault(p.parent.name, {})[p.stem] = p.read_bytes()
+    return da
+
+
+def data_uri(b): return 'data:image/webp;base64,' + base64.b64encode(b).decode()
+
+
+def einbauen(seite, bilder, einzeldatei):
+    """einzeldatei=True: Bilder stecken in der HTML, sonst Verweise auf bilder/…"""
+    if not bilder: return seite
+    css = []
+    for f, arten in bilder.items():
+        for art, b in arten.items():
+            url = data_uri(b) if einzeldatei else f'bilder/{f}/{art}.webp'
+            css.append(f'.bi-{f}-{art}{{background-image:url("{url}")!important}}')
+
+        a = seite.index(f'<section class="page fpage" data-fid="{f}"'); z = seite.index('</section>', a)
+        t = seite[a:z]
+        if 'wappen' in arten:
+            t = t.replace('class="em fi"', f'class="em fi wp bi-{f}-wappen"', 1)
+        if 'held' in arten:
+            klein = ' klein' if breite(arten['held']) < 200 else ''
+            t = t.replace('<div class="fhead"', '<div class="fhead mitbild"', 1)
+            # Porträt ans Ende des Kopfbereichs setzen: passendes </div> suchen
+            i = t.index('<div class="fhead mitbild"'); tiefe = 0
+            for m in re.finditer(r'<(/?)div\b', t[i:]):
+                tiefe += -1 if m.group(1) else 1
+                if tiefe == 0: ende = i + m.start(); break
+            t = t[:ende] + f'<div class="hp{klein} bi-{f}-held" aria-hidden="true"></div>' + t[ende:]
+
+        def karte(m):
+            art = NAMEN[m.group(2)]
+            if art not in arten: return m.group(0)
+            return (f'{m.group(1)}<div class="lk"><div class="lp bi-{f}-{art}" role="img" '
+                    f'aria-label="Porträt: {re.sub("<[^>]+>", "", m.group(4))}"></div><div>'
+                    f'<span class="tag">{m.group(2)}</span>{m.group(3)}</div></div>')
+        t = re.sub(r'(<div class="card[^"]*">)<span class="tag">(AGENT|KOMMANDANT|HELD)</span>(<h3[^>]*>(.*?)</h3>)', karte, t)
+        seite = seite[:a] + t + HINWEIS + seite[z:]
+        # Kleine Abzeichen (Seitenleiste und Übersichtstabelle)
+        if 'wappen' in arten:
+            seite = seite.replace(f'<a href="#{f}"><span class="fi sm"', f'<a href="#{f}"><span class="fi sm wp bi-{f}-wappen"')
+            seite = re.sub(rf'(<a[^>]*data-id="{f}"[^>]*><b class="fi)"', rf'\1 wp bi-{f}-wappen"', seite)
+    # JS erfährt, für welche Fraktionen es Bilder gibt
+    liste = {f: list(a) for f, a in bilder.items()}
+    kopf = '<style id="bilder">' + ''.join(css) + '</style><script>window.TI4BILDER=' + json.dumps(liste) + '</script>'
+    seite = seite.replace('<div id="home"></div></section>', '<div id="home"></div>' + HINWEIS + '</section>', 1)
+    return seite.replace('</head>', kopf + '</head>', 1)

@@ -134,7 +134,7 @@ function cell(f,k){var d=document.createElement('div');d.className='cc';d.style.
 function render(){var a=byId(cA.value),b=byId(cB.value);if(!a||!b){cOut.innerHTML='<p class="hint">Wähle zwei Fraktionen.</p>';return;}
  try{localStorage.setItem(CKEY,JSON.stringify({a:a.id,b:b.id}))}catch(e){}
  var g=document.createElement('div');g.className='cmp';
- [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="fi" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> ';h.appendChild(document.createTextNode(f.name));g.appendChild(h);});
+ [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> ';h.appendChild(document.createTextNode(f.name));g.appendChild(h);});
  ROWS.forEach(function(r){var t=document.createElement('div');t.className='crow';t.textContent=r[1];g.appendChild(t);g.appendChild(cell(a,r[0]));g.appendChild(cell(b,r[0]));});
  var ra=rates(a),rb=rates(b),keys=Object.keys(ra);
  var t=document.createElement('div');t.className='crow';t.textContent='Bewertung im Vergleich ◆ Einschätzung';g.appendChild(t);
@@ -169,7 +169,8 @@ var F=[].slice.call(D.querySelectorAll('section.fpage')).map(function(s,i){
  var q=s.querySelector('.quote');
  return {id:s.dataset.fid,i:i,sec:s,name:s.querySelector('.fhead h1').textContent,em:'',code:s.querySelector('.fhead .em').dataset.code,ft:s.querySelector('.fhead .em').style.getPropertyValue('--ft'),
   c:(s.getAttribute('style')||'').replace(/.*--c:\s*([^;]+).*/,'$1'),origin:origin,diff:diff.charAt(0)+diff.slice(1).toLowerCase(),tags:tags,quote:q?q.textContent:''};});
-function badge(f,c){return '<span class="fi'+(c?' '+c:'')+'" style="--fc:'+f.c+';--ft:'+f.ft+'" aria-hidden="true">'+f.code+'</span>'}
+function hatBild(id,art){var b=(window.TI4BILDER||{})[id];return !!b&&b.indexOf(art)>-1}
+function badge(f,c){return '<span class="fi'+(c?' '+c:'')+(hatBild(f.id,'wappen')?' wp bi-'+f.id+'-wappen':'')+'" style="--fc:'+f.c+';--ft:'+f.ft+'" aria-hidden="true">'+f.code+'</span>'}
 F.forEach(function(f){f.rt={};[].forEach.call(f.sec.querySelectorAll('.profile .ptab tr'),function(r){var td=r.querySelectorAll('td');if(td.length>=3)f.rt[td[0].textContent.trim()]=parseFloat(td[2].textContent.replace(',','.'))||0});var v=Object.keys(f.rt).map(function(k){return f.rt[k]});f.avg=v.length?v.reduce(function(a,b){return a+b},0)/v.length:0;});
 var FI={};F.forEach(function(f){FI[f.id]=f});
 function oKey(o){return /PROPHEZEIUNG/.test(o)?'pok':/THUNDER/.test(o)?'te':'base'}
@@ -310,7 +311,7 @@ var G={q:'',o:'',d:'',f:'',sort:'',str:'',min:7};
 var DIFF={Niedrig:'d1',Mittel:'d2',Hoch:'d3'},DIFFN={Niedrig:'Leicht',Mittel:'Mittel',Hoch:'Schwer'};
 function rv1(f,k){var v=k==='_avg'?f.avg:(f.rt[k]||0);var lab=k==='_avg'?'Gesamt':k;return '<span class="grv"><span>'+esc(lab)+'</span><i><em style="width:'+(v*10)+'%"></em></i><b>'+String(Math.round(v*10)/10).replace('.',',')+'</b></span>';}
 function rv(f){var ks=[];if(G.sort&&G.sort!=='_diff')ks.push(G.sort);if(G.str&&ks.indexOf(G.str)<0)ks.push(G.str);return ks.map(function(k){return rv1(f,k)}).join('');}
-function card(f){return '<a class="gcard" href="#'+f.id+'" style="--cc:'+f.c+'">'+badge(f,'big')+'<b>'+esc(f.name)+'</b>'+rv(f)+'<span class="gt">'+esc(f.tags.join(' · '))+'</span><span class="gq">'+esc(f.quote)+'</span><span class="gbadges"><span class="gb">'+esc(ONAME[oKey(f.origin)])+'</span><span class="gb '+(DIFF[f.diff]||'')+'">'+esc(DIFFN[f.diff]||f.diff)+'</span></span>'+
+function card(f){return '<a class="gcard" href="#'+f.id+'" style="--cc:'+f.c+'">'+(hatBild(f.id,'held')?'<span class="gp bi-'+f.id+'-held" aria-hidden="true"></span>':'')+badge(f,'big')+'<b>'+esc(f.name)+'</b>'+rv(f)+'<span class="gt">'+esc(f.tags.join(' · '))+'</span><span class="gq">'+esc(f.quote)+'</span><span class="gbadges"><span class="gb">'+esc(ONAME[oKey(f.origin)])+'</span><span class="gb '+(DIFF[f.diff]||'')+'">'+esc(DIFFN[f.diff]||f.diff)+'</span></span>'+
  '<button type="button" class="gstar" data-id="'+f.id+'" aria-pressed="'+(isFav(f.id)?'true':'false')+'" aria-label="Favorit '+esc(f.name)+'">'+(isFav(f.id)?'★':'☆')+'</button></a>';}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function renderGal(){var q=norm(G.q.trim());
