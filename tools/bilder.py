@@ -4,6 +4,8 @@ Bilder liegen in bilder/<fraktion>/ als wappen.webp, agent.webp, kommandant.webp
 Weitere Porträts: agent2/agent3 (Nomade: drei Agenten-Karten) und held2/held3 (Keleres: drei
 mögliche Helden auf einer Karte).
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
+Stimmungsbilder (KI-erzeugt mit Higgsfield) liegen in bilder/stimmung/: start.webp für die
+Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.webp = Agendakarten.
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
 """
 import re, json, base64
@@ -28,6 +30,25 @@ def lesen(root):
     for p in sorted((Path(root) / 'bilder').glob('*/*.webp')):
         if p.stem in ARTEN: da.setdefault(p.parent.name, {})[p.stem] = p.read_bytes()
     return da
+
+
+def stimmung(root):
+    """{kapitel: Bytes} für die Stimmungsbilder"""
+    return {p.stem: p.read_bytes() for p in sorted((Path(root) / 'bilder' / 'stimmung').glob('*.webp'))}
+
+
+def stimmung_einbauen(seite, bilder, einzeldatei):
+    css = []
+    for k, b in bilder.items():
+        url = data_uri(b) if einzeldatei else f'bilder/stimmung/{k}.webp'
+        ziel = '.home-hero' if k == 'start' else f'#{k}'
+        css.append(f'{ziel}{{--band:url("{url}")}}')
+        if k != 'start':
+            if f'class="fhead" id="{k}"' not in seite: raise SystemExit(f'FEHLER: bilder/stimmung/{k}.webp passt zu keinem Kapitel')
+            seite = seite.replace(f'class="fhead" id="{k}"', f'class="fhead band" id="{k}"', 1)
+    if not css: return seite
+    kopf = '<style id="stimmung">' + ''.join(css) + '</style>' + ('<script>window.TI4START=1</script>' if 'start' in bilder else '')
+    return seite.replace('</head>', kopf + '</head>', 1)
 
 
 def data_uri(b): return 'data:image/webp;base64,' + base64.b64encode(b).decode()
