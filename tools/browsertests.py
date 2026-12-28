@@ -36,8 +36,8 @@ def pruefen(index_pfad, chrome=None):
             return True
         test('Fraktion und Reiter', fraktion)
         def suche():
-            p.fill('#q', 'Wurmloch'); p.wait_for_timeout(400)
-            n = p.locator('#qres a').count(); p.fill('#q', ''); return True if n > 0 else 'keine Treffer für „Wurmloch“'
+            p.keyboard.press('/'); p.fill('#q', 'Wurmloch'); p.wait_for_timeout(400)
+            n = p.locator('#qres a').count(); p.keyboard.press('Escape'); p.wait_for_timeout(200); return True if n > 0 else 'keine Treffer für „Wurmloch“'
         test('Suche', suche)
         def tooltip():
             p.goto(url + '#ztb'); p.wait_for_timeout(400)
