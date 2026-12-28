@@ -168,17 +168,22 @@ for i, d in enumerate(C):
 <div class="facts"><div><small>Heimatsystem (Ressourcen/Einfluss)</small>{home}</div><div><small>Massenprod.</small>{e(st.get('Massenprodukte', ''))}</div><div><small>Start-Technologie</small>{e(st.get('Start-Technologie', ''))}</div><div><small>Quantensprung</small>{e(d['bt'])}</div></div>
 <div class="fit"><div class="intro">{e(d['intro'])}</div><div class="bars">{bars}</div>
 <div class="g"><div><h2>Fähigkeiten</h2><ul>{abil}</ul><h2>Quantensprung: {e(d['bt'])}</h2><p>{sh(d['bttip'])}</p><h2>Anführer</h2><ul>{lead}</ul></div>
-<div><h2>Erste Runde – Strategiekarte</h2><ol>{cards}</ol><h2>Ablauf Runde 1</h2><ol>{steps}</ol><h2>Spielmitte</h2><ul>{mid}</ul>
-<h2>Fraktionstechnologien</h2><ul style="list-style:none;padding-left:0">{ft}</ul></div></div>
+<div><h2>Erste Runde – Strategiekarte</h2><ol>{cards}</ol><h2>Ablauf Runde 1</h2><ol>{steps}</ol><div class="mib"><h2>Spielmitte</h2><ul>{mid}</ul></div>
+<div class="ftb"><h2>Fraktionstechnologien</h2><ul style="list-style:none;padding-left:0">{ft}</ul></div></div></div>
 <h2>Technologiepfad</h2><div class="path">{path}</div>
-<div class="box win"><b>► Weg zum Sieg</b><div class="g" style="margin-top:.3mm"><div><b>Punktequellen</b><ul>{pts}</ul></div><div><b>Siegzug</b><ol>{zug}</ol></div></div><p style="margin-top:.4mm"><b>Held:</b> {sh(d['held'])}</p></div>
-<div class="g"><div class="box warn"><b>⚠ Achtung</b><ul>{err}</ul></div><div class="box src"><b>► Aus den Quellen</b><p>{e(QS.get(d['id'], ''))}</p></div></div>
+<div class="box win"><b>► Weg zum Sieg</b><div class="g" style="margin-top:.3mm"><div><b>Punktequellen</b><ul>{pts}</ul></div><div><b>Siegzug</b><ol>{zug}</ol></div></div><p class="held" style="margin-top:.4mm"><b>Held:</b> {sh(d['held'])}</p></div>
+<div class="g gw"><div class="box warn"><b>⚠ Achtung</b><ul>{err}</ul></div><div class="box src"><b>► Aus den Quellen</b><p>{e(QS.get(d['id'], ''))}</p></div></div>
 </div><div class="ft"><span>TI4 Kurzkarten · v{VERSION} · Stärkeprofil 1–10 (◆ Einschätzung)</span><span>{i + 2} / {len(C) + 1}</span></div></div>""")
-JS = """<script>for(const f of document.querySelectorAll(".fit")){let s=7.4,cut=0;const ov=()=>f.scrollHeight>f.clientHeight+1;
+# Passt jede Karte in die Seite ein: probiert Anordnungen durch und nimmt die mit den wenigsten Kürzungen
+JS = """<script>for(const f of document.querySelectorAll(".fit")){const start=f.innerHTML;
+function setze(lay){f.innerHTML=start;f.style.fontSize="7.4pt";let s=7.4,cut=0;const ov=()=>f.scrollHeight>f.clientHeight+1,$=q=>f.querySelector(q);
+const links=$(".g").children[0];if(lay&2)links.append($(".mib"));if(lay&1)links.append($(".ftb"));if(lay&4)$(".win .g").children[0].append($(".held"));
 while(ov()&&s>6.55){s-=.1;f.style.fontSize=s+"pt"}
 const tr=[...f.querySelectorAll(".tr")].sort((a,b)=>(+b.dataset.p)-(+a.dataset.p));while(ov()&&tr.length){tr.shift().remove();cut++}
 const shs=[...f.querySelectorAll(".sh")].reverse();while(ov()&&shs.length){const x=shs.shift();x.textContent=x.dataset.s;cut++}
-f.dataset.cut=cut;f.dataset.ov=ov()?1:0}</script>"""
+return{lay,s,cut,ov:ov()?1:0}}
+let best=null;for(let l=0;l<8;l++){const r=setze(l);if(!best||r.ov<best.ov||r.ov==best.ov&&(r.cut<best.cut||r.cut==best.cut&&r.s>best.s+.01))best=r}
+setze(best.lay);f.dataset.cut=best.cut;f.dataset.ov=best.ov}</script>"""
 karten = SITE / '_kurzkarten.html'
 karten.write_text(f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(seiten)}{JS}</body></html>', encoding='utf-8')
 try:

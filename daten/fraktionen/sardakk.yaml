@@ -34,7 +34,6 @@ heimat:
   - planet: Quinarra
     ressourcen: 3
     einfluss: 1
-    wert_pruefen: true
   hinweis: Zusammen 4/1 – du bist auf schnelle Eroberungen angewiesen.
 staerkeprofil:
   Mobilität: 5

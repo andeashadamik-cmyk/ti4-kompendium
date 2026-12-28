@@ -31,11 +31,9 @@ heimat:
   - planet: Retillion
     ressourcen: 2
     einfluss: 3
-    wert_pruefen: true
   - planet: Shalloq
     ressourcen: 1
     einfluss: 2
-    wert_pruefen: true
   hinweis: Viel Einfluss (5), wenig Ressourcen (3).
 staerkeprofil:
   Mobilität: 6

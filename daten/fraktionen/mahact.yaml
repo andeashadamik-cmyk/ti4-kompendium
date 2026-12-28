@@ -32,7 +32,6 @@ heimat:
   - planet: Ixth
     ressourcen: 3
     einfluss: 5
-    wert_pruefen: true
   hinweis: Sehr viel Einfluss – gut für Kommandomarker und Abstimmungen.
 staerkeprofil:
   Mobilität: 5

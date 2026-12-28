@@ -32,7 +32,6 @@ heimat:
   - planet: Winnu
     ressourcen: 3
     einfluss: 4
-    wert_pruefen: true
   hinweis: Ein starker Planet mit viel Einfluss – passt zur Politik-Ausrichtung.
 staerkeprofil:
   Mobilität: 5
