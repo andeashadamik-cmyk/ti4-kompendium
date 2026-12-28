@@ -277,21 +277,31 @@ function crumb(pg,el){var c=D.getElementById('crumb');var t=pageTitle(pg);
  c.innerHTML='<a href="#home"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" style=\"vertical-align:-2px\" aria-label=\"Startseite\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/></svg></a> › '+mid+'<b>'+esc(t)+'</b>';D.title=t+' · TI4 Kompendium';}
 function markAside(pg,id){D.querySelectorAll('aside a.cur').forEach(function(a){a.classList.remove('cur')});
  var key=cur.f?cur.f.id:(pg.querySelector('.fhead[id]')||{}).id||id;
- var a=D.querySelector('aside .agb a[href="#'+key+'"]')||D.querySelector('aside .agb a[href="#'+id+'"]')||D.querySelector('aside a[href="#'+key+'"]');if(a){a.classList.add('cur');D.querySelectorAll('aside details.ag details.fx[open]').forEach(function(x){if(!x.contains(a))x.open=false});var d=a.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}
-  var r=a.getBoundingClientRect(),asd=D.querySelector('aside');if(r.top<0||r.bottom>window.innerHeight)a.scrollIntoView({block:'nearest'});}}
+ var a=D.querySelector('aside .agb a[href="#'+key+'"]')||D.querySelector('aside .agb a[href="#'+id+'"]')||D.querySelector('aside a[href="#'+key+'"]');D.querySelectorAll('aside .sqk a').forEach(function(x){var h=x.getAttribute('href').slice(1);x.classList.toggle('cur',h===id||h===key)});
+ if(a){a.classList.add('cur');if(cur.f||a.classList.contains('gall'))leiste('fak');else if(a.closest('[data-g="grund"]'))leiste('lern');D.querySelectorAll('aside details.ag details.fx[open]').forEach(function(x){if(!x.contains(a))x.open=false});var d=a.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}
+  var r=a.getBoundingClientRect(),asd=D.querySelector('aside .srol');if(asd.contains(a)){var z=asd.getBoundingClientRect();if(r.top<z.top+40||r.bottom>z.bottom-10)asd.scrollTop+=r.top-z.top-z.height/3;}}}
+/* Seitenleiste: Umschalter Fraktionen | Lernen und Filter nach Schwierigkeit */
+function leiste(s){var A=D.querySelector('aside');A.dataset.s=s;A.querySelectorAll('.stab button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s?'true':'false')});if(P.leiste!==s){P.leiste=s;save()}}
+(function(){var A=D.querySelector('aside');leiste(P.leiste==='lern'?'lern':'fak');
+ A.querySelectorAll('.fl').forEach(function(a){a.style.setProperty('--fc',a.querySelector('.fi').style.getPropertyValue('--fc'))});
+ A.querySelector('.stab').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;leiste(b.dataset.s);var S=A.querySelector('.srol'),c=S.querySelector('a.cur');S.scrollTop=0;if(c&&c.offsetParent){var r=c.getBoundingClientRect(),z=S.getBoundingClientRect();if(r.bottom>z.bottom)S.scrollTop=r.top-z.top-z.height/3}});
+ A.querySelector('.dlg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var an=b.getAttribute('aria-pressed')!=='true',d=an?b.dataset.d:'';
+  A.querySelectorAll('.dlg button').forEach(function(x){x.setAttribute('aria-pressed',x===b&&an?'true':'false')});
+  A.querySelectorAll('.fl').forEach(function(a){a.classList.toggle('dhid',!!d&&!a.querySelector('.dd.'+d))});
+  A.querySelectorAll('.srol details.ag:not([data-g="grund"])').forEach(function(g){g.classList.toggle('dhid',!g.querySelector('.fl:not(.dhid)'));if(d)g.open=true});A.querySelector('.srol').scrollTop=0});})();
 function go(id){if(location.hash==='#'+id)route();else location.hash=id;}
 window.TI4nav=go;
 window.addEventListener('hashchange',route);
 function addRecent(id){var i=P.recent.indexOf(id);if(i>-1)P.recent.splice(i,1);P.recent.unshift(id);P.recent=P.recent.slice(0,6);save();renderAsMe();}
 function renderAsMe(){var el=D.getElementById('asMe');if(!el)return;var h='';
  var fav=P.fav.map(function(i){return FI[i]}).filter(Boolean);
- if(fav.length)h+='<div class="mh">★ FAVORITEN</div>'+fav.map(function(f){return '<a href="#'+f.id+'">'+badge(f)+'<span>'+esc(f.name.replace(/^(Das|Die|Der) /,''))+'</span></a>'}).join('');
- var rec=P.recent.map(function(i){return FI[i]}).filter(Boolean).filter(function(f){return P.fav.indexOf(f.id)<0}).slice(0,3);
- if(rec.length)h+='<div class="mh">ZULETZT</div>'+rec.map(function(f){return '<a href="#'+f.id+'">'+badge(f)+'<span>'+esc(f.name.replace(/^(Das|Die|Der) /,''))+'</span></a>'}).join('');
+ if(fav.length)h+='<div class="mh">★ Favoriten</div><div class="mr">'+fav.map(function(f){return '<a href="#'+f.id+'" title="'+esc(f.name)+'">'+badge(f)+'<span>'+esc(f.name.replace(/^(Das|Die|Der) /,''))+'</span></a>'}).join('')+'</div>';
+ var rec=P.recent.map(function(i){return FI[i]}).filter(Boolean).filter(function(f){return P.fav.indexOf(f.id)<0}).slice(0,4);
+ if(rec.length)h+='<div class="mh">Zuletzt angesehen</div><div class="mr">'+rec.map(function(f){return '<a href="#'+f.id+'" title="'+esc(f.name)+'">'+badge(f)+'<span>'+esc(f.name.replace(/^(Das|Die|Der) /,''))+'</span></a>'}).join('')+'</div>';
  el.innerHTML=h;if(cur&&cur.f){var c=el.querySelector('a[href="#'+cur.f.id+'"]');if(c)c.classList.add('cur');}}
 /* Gruppen auf/zu merken */
-(function(){P.grp=P.grp||{};D.querySelectorAll('aside details.ag').forEach(function(d){var g=d.dataset.g;if(g in P.grp)d.open=P.grp[g];
- d.addEventListener('toggle',function(){if(D.getElementById('q').value.trim())return;P.grp[g]=d.open;save();});});})();
+(function(){P.grp2=P.grp2||{};D.querySelectorAll('aside details.ag').forEach(function(d){var g=d.dataset.g;if(g==='grund'){d.open=true;return}if(g in P.grp2)d.open=P.grp2[g];
+ d.addEventListener('toggle',function(){if(D.getElementById('q').value.trim())return;P.grp2[g]=d.open;save();});});})();
 
 /* ---------- Startseite ---------- */
 var home=D.getElementById('home');
@@ -865,7 +875,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   var na=nx&&D.querySelector('.lp8 a[href="#'+nx.id+'"]'),ln=D.getElementById('lpNext'),li=D.getElementById('lpInfo');if(na)na.classList.add('dran');
   if(ln){ln.href=nx?'#'+nx.id:'#galerie';ln.textContent=!nx?'Fraktion lesen →':done?'Weiter mit Schritt '+(CH.indexOf(nx)+1)+' →':'Los geht’s →'}
   if(li)li.textContent=done?done+' von '+NCH+' Schritten gelesen':NCH+' Grundlagen-Schritte, danach deine Fraktion';
-  var sm=D.querySelector('aside details.ag[data-g="grund"] > summary .agt');if(sm){var c=sm.querySelector('.uxcnt');if(!c){c=D.createElement('span');c.className='uxcnt';sm.appendChild(c)}c.textContent=' '+done+'/'+NCH}}
+  var sm=D.querySelector('aside details.ag[data-g="grund"] > summary .agt');if(sm){var c=sm.querySelector('.uxcnt');if(!c){c=D.createElement('span');c.className='uxcnt';sm.appendChild(c)}c.textContent=done+' von '+NCH+' gelesen';D.querySelector('aside').style.setProperty('--lp',Math.round(done/NCH*100)+'%')}}
  function mark(id,on){var i=S.read.indexOf(id);if(on&&i<0)S.read.push(id);if(!on&&i>-1)S.read.splice(i,1);save();renderProg()}
  CH.forEach(function(f){var pb=D.createElement('div');pb.className='uxprog';
   pb.innerHTML='<div class="uxpb" aria-hidden="true"><div class="uxpf"></div></div><span class="uxpt"></span><button type="button" class="uxmk">Als gelesen markieren</button>';
