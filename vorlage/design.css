@@ -1222,6 +1222,8 @@ main .fpage .fhead.mitbild h1 { text-shadow: 0 2px 14px #0a0f22; }
   .kurz .ftgrid > .card { padding: 12px 34px 12px 14px; }
   .kurz .ftgrid > .card:after { right: 13px; }
   .kurz .ftgrid > .card > .ftc-h > .vd { position: absolute; top: 10px; right: 12px; font-size: .74em; padding: 3px 9px; }
+  .kurz .ftgrid > .card > .ftc-h > div:first-child { width: 100%; }
+  .kurz .ftgrid > .card > .ftc-h .tag { display: inline-block; max-width: calc(100% - 112px); box-sizing: border-box; }
   .kurz .ftgrid h3 { font-size: 1.02em; }
   .kurz .ftgrid h3 .hint { font-size: .78em; }
 }

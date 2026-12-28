@@ -632,21 +632,20 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
  function edOf(c){var t=((c.querySelector('.tag')||{}).textContent||'')+' '+[].map.call(c.querySelectorAll('.hint'),function(h){return /Erweiterung/.test(h.textContent)?h.textContent:''}).join(' ');
   t=t.toLowerCase();for(var i=0;i<ED.length;i++)if(t.indexOf(ED[i][0].toLowerCase())>-1)return ED[i][1];return ''}
  function vdOf(c){var v=c.querySelector('.ftc-h .vd');return v?v.textContent.replace(/^[^\wÄÖÜäöü]+/,'').trim():''}
- /* Kapitel mit Kurzansicht: Karten zeigen zuerst nur Name, Bewertung und Kartentext */
- var KURZ=['ztb'];
+ /* Kurzansicht: Karten zeigen zuerst nur Name, Bewertung und Kartentext */
  function klapp(c,zu){c.classList.toggle('uxkz',zu);var h=c.querySelector('.ftc-h');if(h)h.setAttribute('aria-expanded',zu?'false':'true')}
  function zeig(){var c=D.getElementById(curHash());c=c&&c.closest('.ftgrid > .card');if(c&&c.closest('.kurz'))klapp(c,false)}
  function bar(pg){var tree=pg.querySelector('.ttree');if(!tree||pg.querySelector('.uxbar'))return;
   var cards=[].slice.call(pg.querySelectorAll('.ftgrid > .card[id]'));if(cards.length<4)return;
   var vds=[],eds=[];cards.forEach(function(c){c._vd=vdOf(c);c._ed=edOf(c);if(c._vd&&vds.indexOf(c._vd)<0)vds.push(c._vd);if(c._ed&&eds.indexOf(c._ed)<0)eds.push(c._ed)});
   var RK=['Komplexität 1','Komplexität 2','Komplexität 3','Sehr gefragt','Sehr stark','Stark','Lohnt sich','Leicht','Mittel','Schwer','Große Wirkung','Gut','Situativ','Mittlere Wirkung','Ordentlich','Kleine Wirkung','Riskant','Eher nicht','Fraktionsplanet'];vds.sort(function(a,b){var i=RK.indexOf(a),j=RK.indexOf(b);return (i<0?99:i)-(j<0?99:j)});eds.sort(function(a,b){var o=ED.map(function(e){return e[1]});return o.indexOf(a)-o.indexOf(b)});
-  var kurz=KURZ.some(function(k){return pg.querySelector('.fhead[id="'+k+'"]')});if(kurz)pg.classList.add('kurz');
+  pg.classList.add('kurz');
   function ansicht(){[].forEach.call(b.querySelectorAll('.uxt.uxc'),function(x){var on=(x.dataset.a==='auf')===!!S.lang;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')})}
   var b=D.createElement('div');b.className='uxbar';b.setAttribute('role','group');b.setAttribute('aria-label','Karten filtern');
   function grp(lbl,key,vals){if(vals.length<2)return '';return '<div class="uxg"><span class="uxl">'+lbl+'</span><button type="button" class="uxc on" data-k="'+key+'" data-v="" aria-pressed="true">Alle</button>'+
    vals.map(function(v){return '<button type="button" class="uxc" data-k="'+key+'" data-v="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>'}).join('')+'</div>'}
   b.innerHTML=grp('Bewertung','vd',vds)+grp('Erweiterung','ed',eds)+
-   '<div class="uxg uxr"><span class="uxn" aria-live="polite"></span>'+(kurz?'<span class="uxl">Ansicht</span><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button>':'<button type="button" class="uxt" data-a="zu">Details einklappen</button><button type="button" class="uxt" data-a="auf">Details ausklappen</button>')+'</div>';
+   '<div class="uxg uxr"><span class="uxn" aria-live="polite"></span><span class="uxl">Ansicht</span><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
   var first=cards[0].closest('.ftgrid'),anchor=first.previousElementSibling&&first.previousElementSibling.classList.contains('tcolh')?first.previousElementSibling:first;
   var top=anchor;var sub=null,p=anchor.previousElementSibling;while(p&&!sub){if(p.classList.contains('sub'))sub=p;p=p.previousElementSibling}
   if(sub){var after=sub.nextElementSibling;while(after&&after.classList&&after.classList.contains('hinfo'))after=after.nextElementSibling;top=after||anchor}
@@ -658,12 +657,12 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
     var h=g.previousElementSibling;if(h&&h.classList.contains('tcolh'))h.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'))});
    b.querySelector('.uxn').textContent=(F.vd||F.ed)?n+' von '+cards.length+' Karten':cards.length+' Karten'}
   b.addEventListener('click',function(e){var c=e.target.closest('.uxc:not(.uxt)');if(c){F[c.dataset.k]=c.dataset.v;[].forEach.call(b.querySelectorAll('.uxc[data-k="'+c.dataset.k+'"]'),function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});apply();return}
-   var t=e.target.closest('.uxt');if(!t)return;var zu=t.dataset.a==='zu';cards.forEach(function(c){klapp(c,zu)});if(kurz){S.lang=zu?0:1;save();ansicht()}});
+   var t=e.target.closest('.uxt');if(!t)return;var zu=t.dataset.a==='zu';cards.forEach(function(c){klapp(c,zu)});S.lang=zu?0:1;save();ansicht()});
   cards.forEach(function(c){var h=c.querySelector('.ftc-h');if(!h)return;h.classList.add('uxhd');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','true');
-   if(kurz)c.addEventListener('click',function(e){if(!c.classList.contains('uxkz')||h.contains(e.target)||e.target.closest('a,.tt,.qs,.gl'))return;klapp(c,false)});
+   c.addEventListener('click',function(e){if(!c.classList.contains('uxkz')||h.contains(e.target)||e.target.closest('a,.tt,.qs,.gl'))return;klapp(c,false)});
    h.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs,.gl'))return;var z=!c.classList.contains('uxkz');c.classList.toggle('uxkz',z);h.setAttribute('aria-expanded',z?'false':'true')});
    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
-  if(kurz){if(!S.lang)cards.forEach(function(c){klapp(c,true)});ansicht()}
+  if(!S.lang)cards.forEach(function(c){klapp(c,true)});ansicht();
   apply()}
 
  /* ===== 4. Fortschritt im Lernpfad ===== */
