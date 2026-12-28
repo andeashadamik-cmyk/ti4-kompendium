@@ -44,7 +44,12 @@ def stimmung(root):
     return {p.relative_to(d).with_suffix('').as_posix(): p.read_bytes() for p in sorted(d.rglob('*.webp'))}
 
 
-def stimmung_einbauen(seite, bilder, einzeldatei):
+def filme(root):
+    """[Name] der bewegten Bilder in bilder/film/ (KI-Schleifen, siehe tools/film/)"""
+    return sorted(p.stem for p in (Path(root) / 'bilder' / 'film').glob('*.mp4'))
+
+
+def stimmung_einbauen(seite, bilder, einzeldatei, film=()):
     """Legt je Bild eine CSS-Variable an: --st-<kapitel> groß, --sk-<kapitel> Vorschau"""
     if not bilder: return seite
     wurzel, css = [], []
@@ -63,6 +68,7 @@ def stimmung_einbauen(seite, bilder, einzeldatei):
             css.append(f'#{x}{{--band:var(--st-{x})}}')
     kopf = '<style id="stimmung">:root{' + ';'.join(wurzel) + '}' + ''.join(css) + '</style>'
     if 'start' in bilder: kopf += '<script>window.TI4START=1</script>'
+    if film: kopf += f'<script>window.TI4FILM={list(film)}</script>'
     return seite.replace('</head>', kopf + '</head>', 1)
 
 

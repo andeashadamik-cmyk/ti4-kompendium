@@ -426,6 +426,22 @@ function renderHomeLists(){var h='',K='';
   else if(b.classList.contains('rav')){var a=D.getElementById('cA'),c=D.getElementById('cB');a.value=W.dataset.a;c.value=W.dataset.b;a.dispatchEvent(new Event('change'));location.hash='zcmp'}});
  frage(false);})();
 
+/* ---------- Bewegtes Startbild: ohne Ton, anhaltbar; sonst bleibt das Standbild ---------- */
+(function(){var H=home.querySelector('.home-hero.band');if(!H||!window.TI4FILM||TI4FILM.indexOf('start')<0||!('IntersectionObserver' in window))return;
+ var spar=navigator.connection&&navigator.connection.saveData,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,an=P.film===undefined?!(spar||ruhig):P.film,sicht=false,box=null,v=null;
+ var b=D.createElement('button');b.type='button';b.className='bfb';H.appendChild(b);
+ function knopf(){var t=an?'Bewegtes Bild anhalten':'Bewegtes Bild abspielen';b.title=t;b.setAttribute('aria-label',t);b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(an?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z')+'"/></svg>'}
+ function weg(){if(box)box.remove();b.remove();box=v=null;an=false}
+ function stand(){var los=an&&sicht&&!D.hidden;if(los&&!v){box=D.createElement('div');box.className='bfilm';box.setAttribute('aria-hidden','true');v=D.createElement('video');
+   v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.tabIndex=-1;v.disablePictureInPicture=true;
+   v.addEventListener('playing',function(){if(box)box.classList.add('da')});v.addEventListener('error',weg);
+   v.src='bilder/film/start.mp4';box.appendChild(v);H.insertBefore(box,H.firstChild)}
+  if(!v)return;if(los){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name==='NotAllowedError'){an=false;knopf()}})}else v.pause()}
+ b.addEventListener('click',function(){an=!an;P.film=an;save();knopf();stand()});
+ D.addEventListener('visibilitychange',stand);
+ new IntersectionObserver(function(e){sicht=e[e.length-1].isIntersecting;stand()}).observe(H);
+ knopf()})();
+
 /* ---------- Spieltisch: Sitzordnung, Rundenbegleiter, Nachbarn ---------- */
 (function(){var W=D.getElementById('tisch'),R=D.getElementById('runde'),N=D.getElementById('nOut'),SW=D.getElementById('spWahl');if(!W||!R||!N)return;
  var LS='ti4partie',O=window.TI4OPP,PA=window.TI4PAIR,AD=window.TI4ADV,SE=window.TI4SELF,TY=window.TI4TYP;

@@ -1901,4 +1901,21 @@ body.light .cmp .crow { color: color-mix(in srgb, var(--kc) 42%, #0b1020); }
 }
 @media screen and (max-height: 560px) { aside { display: block !important; overflow-y: auto; } .srol { overflow: visible; } aside > details.ag { max-height: none; } }
 
+/* --- BEWEGTES STARTBILD (v76): liegt über dem Standbild und blendet erst ein, wenn es läuft --- */
+.home-hero.band { position: relative; isolation: isolate; overflow: hidden; }
+.bfilm { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.bfilm.da { opacity: 1; }
+.bfilm video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.bfilm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a0f22e6 0%, #0a0f22a8 42%, #0a0f2200 78%); }
+.bfb { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid #ffffff40; background: #0a0f22b8; color: #e8edff; cursor: pointer; }
+.bfb:hover { background: #1b2547; border-color: #ffffff80; }
+.bfb svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 640px) {
+  .bfilm { background: #0b1022; }
+  .bfilm video { height: 230px; object-position: 78% top; }
+  .bfilm::after { background: linear-gradient(180deg, #0a0f2200 0, #0a0f22d9 48%, #0a0f22f2 100%); }
+  .bfb { bottom: auto; top: 12px; }
+}
+@media print { .bfilm, .bfb { display: none; } }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

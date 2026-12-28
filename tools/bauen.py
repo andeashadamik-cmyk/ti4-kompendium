@@ -65,7 +65,7 @@ SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
 BILDER, STIMMUNG, SCHAU = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT)
 SYMBOLE = BI.symbole(ROOT)
-WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False)
+WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False, film=BI.filme(ROOT))
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)
 WEB = BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False)
 (SITE / 'index.html').write_text(WEB.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
@@ -76,6 +76,9 @@ for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
 pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE]
 for p in pfade:
     (SITE / p).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / p, SITE / p)
+# Bewegte Bilder: nur online, deshalb nicht in der Offline-Liste
+for k in BI.filme(ROOT):
+    (SITE / 'bilder' / 'film').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'bilder' / 'film' / f'{k}.mp4', SITE / 'bilder' / 'film' / f'{k}.mp4')
 sw = (SITE / 'sw.js').read_text(encoding='utf-8')
 (SITE / 'sw.js').write_text(sw.replace("/*@bilder*/", ''.join(f", '{p}'" for p in pfade)), encoding='utf-8')
 for f in FIDS if BILDER else []:
