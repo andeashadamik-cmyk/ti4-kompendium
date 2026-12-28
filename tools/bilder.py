@@ -6,7 +6,9 @@ mögliche Helden auf einer Karte).
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
 Stimmungsbilder (KI-erzeugt mit Higgsfield) liegen in bilder/stimmung/: start.webp für die
 Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.webp = Agendakarten.
-Teilen sich Kapitel ein Bild, stehen beide Sprungmarken im Namen: zh_zg.webp.
+Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: zhl_zgl.webp.
+fraktion.webp ist der Hintergrund aller Fraktionsköpfe (wird in der Fraktionsfarbe eingefärbt).
+In klein/ liegen dieselben Motive als Vorschau (480 × 320) für die Kacheln der Startseite.
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
 """
 import re, json, base64
@@ -35,23 +37,30 @@ def lesen(root):
 
 
 def stimmung(root):
-    """{kapitel: Bytes} für die Stimmungsbilder"""
-    return {p.stem: p.read_bytes() for p in sorted((Path(root) / 'bilder' / 'stimmung').glob('*.webp'))}
+    """{name: Bytes} für die Stimmungsbilder; Vorschaubilder heißen klein/<name>"""
+    d = Path(root) / 'bilder' / 'stimmung'
+    return {p.relative_to(d).with_suffix('').as_posix(): p.read_bytes() for p in sorted(d.rglob('*.webp'))}
 
 
 def stimmung_einbauen(seite, bilder, einzeldatei):
-    css = []
+    """Legt je Bild eine CSS-Variable an: --st-<kapitel> groß, --sk-<kapitel> Vorschau"""
+    if not bilder: return seite
+    wurzel, css = [], []
     for k, b in bilder.items():
         url = data_uri(b) if einzeldatei else f'bilder/stimmung/{k}.webp'
-        if k == 'start':
-            css.append(f'.home-hero{{--band:url("{url}")}}'); continue
-        kapitel = k.split('_')
-        css.append(','.join(f'#{x}' for x in kapitel) + f'{{--band:url("{url}")}}')
+        name = k.split('/')[-1]; art = 'sk' if k.startswith('klein/') else 'st'
+        wurzel.append(f'--{art}-{name}:url("{url}")')
+        kapitel = name.split('_')
+        if len(kapitel) > 1: wurzel += [f'--{art}-{x}:var(--{art}-{name})' for x in kapitel]
+        if art == 'sk': continue
+        if name == 'start': css.append('.home-hero{--band:var(--st-start)}'); continue
+        if name == 'fraktion': css.append('.fpage .fhead{--band:var(--st-fraktion)}'); continue
         for x in kapitel:
             if f'class="fhead" id="{x}"' not in seite: raise SystemExit(f'FEHLER: bilder/stimmung/{k}.webp – Kapitel „{x}“ gibt es nicht')
             seite = seite.replace(f'class="fhead" id="{x}"', f'class="fhead band" id="{x}"', 1)
-    if not css: return seite
-    kopf = '<style id="stimmung">' + ''.join(css) + '</style>' + ('<script>window.TI4START=1</script>' if 'start' in bilder else '')
+            css.append(f'#{x}{{--band:var(--st-{x})}}')
+    kopf = '<style id="stimmung">:root{' + ';'.join(wurzel) + '}' + ''.join(css) + '</style>'
+    if 'start' in bilder: kopf += '<script>window.TI4START=1</script>'
     return seite.replace('</head>', kopf + '</head>', 1)
 
 

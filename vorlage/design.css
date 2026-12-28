@@ -1131,4 +1131,83 @@ main .fhead.band h1 { color: #fff; max-width: 480px; text-shadow: 0 1px 10px #0a
   .page .fhead.band { padding: 142px 16px 16px; min-height: 0; background: linear-gradient(180deg, #0a0f2200 95px, #0b1022 192px), var(--band) right top/auto 196px no-repeat, #0b1022; }
 }
 
+/* --- 16. BILDKACHELN, FRAKTIONSKOPF, UNTERE LEISTE (v56) ------------------------- */
+/* Bildflächen bleiben auch im hellen Modus dunkel – deshalb feste helle Schrift */
+.hnr { display: none; }
+
+.tiles.mitbild { gap: 14px; }
+.tiles.mitbild .tile { position: relative; overflow: hidden; isolation: isolate; justify-content: flex-end; min-height: 176px; padding: 14px 16px; background: #0b1022; border-color: #ffffff24; backdrop-filter: none; }
+.mitbild .tile:before, .lp8.mitbild a:before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0a0f2200 20%, #0a0f22b8 58%, #0a0f22f2 100%), var(--sk) center top/cover no-repeat; transition: transform .35s ease; }
+.mitbild .tile:hover:before, .lp8.mitbild a:hover:before { transform: scale(1.05); }
+.mitbild .tile .ti { position: absolute; top: 12px; left: 12px; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 11px; background: #0a0f22d0; border: 1px solid color-mix(in srgb, var(--tc) 55%, transparent); }
+.mitbild .tile .ti svg { width: 22px; height: 22px; }
+main .tiles.mitbild .tile b { color: #fff!important; font-size: 1.06em; }
+main .tiles.mitbild .tile span { color: #ccd6f2!important; font-size: .84em; }
+
+.lpnext { margin-left: auto; padding: 8px 16px; border-radius: 999px; background: linear-gradient(135deg, #2f5fb8, #6a43b8), #3f52b8; color: #fff!important; font-size: .88em; font-weight: 700; text-decoration: none; }
+.lpnext:hover { filter: brightness(1.15); }
+.lp8.mitbild { display: grid!important; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; padding: 0; overflow: visible; border: 0; background: none; backdrop-filter: none; }
+.lp8.mitbild li:before { display: none; }
+.lp8.mitbild a { position: relative; overflow: hidden; isolation: isolate; align-items: flex-start; justify-content: flex-end; text-align: left; min-height: 104px; padding: 10px!important; border-radius: 12px; background: #0b1022!important; border: 1px solid #ffffff24!important; }
+.lp8.mitbild a:hover { border-color: var(--blue)!important; }
+.lp8.mitbild .ln { position: absolute; top: 8px; left: 8px; width: 26px; height: 26px; margin: 0; background: #0a0f22d9; color: #e8edff!important; }
+main .lp8.mitbild b { color: #fff!important; font-size: .82em!important; hyphens: manual; }
+.lp8.mitbild a.dran { border-color: #7fb4ff!important; box-shadow: 0 0 0 1px #7fb4ff, 0 0 18px #5c8cff55; }
+.lp8.mitbild a.fertig .ln { font-size: 0; background: #0f3d2b; border-color: #4fe0a0; }
+.lp8.mitbild a.fertig .ln:after { content: "✓"; font-size: 14px; color: #7df0bd; }
+.lp8.mitbild li:last-child { grid-column: 1 / -1; }
+.lp8.mitbild li:last-child a { flex-direction: row; align-items: center; justify-content: center; gap: 10px; min-height: 46px; background: linear-gradient(90deg, #16244a, #2b1f55), #1c2250!important; }
+.lp8.mitbild li:last-child a:before { display: none; }
+.lp8.mitbild li:last-child .ln { position: static; }
+
+/* Vier Karten: 2 × 2 statt 3 + 1 */
+.grid:has(> :where(:nth-child(4):last-child)) { grid-template-columns: repeat(auto-fit, minmax(max(270px, 34%), 1fr)); }
+
+#toast { width: max-content; max-width: calc(100vw - 32px); }
+.grid + .card, .grid + .warn, .grid + .tip { margin-top: 16px; }
+
+/* Fraktionskopf: Raumschlacht in der Fraktionsfarbe */
+.fpage .fhead.mitbild { background: linear-gradient(90deg, #0a0f22f0 0%, #0a0f2299 45%, #0a0f2226 100%), linear-gradient(var(--c), var(--c)), var(--band, none) 50% 45%/cover no-repeat, #0f1530; background-blend-mode: normal, color, normal, normal; }
+main .fpage .fhead.mitbild h1 { text-shadow: 0 2px 14px #0a0f22; }
+
+.gcard > .gp { transition: background-size .25s ease; }
+@media (hover: hover) and (min-width: 641px) { .gcard:hover > .gp { background-size: 126px auto; } }
+
+#gMore, #unav { display: none; }
+#menuBtn i { font-style: normal; }
+@media (max-width: 480px) { body.nav-open #menuBtn span { display: none; } body.nav-open #menuBtn { left: calc(min(320px, 86vw) + 8px); } }
+@media (max-width: 1100px) {
+  .lp8.mitbild { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tiles.mitbild .tile { min-height: 150px; }
+}
+@media (max-width: 640px) {
+  .tiles.mitbild { gap: 10px; }
+  .tiles.mitbild .tile { min-height: 148px; padding: 12px; }
+  .lpnext { margin-left: 0; padding: 10px 18px; }
+  /* Lernpfad: seitlich wischen, die nächste Karte schaut hervor */
+  .lp8.mitbild { display: flex!important; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+  .lp8.mitbild::-webkit-scrollbar { display: none; }
+  .lp8.mitbild li { flex: 0 0 142px; scroll-snap-align: start; scroll-margin-left: 16px; }
+  .lp8.mitbild a { min-height: 112px; }
+  .lp8.mitbild li:last-child a { flex-direction: column; min-height: 112px; }
+  main .lp8.mitbild b { font-size: .9em!important; }
+
+  #gMore { display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1 0 100%; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--tx); font: inherit; font-weight: 600; font-size: .92em; }
+  #gMore:after { content: "▾"; margin-left: 6px; }
+  .fauf #gMore:after { content: "▴"; }
+  .filters input { height: 44px; font-size: 16px; }
+  #home:not(.fauf) .fgroup, #home:not(.fauf) .sortbar { display: none; }
+  .fgroup button { height: 40px; padding: 0 14px; }
+  .sortbar select { height: 40px; }
+
+  body:not(:has(.page.on.fpage)) #unav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); box-shadow: 0 -6px 20px #0003; }
+  #unav a, #unav button { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; border: 0; border-radius: 12px; background: transparent; color: var(--mu); font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+  #unav a[aria-current] { color: var(--tx); background: color-mix(in srgb, var(--blue) 20%, transparent); }
+  #unav a[aria-current] svg { color: var(--blue); }
+  #uxBack { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  #glpop.on { bottom: calc(76px + env(safe-area-inset-bottom))!important; }
+}
+@media (prefers-reduced-motion: reduce) { .mitbild .tile:before, .lp8.mitbild a:before, .gcard > .gp { transition: none; } }
+@media print { #unav { display: none!important; } }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

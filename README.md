@@ -14,7 +14,7 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 | `vorlage/app.js` | Bedienung: Reiter, Suche, Tooltips, Galerie … | Nein |
 | `tools/` | Bau-Skript, Klicktests, Kontrastprüfung | Nein |
 | `bilder/` | Wappen und Porträts je Fraktion (`wappen`, `agent`, `kommandant`, `held` als `.webp`); fehlt eins, erscheint das Kürzel. © Fantasy Flight Games / Asmodee. Ordner löschen = Bilder weg | Ja |
-| `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp` und je Kapitel, z. B. `zag.webp` oder für mehrere `zex_zlp.webp` | Ja |
+| `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp`, `fraktion.webp` (Fraktionsköpfe) und je Kapitel, z. B. `zag.webp` oder für mehrere `zex_zlp.webp`; Vorschaubilder in `klein/` | Ja |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
 | `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
 
