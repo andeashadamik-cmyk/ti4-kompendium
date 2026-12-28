@@ -91,13 +91,17 @@ def radar(v):
     return f'<svg class="radar" viewBox="-40 -10 380 330" role="img" aria-label="Stärkeprofil: {desc}">{g}</svg>'
 
 
+def stufe(w):
+    return 'gut' if w >= 7.5 else 'schwach' if w <= 5 else 'mittel'
+
+
 def staerkeprofil(d):
     v = d['staerkeprofil']
     for a in ACHSEN:
         if a not in v: raise Fehler(f'staerkeprofil: „{a}“ fehlt')
         if not 0 <= zahl(v[a], f'staerkeprofil → {a}') <= 10: raise Fehler(f'staerkeprofil → {a}: Wert muss zwischen 0 und 10 liegen')
     best = sorted(ACHSEN, key=lambda k: -v[k]); worst = sorted(ACHSEN, key=lambda k: v[k])
-    tab = ''.join(f'<tr><td style="width:180px">{a}</td><td><div class="bar"><i style="width:{v[a] * 10}%"></i></div></td><td style="width:50px">{v[a]}</td></tr>' for a in ACHSEN)
+    tab = ''.join(f'<tr><td style="width:180px">{a}</td><td><div class="bar"><i class="{stufe(v[a])}" style="width:{v[a] * 10}%"></i></div></td><td style="width:50px">{v[a]}</td></tr>' for a in ACHSEN)
     return ('<div class="card profile"><div class="prof-h"><h3>Stärkeprofil auf einen Blick</h3><span class="mk mk-e">◆ EINSCHÄTZUNG</span></div><div class="prof-b">'
             + radar(v) + f'<div class="prof-t"><p><b class="t-g">Stark in:</b> {best[0]} und {best[1]}</p><p><b class="t-r">Schwächer in:</b> {worst[0]} und {worst[1]}</p>'
             '<p class="hint">Je weiter außen, desto stärker (1 = schwach, 10 = sehr stark). „Fehlertoleranz“ heißt: Wie gut verzeiht die Fraktion Fehler. </p>'

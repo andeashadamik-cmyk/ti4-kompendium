@@ -19,7 +19,7 @@ from pathlib import Path
 ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3')
 NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
 HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen, Porträts und Spielsymbole © Fantasy Flight Games / Asmodee.</p>'
-HINWEIS_START = HINWEIS.replace('</p>', ' Stimmungsbilder mit KI erstellt.</p>')
+HINWEIS_START = HINWEIS.replace('</p>', ' Stimmungs- und Schaubilder mit KI erstellt.</p>')
 
 
 def breite(b):
@@ -67,7 +67,7 @@ def stimmung_einbauen(seite, bilder, einzeldatei):
 
 
 def schaubilder(root):
-    """{name: Bytes} für die Schaubilder der Spielhilfe (erzeugt mit tools/schaubilder/)"""
+    """{name: Bytes} für die Schaubilder der Spielhilfe (3D-Vorlage und KI, siehe tools/schaubilder/)"""
     return {p.stem: p.read_bytes() for p in sorted((Path(root) / 'bilder' / 'schaubild').glob('*.webp'))}
 
 

@@ -1620,4 +1620,67 @@ body.light .sy-raum, body.light .sy-legend, body.light .sy-relikt, body.light .s
   main :where(.tiles, .lp8, .shrun, .shrun5, .sbild, .rs, .lpath) > li { max-width: none; }
 }
 
+/* --- Fraktionsseiten: jede Kartenart mit eigener Farbe und eigenem Symbol ---- */
+.fpage .tabp > .sub[id$="-sw"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M6 8h12M6 8l-3 7h6zM18 8l-3 7h6z'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-fn"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-ft"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-ft"], .fpage .tabp > .sub[id$="-ft"] + .hint, .fpage .tabp > .sub[id$="-ft"] + .hint + * { --c: #35d0c8; }
+.fpage .tabp > .sub[id$="-bt"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L5 14h6l-1 8 8-12h-6z'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-bt"], .fpage .tabp > .sub[id$="-bt"] + .hint, .fpage .tabp > .sub[id$="-bt"] + .hint + * { --c: #b990ff; }
+.fpage .tabp > .sub[id$="-dp"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-dp"], .fpage .tabp > .sub[id$="-dp"] + .hint, .fpage .tabp > .sub[id$="-dp"] + .hint + * { --c: #ffc857; }
+.fpage .tabp > .sub[id$="-ld"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 18h16M4 15L3 7l5 4 4-6 4 6 5-4-1 8z'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-ld"], .fpage .tabp > .sub[id$="-ld"] + .hint, .fpage .tabp > .sub[id$="-ld"] + .hint + * { --c: #ffc857; }
+.fpage .tabp > .sub[id$="-un"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c3 3 4 6 4 10l3 3v3l-4-2H9l-4 2v-3l3-3c0-4 1-7 4-10zM12 9v3'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-un"], .fpage .tabp > .sub[id$="-un"] + .hint, .fpage .tabp > .sub[id$="-un"] + .hint + * { --c: #6fb1ff; }
+.fpage .tabp > .sub[id$="-te"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v4M6 13v7M3 7l3-3 3 3M15 17l3 3 3-3'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-te"], .fpage .tabp > .sub[id$="-te"] + .hint, .fpage .tabp > .sub[id$="-te"] + .hint + * { --c: #35d0c8; }
+.fpage .tabp > .sub[id$="-tp"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-tp"], .fpage .tabp > .sub[id$="-tp"] + .hint, .fpage .tabp > .sub[id$="-tp"] + .hint + * { --c: #4fd08a; }
+.fpage .tabp > .sub[id$="-r1"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 21V4h12l-3 4 3 4H6'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-r1"], .fpage .tabp > .sub[id$="-r1"] + .hint, .fpage .tabp > .sub[id$="-r1"] + .hint + * { --c: #4fd08a; }
+.fpage .tabp > .sub[id$="-ph"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-ph"], .fpage .tabp > .sub[id$="-ph"] + .hint, .fpage .tabp > .sub[id$="-ph"] + .hint + * { --c: #ffc857; }
+.fpage .tabp > .sub[id$="-mu"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4l12 12M20 4L8 16M14 18l4-4M6 14l4 4M18 18l2 2M4 20l2-2'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-mu"], .fpage .tabp > .sub[id$="-mu"] + .hint, .fpage .tabp > .sub[id$="-mu"] + .hint + * { --c: #ff8080; }
+.fpage .tabp > .sub[id$="-er"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4L2.5 20h19zM12 10v4M12 17v.01'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-er"], .fpage .tabp > .sub[id$="-er"] + .hint, .fpage .tabp > .sub[id$="-er"] + .hint + * { --c: #ff9d5c; }
+.fpage .tabp > .sub[id$="-ck"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17'/%3E%3C/svg%3E"); }
+.fpage .tabp > .sub[id$="-ck"], .fpage .tabp > .sub[id$="-ck"] + .hint, .fpage .tabp > .sub[id$="-ck"] + .hint + * { --c: #4fd08a; }
+.fpage .tabp > .sub { font-size: 1.4em; gap: 12px; }
+@media (max-width: 640px) { .fpage .tabp > .sub { font-size: 1.24em; flex-wrap: nowrap; line-height: 1.25; } }
+.fpage .ptab td { vertical-align: middle; }
+.fpage .tabp > .sub::before { width: 36px; height: 36px; border-radius: 10px; background-color: var(--c); background-position: center; background-size: 22px; background-repeat: no-repeat; }
+.fpage .tabp > .sub:is([id$="-fn"], [id$="-ft"], [id$="-bt"], [id$="-dp"], [id$="-ld"], [id$="-un"]) + .hint + .card,
+.fpage .tabp > .sub:is([id$="-fn"], [id$="-ft"], [id$="-bt"], [id$="-dp"], [id$="-ld"], [id$="-un"]) + .hint + :not(.card) > .card { background: linear-gradient(100deg, color-mix(in srgb, var(--c) 20%, var(--panel)), color-mix(in srgb, var(--c) 7%, var(--panel)) 70%); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); border-left: 5px solid var(--c); }
+.fpage .tabp :is(.fk, .ftc) h3 { font-size: 1.22em; color: color-mix(in srgb, var(--c) 45%, #fff); }
+body.light .fpage .tabp :is(.fk, .ftc) h3 { color: color-mix(in srgb, var(--c) 40%, #0b1020); }
+.fpage .tabp .fk > .rule { font-style: normal; font-size: 1em; line-height: 1.55; opacity: 1; border-left: 0; padding-left: 0; background: none !important; }
+.fpage .tabp .fk > p > b:first-child { color: color-mix(in srgb, var(--c) 60%, var(--tx)); }
+/* Praxis-Check: Karten in ihrer Technologiefarbe */
+.fpage .tabp .tpc { --c: #35d0c8; }
+.fpage .tabp .tpc[style*="--tc:#"] { --c: var(--tc); }
+body .fpage .tabp .card.ftc.tpc { background: linear-gradient(100deg, color-mix(in srgb, var(--c) 18%, var(--panel)), color-mix(in srgb, var(--c) 6%, var(--panel)) 70%); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); border-left: 5px solid var(--c); }
+/* Stärken und leichte Gegner grün, Schwächen und gefährliche Gegner rot */
+.fpage .tabp > .sub:is([id$="-sw"], [id$="-mu"]) + .hint + .g2 > .card { --c: var(--ok); background: linear-gradient(100deg, color-mix(in srgb, var(--c) 20%, var(--panel)), color-mix(in srgb, var(--c) 6%, var(--panel)) 75%); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); border-left: 5px solid var(--c); }
+.fpage .tabp > .sub:is([id$="-sw"], [id$="-mu"]) + .hint + .g2 > .card:last-child { --c: var(--bad); }
+.fpage .tabp > .sub:is([id$="-sw"], [id$="-mu"]) + .hint + .g2 h3 { font-size: 1.25em; }
+.fpage .tabp > .sub:is([id$="-sw"], [id$="-mu"]) + .hint + .g2 li { font-size: 1.05em; margin: 6px 0; }
+.fpage .tabp > .sub:is([id$="-sw"], [id$="-mu"]) + .hint + .g2 li::marker { font-weight: 800; }
+/* Stärkeprofil: Balken in Ampelfarben */
+.fpage .profile .bar i.gut { background: var(--ok); }
+.fpage .profile .bar i.mittel { background: #e8b43a; }
+.fpage .profile .bar i.schwach { background: var(--bad); }
+.fpage .prof-t > p:not(.hint) { font-size: 1.12em; }
+@media screen and (min-width: 1400px) {
+  .fpage .prof-b { grid-template-columns: 340px minmax(0, 1fr); }
+  .fpage .prof-t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 32px; grid-template-rows: 1fr auto auto 1fr; }
+  .fpage .prof-t > p:first-child { align-self: end; }
+  .fpage .prof-t > .ptab { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+  .fpage .tabp[data-tab="ov"].on { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; column-gap: 20px; align-items: start; }
+  .fpage .tabp[data-tab="ov"] > * { grid-column: 1 / -1; min-width: 0; }
+  .fpage .tabp[data-tab="ov"] > .sub[id$="-bt"], .fpage .tabp[data-tab="ov"] > .sub[id$="-bt"] + .hint, .fpage .tabp[data-tab="ov"] > .sub[id$="-bt"] + .hint + .card { grid-column: 1; }
+  .fpage .tabp[data-tab="ov"] > .sub[id$="-dp"], .fpage .tabp[data-tab="ov"] > .sub[id$="-dp"] + .hint, .fpage .tabp[data-tab="ov"] > .sub[id$="-dp"] + .hint + .card { grid-column: 2; }
+}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
