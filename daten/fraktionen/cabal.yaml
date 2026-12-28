@@ -45,10 +45,10 @@ staerkeprofil:
   Fehlertoleranz: 5
 geschichte:
   text: >-
-    Die Vuil’Raith-Kabale ist ein Kult fremdartiger Wesen, die durch Risse im Raum in die Galaxis eindringen.
-    Sie verschlingen Schiffe und Lebewesen und machen sich zunutze, was sie gefangen haben. Für die anderen
-    Völker sind sie ein Albtraum aus der Leere.
-  sicher: false
+    Als das Tor von Acheron zerbarst, riss es ein Loch in eine andere Dimension. Daraus kamen die
+    Vuil’Raith: dämonenhafte, kluge Wesen, von denen keines dem anderen gleicht. Ihre stärksten bilden
+    die Kabale. Geheime Kulte dienen ihr, und ihr Ziel ist ein Tor auf Mecatol Rex.
+  sicher: true
   wiki: The_Vuil%27Raith_Cabal
 fraktionstechnologien:
 - name: Vortex

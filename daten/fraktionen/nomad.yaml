@@ -43,10 +43,10 @@ staerkeprofil:
   Fehlertoleranz: 9
 geschichte:
   text: >-
-    Der Nomade ist ein einzelner, uralter Reisender, der mit seinem Flaggschiff Memoria durch Raum und
-    Zeit zieht. Begleitet wird er von einer kleinen Gruppe ungewöhnlicher Gefährten. Er scheint mehr über
-    die Zukunft zu wissen, als er verrät – und verfolgt einen Plan, den niemand sonst kennt.
-  sicher: false
+    Niemand weiß, wer hinter dem Schutzanzug des Nomaden steckt. Scheinbar aus dem Nichts übernahm er
+    die Raumstation Sumerian, mit fast grenzenlosem Reichtum und treuen Gefährten. Gefahren scheint er
+    vorherzusehen. Sein Plan reicht offenbar bis nach Mecatol Rex.
+  sicher: true
   wiki: The_Nomad
 fraktionstechnologien:
 - name: Temporal Command Suite

@@ -49,10 +49,10 @@ staerkeprofil:
   Fehlertoleranz: 8
 geschichte:
   text: >-
-    Die Letzte Bastion sind die Überlebenden der Welt Ordinian. Unterstützt von alten Maschinenintelligenzen
-    haben sie sich ihre Heimat zurückerkämpft. Ihr Banner ist der Phönix: Wer mit ihnen kämpft, wird von
-    ihrem Mut angesteckt – und kehrt stärker aus der Schlacht zurück.
-  sicher: false
+    Die Letzte Bastion entstand aus einem gemeinsamen Feldzug von Sol und Xxcha, der auf das
+    Nekro-Virus traf. Als ihre Regierungen den Rückzug befahlen, kämpften die Soldaten weiter. Mit
+    einer Waffe von Thunder’s Edge befreiten sie Ordinian und gründeten dort einen eigenen Staat.
+  sicher: true
   wiki: Last_Bastion
 fraktionstechnologien:
 - name: Proxima Targeting VI

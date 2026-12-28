@@ -47,10 +47,11 @@ staerkeprofil:
   Fehlertoleranz: 8.5
 geschichte:
   text: >-
-    Das Ral-Nel-Konsortium ist das zuverlässigste Transportunternehmen der Galaxis: versichert, pünktlich
-    und überall unterwegs. Selbst seine eigenen Raumwerften und Verteidigungsanlagen reisen mit der Flotte.
-    Wer sich mit dem Konsortium anlegt, merkt schnell, dass es schwer zu vertreiben ist.
-  sicher: false
+    Bei den Ral Nel ist alles ein Geschäft: Jede Tat begleicht eine Schuld oder schafft eine neue.
+    Regiert werden sie von mächtigen Konzernen, bekannt für schnelle Schiffe, Kurierdienste und die
+    besten Mikroprozessoren. Nun wollen sie die Galaxis retten – damit sie ihnen für immer etwas
+    schuldet.
+  sicher: true
   wiki: The_Ral_Nel_Consortium
 fraktionstechnologien:
 - name: Nanomachines

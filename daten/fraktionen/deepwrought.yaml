@@ -43,11 +43,11 @@ staerkeprofil:
   Fehlertoleranz: 8
 geschichte:
   text: >-
-    Das Deepwrought-Scholarat ist eine Gemeinschaft von Gelehrten aus den Ozeanwelten, eng verbunden mit
-    den Hylar. Anders als Jol-Nar wollen sie Wissen teilen und mit anderen Völkern gemeinsam forschen.
-    Hinter der freundlichen Fassade lenken sie jedoch den Fortschritt der ganzen Galaxis so, dass sie
-    selbst immer einen Schritt voraus bleiben.
-  sicher: false
+    Das Deepwrought-Scholarat war eine Schule der Universitäten von Jol-Nar, die ihr Wissen mit allen
+    teilen wollte. Für den Einsatz ihrer Waffe gegen die Mahact täuschte sie die eigene Führung und
+    galt danach als Verräterin. Heute lebt sie mit den Kieros auf Ikatena und tauscht Forschung gegen
+    Siedlungen in fremden Ozeanen.
+  sicher: true
   wiki: The_Deepwrought_Scholarate
 fraktionstechnologien:
 - name: Radical Advancement

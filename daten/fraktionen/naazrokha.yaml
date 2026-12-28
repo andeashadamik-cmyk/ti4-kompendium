@@ -49,10 +49,10 @@ staerkeprofil:
   Fehlertoleranz: 8
 geschichte:
   text: >-
-    Die Allianz verbindet zwei sehr verschiedene Völker: die kleinen, tüftelnden Naaz und die großen,
-    kräftigen Rokha. Zusammen sind sie Entdecker und Schatzsucher, die verlorene Technik und uralte Relikte
-    aus den Trümmern der Galaxis bergen.
-  sicher: false
+    Die Naaz sind geniale Tüftler, die jahrhundertelang ausgebeutet wurden. Um sich zu befreien,
+    heuerten sie die Rokha an, heimatlose Katzenkrieger. Nach dem Sieg boten sie ihnen eine gemeinsame
+    Heimat an. Seitdem teilen beide Völker alles zu gleichen Teilen, sogar die Regierung.
+  sicher: true
   wiki: The_Naaz-Rokha_Alliance
 fraktionstechnologien:
 - name: Supercharge

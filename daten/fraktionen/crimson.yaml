@@ -46,10 +46,10 @@ staerkeprofil:
   Fehlertoleranz: 5
 geschichte:
   text: >-
-    Die Purpurne Rebellion kommt aus einer zerrissenen Wirklichkeit jenseits der bekannten Galaxis, die
-    nur über „die Sorge“ (The Sorrow) mit ihr verbunden ist. Ihre Schiffe springen durch Risse im Raum.
-    Was sie antreibt und wogegen genau sie rebellieren, erzählt die Geschichte auf ihrem Fraktionsbogen.
-  sicher: false
+    Die Purpurne Rebellion besteht aus Creuss, die von den Mahact versklavt und dabei tief verändert
+    wurden. Eine Waffe des Deepwrought-Scholarats befreite sie, doch ihre alte Heimat würde sie nun
+    töten. Im fremden Reich Ahk Creuxx suchen sie Rache – oder Heilung.
+  sicher: true
   wiki: The_Crimson_Rebellion
 fraktionstechnologien:
 - name: Subatomic Splicer

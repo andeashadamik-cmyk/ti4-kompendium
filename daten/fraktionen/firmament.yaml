@@ -50,10 +50,10 @@ staerkeprofil:
   Fehlertoleranz: 4
 geschichte:
   text: >-
-    Das Firmament ist ein Netzwerk aus Intriganten, das andere Völker mit geheimen Plänen zu seinen Marionetten
-    macht. Doch das Firmament ist nicht, was es scheint: Hinter ihm verbirgt sich der Obsidian, eine dunkle
-    Macht, die hervortritt, sobald die Fäden fest genug gezogen sind.
-  sicher: false
+    Das Firmament begann als Bewegung von Idealisten, die gar keinen Kaiser mehr wollten. Dann fand ihr
+    Anführer Sharsiss ein pechschwarzes Schwert: den Obsidian. Seitdem unterwandert das Firmament ganze
+    Welten und rüstet auf – und manche fürchten, dass die Klinge ihren Träger lenkt.
+  sicher: true
   wiki: The_Firmament_/_The_Obsidian
 fraktionstechnologien:
 - name: Plane Splitter

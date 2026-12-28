@@ -45,10 +45,11 @@ staerkeprofil:
   Fehlertoleranz: 6
 geschichte:
   text: >-
-    Die Empyrean sind ein uraltes, fast körperloses Volk, das in einem Nebel namens „The Dark“ lebt. Lange
-    haben sie die Galaxis nur aus dem Verborgenen beobachtet. Mit der Rückkehr der Mahact treten sie aus
-    dem Nebel – als Vermittler, die die Fäden zwischen den Völkern ziehen.
-  sicher: false
+    Die Empyrean sind uralte, geflügelte Wesen, die im offenen Weltraum leben und Sternenlicht
+    aufnehmen. Seit Jahrtausenden beobachten sie andere Völker aus der Ferne. Nun fürchten sie, dass
+    der Kampf um den Thron die Galaxis zerreißt – und glauben, nur ein neutraler Schiedsrichter dürfe
+    herrschen.
+  sicher: true
   wiki: The_Empyrean
 fraktionstechnologien:
 - name: Aetherstream
