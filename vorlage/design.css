@@ -1256,8 +1256,8 @@ body.light .lxbar, body.light .lxe, body.light summary.crow { background: #f3f6f
 body.light .lxs input { background: #fff; color: var(--tx); border-color: #1a224040; }
 @media (max-width: 760px) {
   .lxl, .cpair { grid-template-columns: minmax(0, 1fr); }
-  .lxab { display: grid; grid-template-columns: repeat(7, 1fr); width: 100%; }
-  .lxab .uxc { min-width: 0; min-height: 40px; }
+  .lxab { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; width: 100%; }
+  .lxab .uxc { min-width: 0; min-height: 40px; padding: 4px 0; text-align: center; }
   .selrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .selrow select { min-width: 0; width: 100%; padding: 12px 8px; }
   .selrow .btn { grid-column: 1 / -1; }
