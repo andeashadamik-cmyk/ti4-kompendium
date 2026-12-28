@@ -1606,4 +1606,18 @@ body.light .sy-raum, body.light .sy-legend, body.light .sy-relikt, body.light .s
 @media (max-width: 640px) { .syp { width: 60px; height: 60px; } .lpc .ftc-h > div:has(> .syp) { padding-left: 72px; min-height: 60px; } .kurz .ftgrid > .card.lpc > .ftc-h .syp + .tag { max-width: calc(100% - 96px); letter-spacing: .04em; } .kurz .ftgrid > #lp-avernus.lpc > .ftc-h .syp + .tag { max-width: calc(100% - 128px); } .skb { width: 84px; } .syg { grid-template-columns: 1fr; } }
 @media print { .skb { display: none; } .sy, .syz { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 
+/* --- Breite Bildschirme: Platz rechts nutzen ------------------------------- */
+@media screen and (min-width: 1600px) {
+  body { --rand: max(36px, calc((100vw - var(--side) - 2140px) / 2)); }
+  main { max-width: none; padding-inline: var(--rand) !important; }
+  #topbar { margin-inline: calc(var(--rand) * -1); padding-inline: var(--rand); }
+  .tabs { margin-inline: calc(var(--rand) * -1); padding-inline: var(--rand); }
+  .gallery { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+  body .fpage .stats.stats2 { grid-template-columns: 1.5fr .7fr 1fr 1.3fr !important; }
+  body .fpage .stats2 .st-tech { grid-column: auto; }
+  body .fpage .stats2 .st-start { grid-column: 2 / -1; }
+  main :where(p:not(.inreiter), li, .rule, .tip) { max-width: 115ch; }
+  main :where(.tiles, .lp8, .shrun, .shrun5, .sbild, .rs, .lpath) > li { max-width: none; }
+}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
