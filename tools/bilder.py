@@ -9,6 +9,8 @@ Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.web
 Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: za_zau.webp.
 fraktion.webp ist der Hintergrund aller Fraktionsköpfe (wird in der Fraktionsfarbe eingefärbt).
 In klein/ liegen dieselben Motive als Vorschau (480 × 320) für die Kacheln der Startseite.
+symbol/ enthält die Spielsymbole (Technologiefarben, Handelswaren, Einheiten …); in HTML und JavaScript
+stehen sie als <i class="sy sy-<name>"></i> bereit.
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
 """
 import re, json, base64
@@ -16,7 +18,7 @@ from pathlib import Path
 
 ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3')
 NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
-HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen und Porträts © Fantasy Flight Games / Asmodee.</p>'
+HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen, Porträts und Spielsymbole © Fantasy Flight Games / Asmodee.</p>'
 HINWEIS_START = HINWEIS.replace('</p>', ' Stimmungsbilder mit KI erstellt.</p>')
 
 
@@ -129,3 +131,78 @@ def einbauen(seite, bilder, einzeldatei):
     kopf = '<style id="bilder">' + ''.join(css) + '</style><script>window.TI4BILDER=' + json.dumps(liste) + '</script>'
     seite = seite.replace('<div id="home"></div></section>', '<div id="home"></div>' + HINWEIS_START + '</section>', 1)
     return seite.replace('</head>', kopf + '</head>', 1)
+
+
+def symbole(root):
+    """{name: Bytes} für die Spielsymbole"""
+    return {p.stem: p.read_bytes() for p in sorted((Path(root) / 'bilder' / 'symbol').glob('*.webp'))}
+
+
+FARBE = {'Blau': 'tb', 'Grün': 'tg', 'Gelb': 'ty', 'Rot': 'tr'}
+SPALTE = {**FARBE, 'Blau · Antriebstechnik': 'tb', 'Grün · Biotechnik': 'tg', 'Gelb · Kybernetik': 'ty', 'Rot · Militärtechnik': 'tr',
+          'Kulturell': 'kult', 'Gefährlich': 'gefahr', 'Industriell': 'ind', 'Wilder Raum': 'raum',
+          'Stufe I · 1 Siegpunkt': 'st1', 'Stufe II · 2 Siegpunkte': 'st2'}
+ART = {'BLAU': 'tb', 'GRÜN': 'tg', 'GELB': 'ty', 'ROT': 'tr', 'KULTURELL': 'kult', 'GEFÄHRLICH': 'gefahr', 'INDUSTRIELL': 'ind', 'WILDER RAUM': 'raum'}
+PLANET = {'lp-hope': 'hope', 'lp-primor': 'primor', 'lp-mallice': 'mallice', 'lp-mirage': 'mirage', 'lp-mecatol': 'mecatol',
+          'lp-thunders': 'thunders', 'lp-styx': 'styx', 'lp-avernus': 'avernus'}
+KARTE = {n: f'sk{i}' for i, n in enumerate(('leadership', 'diplomacy', 'politics', 'construction', 'trade', 'warfare', 'technology', 'imperial'), 1)}
+EINHEIT = {'Jäger': 'jaeger', 'Infanterie': 'inf', 'Träger': 'traeger', 'Raumwerft': 'werft', 'Kreuzer': 'kreuzer', 'PVS': 'pvs', 'Zerstörer': 'zerstoerer',
+           'Schlachtschiff': 'schlacht', 'Kriegssonne': 'sonne', 'Mech': 'mech', 'Flaggschiff': 'flagg'}
+LEXIKON = {'Handelswaren und Massenprodukte': ('hw', 'mp'), 'Erkundung, Fragmente und Relikte': ('kult', 'gefahr', 'ind', 'relikt'),
+           'Expedition und Quantensprung': ('expedition',), 'Legendärer Planet': ('legend',), 'Mecatol Rex': ('mecatol',), 'PVS': ('pvs',),
+           'Raumwerft': ('werft',), 'Ressourcen und Einfluss': ('res', 'ein'), 'Siegpunkte': ('st1', 'st2'), 'Technologiefarben': ('tb', 'tg', 'ty', 'tr'),
+           'Wilder Raum': ('raum',), 'Zerbrochene Dimension': ('dimension',)}
+
+
+def sy(*namen, mehr=''):
+    return ''.join(f'<i class="sy sy-{n}{mehr}" aria-hidden="true"></i>' for n in namen)
+
+
+def symbole_einbauen(seite, bilder, einzeldatei):
+    """Setzt die Spielsymbole an Karten, Überschriften und Werte. Der Text bleibt immer vollständig stehen."""
+    if not bilder: return seite
+    css = ''.join(f'.sy-{n}{{background-image:url("{data_uri(b) if einzeldatei else f"bilder/symbol/{n}.webp"}")}}' for n, b in bilder.items())
+    for n in ('b', 'g', 'y', 'r'):  # unterstrichene Technologien im Text
+        css = css.replace(f'.sy-t{n}{{', f'.sy-t{n},.tt.tc-{n}::before{{', 1)
+    seite = seite.replace('</head>', f'<style id="symbole">{css}</style></head>', 1)
+
+    # Spaltenköpfe und Überschriften
+    seite = re.sub(r'(<div class="tch">|<h3 class="tcolh"[^>]*>)([^<]+)', lambda m: m[1] + (sy(SPALTE[m[2]]) if m[2] in SPALTE else '') + m[2], seite)
+
+    # Karten: Technologien, Erkundungskarten, Relikte
+    def karte(m):
+        art = 'relikt' if m[2] == 'rel' else ART.get(m[4].strip())
+        return m[1] + m[3] + m[4] + m[5] + (sy(art) if art else '')
+    seite = re.sub(r'(<div class="card[^>]*id="(tech|ex|rel)-[\w-]+"[^>]*>)(<div class="ftc-h"><div><span class="tag"[^>]*>)([^<·]+)([^<]*</span><h3[^>]*>)', karte, seite)
+
+    # Voraussetzungen: „2× Blau“ bekommt zwei blaue Symbole
+    mal = lambda t: re.sub(r'(\d)× (Blau|Grün|Gelb|Rot)', lambda m: f'<span class="syv">{sy(FARBE[m[2]]) * int(m[1])}{m[0]}</span>', t)
+    seite = re.sub(r'(<b>Voraussetzung:</b>)([^<]+)', lambda m: m[1] + mal(m[2]), seite)
+    seite = re.sub(r'(>[^<>]*?)\b(Blau|Grün|Gelb|Rot) ⇄ (Blau|Grün|Gelb|Rot)\b', lambda m: f'{m[1]}<span class="syv">{sy(FARBE[m[2]])}{m[2]} ⇄ {sy(FARBE[m[3]])}{m[3]}</span>', seite)
+
+    # Legendäre Planeten, Ressourcen und Einfluss
+    def planet(m):
+        bild = PLANET.get(m[2])
+        return m[1] + (sy(bild, mehr=' syp') if bild else '') + m[3] + sy('legend')
+    seite = re.sub(r'(<div class="card[^>]*id="(lp-[\w-]+)"[^>]*><div class="ftc-h"><div>)(<span class="tag"[^>]*>[^<]*</span><h3[^>]*>)', planet, seite)
+    wert = lambda art, z: f'<b class="syz sy-{art}">{z}</b>'
+    seite = re.sub(r'<b>(\d+)</b> Ress\. · <b>(\d+)</b> Einfl\.', lambda m: f'{wert("res", m[1])} Ress. · {wert("ein", m[2])} Einfl.', seite)
+    seite = re.sub(r'<td class="n">(\d+)</td><td class="n">(\d+)</td></tr>', lambda m: f'<td class="n">{wert("res", m[1])}</td><td class="n">{wert("ein", m[2])}</td></tr>', seite)
+
+    # Strategiekarten im Original
+    for k, b in KARTE.items():
+        seite = re.sub(rf'(<div class="card[^>]*id="sk-{k}"[^>]*><div class="ftc-h">.*?</div><span class="vd[^>]*>[^<]*</span></div>)',
+                       lambda m: m[1] + f'<button type="button" class="skb sy-{b}" aria-label="Originalkarte vergrößern" aria-expanded="false"></button>', seite, count=1, flags=re.S)
+
+    # Fraktionskopf: Massenprodukte und Startaufstellung
+    seite = re.sub(r'(<div class="stat"><small>)(Massenprodukte</small>)', lambda m: m[1] + sy('mp') + m[2], seite)
+
+    def einheit(m):
+        n = re.sub(r'^\d+ ', '', m[1]); n = EINHEIT.get(n) or EINHEIT.get((re.findall(r'\(([^)]+)\)', n) or [''])[0])
+        return '<span class="uchip">' + (sy(n) if n else '') + m[1]
+    seite = re.sub(r'<span class="uchip">([^<]+)', einheit, seite)
+    seite = re.sub(r'<dt>([^<]+)</dt>', lambda m: '<dt>' + (f'<span class="syl">{sy(*LEXIKON[m[1]])}</span>' if m[1] in LEXIKON else '') + m[1] + '</dt>', seite)
+
+    fehlt = set(re.findall(r'\bsy-(\w+)', re.sub(r'<style id="symbole">.*?</style>', '', seite))) - set(bilder)
+    if fehlt: raise SystemExit('FEHLER: bilder/symbol/ – es fehlen ' + ', '.join(sorted(fehlt)))
+    return seite

@@ -64,14 +64,16 @@ KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-colo
 SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
 BILDER, STIMMUNG, SCHAU = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT)
+SYMBOLE = BI.symbole(ROOT)
 WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False)
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)
+WEB = BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False)
 (SITE / 'index.html').write_text(WEB.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
 (SITE / 'app.js').write_text(APP, encoding='utf-8')
 shutil.copy(ROOT / 'vorlage' / 'design.css', SITE / 'design.css')
-(SITE / 'TI4_Strategie_Kompendium.html').write_text(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), encoding='utf-8')
+(SITE / 'TI4_Strategie_Kompendium.html').write_text(BI.symbole_einbauen(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), SYMBOLE, einzeldatei=True), encoding='utf-8')
 for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
-pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU]
+pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE]
 for p in pfade:
     (SITE / p).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / p, SITE / p)
 sw = (SITE / 'sw.js').read_text(encoding='utf-8')

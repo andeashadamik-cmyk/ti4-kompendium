@@ -437,7 +437,7 @@ function renderHomeLists(){var h='',K='';
   h+='</div></div><div class="tw"><div class="tt0" data-anz="'+n+'"><div class="tm"><div><small>'+(T.los?'Runde '+T.r:da().length<n?(da().length?da().length+' von '+n+' gewählt':'Plätze antippen'):'Alle sitzen')+'</small><b>'+(T.los?PH[T.p].n:da().length<n?'Wer sitzt wo?':'Bereit')+'</b></div></div>';
   T.s.forEach(function(x,i){var w=(90+i*360/n)*Math.PI/180,l=50+39*Math.cos(w),t=50+37*Math.sin(w),nb=i===1||i===n-1;
    h+='<button type="button" class="tps'+(x.f?'':' leer')+(i===platz?' an':'')+(i===0?' ich':nb?' nb':'')+'" data-i="'+i+'" style="left:'+l.toFixed(2)+'%;top:'+t.toFixed(2)+'%;--cc:'+(x.f?FI[x.f].c:'#8fa3d8')+'" aria-label="'+(i===0?'Dein Platz':'Platz '+(i+1))+(nb?', Nachbar':'')+': '+(x.f?esc(FI[x.f].name)+(T.los?', '+x.p+' Punkte':''):'frei')+'">'+
-    (x.f?pic(x.f,'tsb'):'<span class="tsb" aria-hidden="true">+</span>')+(x.f?badge(FI[x.f]):'')+(T.los&&x.f?'<span class="tsp">'+x.p+'</span>':'')+(T.sp===i?'<span class="tss" title="Sprecher">S</span>':'')+'<span class="tsn">'+(x.f?esc(kurz(x.f)):i===0?'Du':'Frei')+'</span>'+(i===0&&x.f?'<span class="tsd">Du</span>':'')+'</button>'});
+    (x.f?pic(x.f,'tsb'):'<span class="tsb" aria-hidden="true">+</span>')+(x.f?badge(FI[x.f]):'')+(T.los&&x.f?'<span class="tsp">'+x.p+'</span>':'')+(T.sp===i?'<span class="tss" title="Sprecher"><i class="sy sy-sprecher"></i></span>':'')+'<span class="tsn">'+(x.f?esc(kurz(x.f)):i===0?'Du':'Frei')+'</span>'+(i===0&&x.f?'<span class="tsd">Du</span>':'')+'</button>'});
   h+='</div><div class="tp'+(platz>-1?' auf':'')+'" id="tpick">'+wahl()+'</div></div>';
   h+='<div class="tbar">'+(T.los?'<a class="btn" href="#zdr">Zum Rundenbegleiter</a>':'<button type="button" class="btn tgo" data-t="los"'+(da().length<2?' disabled':'')+'>Partie starten</button>')+
    '<button type="button" class="btn" data-t="misch"'+(da().length<2?' disabled':'')+'>Plätze mischen</button><button type="button" class="btn" data-t="neu"'+(da().length?'':' disabled')+'>'+(sicher?'Wirklich alles löschen?':'Neue Partie')+'</button></div>'+
@@ -468,8 +468,8 @@ function renderHomeLists(){var h='',K='';
   h+='<div class="rp"><div class="rph"><b>Siegpunkte</b><div class="tz" role="group" aria-label="Ziel">'+[10,14].map(function(z){return '<button type="button" data-z="'+z+'" aria-pressed="'+(z===T.z)+'">bis '+z+'</button>'}).join('')+'</div></div>';
   if(S.length)h+='<p class="rpw">'+esc(S.map(function(x){return FI[x.f].name}).join(' und '))+(S.length>1?' haben ':' hat ')+T.z+' Punkte erreicht.</p>';
   h+=T.s.map(function(x,i){if(!x.f)return '';var f=FI[x.f];return '<div class="rpz'+(x.p===max&&max>0?' vorn':'')+'" style="--cc:'+f.c+'">'+badge(f)+'<span class="rpn"><b>'+esc(kurz(x.f))+(i===0?' <em>Du</em>':'')+'</b><i aria-hidden="true"><u style="width:'+Math.min(100,x.p/T.z*100)+'%"></u></i></span>'+
-   '<button type="button" class="rps" data-sp="'+i+'" aria-pressed="'+(T.sp===i)+'" title="Sprecher" aria-label="'+esc(kurz(x.f))+' ist Sprecher">S</button><button type="button" class="rpk" data-m="'+i+'" aria-label="'+esc(kurz(x.f))+': 1 Punkt abziehen"'+(x.p?'':' disabled')+'>−</button><output>'+x.p+'</output><button type="button" class="rpk" data-l="'+i+'" aria-label="'+esc(kurz(x.f))+': 1 Punkt dazu">+</button></div>'}).join('')+
-   '<p class="hint">S markiert den Sprecher.</p></div>';
+   '<button type="button" class="rps" data-sp="'+i+'" aria-pressed="'+(T.sp===i)+'" title="Sprecher" aria-label="'+esc(kurz(x.f))+' ist Sprecher"><i class="sy sy-sprecher"></i></button><button type="button" class="rpk" data-m="'+i+'" aria-label="'+esc(kurz(x.f))+': 1 Punkt abziehen"'+(x.p?'':' disabled')+'>−</button><output>'+x.p+'</output><button type="button" class="rpk" data-l="'+i+'" aria-label="'+esc(kurz(x.f))+': 1 Punkt dazu">+</button></div>'}).join('')+
+   '<p class="hint">Der rote Marker zeigt, wer Sprecher ist. Antippen, um ihn weiterzugeben.</p></div>';
   R.innerHTML='<div class="rg">'+h+'</div>'}
  function weiter(d){if(d>0){if(T.p===3||(T.p===2&&!T.m)){T.r++;T.p=0}else T.p++}else{if(T.p===0){T.r--;T.p=T.m?3:2}else T.p--}T.c=[]}
 
@@ -576,20 +576,23 @@ var GL=[
 ['Helden?','Held','Anführer, den du mit 3 erfüllten Aufträgen freischaltest. Er wirkt einmal im Spiel, dafür sehr stark.'],
 ['Aufwertung(?:en)?','Aufwertung','Technologie, die eine Einheit verbessert, z. B. Träger II.']
 ];
+/* Spielsymbole: im Text nur die kleinen, in der Erklärung auch Einheiten und Systeme */
+var SYT={Handelswaren:'hw',Massenprodukte:'mp',Relikt:'relikt','Wilder Raum':'raum'},SYE={PVS:'pvs',Raumwerft:'werft',Kriegssonne:'sonne','Mecatol Rex':'mecatol',Expedition:'expedition','Zerbrochene Dimension':'dimension','Wurmloch-Nexus':'mallice',Gravitationsstrudel:'riss',Asteroidenfeld:'asteroid'};
+function sym(n){return n?'<i class="sy sy-'+n+'" aria-hidden="true"></i>':''}
 var GLRE=new RegExp('(?<![\\p{L}\\d-])('+GL.map(function(g){return g[0]}).join('|')+')(?![\\p{L}\\d])','u');
 var GLONE=GL.map(function(g){return new RegExp('^(?:'+g[0]+')$','u')});
 var SKIP=/^(A|BUTTON|SELECT|OPTION|INPUT|TEXTAREA|H1|H2|SCRIPT|STYLE|TH|LABEL|SUMMARY)$/;
 function glossPage(root){var scope=root.classList.contains('fpage')?root.querySelector('.tabp.on'):root;if(!scope||scope.dataset.gl)return;scope.dataset.gl='1';
  var used={},walker=D.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-  var p=n.parentNode;while(p&&p!==scope){if(SKIP.test(p.nodeName)||(p.classList&&(p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('qs')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabnext')||p.classList.contains('chk'))))return NodeFilter.FILTER_REJECT;p=p.parentNode;}
+  var p=n.parentNode;while(p&&p!==scope){if(SKIP.test(p.nodeName)||(p.classList&&(p.classList.contains('syk')||p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('qs')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabnext')||p.classList.contains('chk'))))return NodeFilter.FILTER_REJECT;p=p.parentNode;}
   return GLRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){var txt=n.nodeValue,re=new RegExp(GLRE.source,'gu'),m,last=0,frag=null;
   while((m=re.exec(txt))){var gi=-1;for(var i=0;i<GLONE.length;i++){if(GLONE[i].test(m[1])){gi=i;break;}}if(gi<0||used[gi])continue;used[gi]=1;
    frag=frag||D.createDocumentFragment();frag.appendChild(D.createTextNode(txt.slice(last,m.index)));
-   var s=D.createElement('span');s.className='gl';s.tabIndex=0;s.dataset.g=gi;s.setAttribute('role','button');s.setAttribute('aria-label',m[1]+' – Erklärung anzeigen');s.textContent=m[1];frag.appendChild(s);last=m.index+m[1].length;}
+   var s=D.createElement('span');s.className='gl';s.tabIndex=0;s.dataset.g=gi;s.setAttribute('role','button');s.setAttribute('aria-label',m[1]+' – Erklärung anzeigen');s.innerHTML=sym(SYT[GL[gi][1]]);s.appendChild(D.createTextNode(m[1]));frag.appendChild(s);last=m.index+m[1].length;}
   if(frag){frag.appendChild(D.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n);}});}
-function showPop(el){var g=GL[+el.dataset.g];pop.classList.remove('ttp','qsp','tc-b','tc-g','tc-y','tc-r','tc-u','tc-x');pop.innerHTML='<b>'+esc(g[1])+'</b>'+esc(g[2]);pop.classList.add('on');
+function showPop(el){var g=GL[+el.dataset.g];pop.classList.remove('ttp','qsp','tc-b','tc-g','tc-y','tc-r','tc-u','tc-x');pop.innerHTML='<b>'+sym(SYT[g[1]]||SYE[g[1]])+esc(g[1])+'</b>'+esc(g[2]);pop.classList.add('on');
  var r=el.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24);pop.style.maxWidth=w+'px';
  var x=Math.max(12,Math.min(r.left,window.innerWidth-w-12)),y=r.bottom+8;pop.style.left=x+'px';pop.style.top=y+'px';
  var ph=pop.offsetHeight;if(y+ph>window.innerHeight-10)pop.style.top=Math.max(10,r.top-ph-8)+'px';pop._el=el;}
@@ -599,6 +602,9 @@ D.addEventListener('mouseover',function(e){var g=e.target.closest('.gl');if(g&&m
 D.addEventListener('mouseout',function(e){var g=e.target.closest('.gl');if(g&&matchMedia('(hover:hover)').matches&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.gl')===g))hidePop()});
 D.addEventListener('focusin',function(e){if(e.target.classList&&e.target.classList.contains('gl'))showPop(e.target)});
 window.addEventListener('scroll',function(){if(pop.classList.contains('on'))hidePop()},{passive:true});
+
+/* ---------- Originalkarten vergrößern ---------- */
+D.addEventListener('click',function(e){var b=e.target.closest('.skb');if(!b)return;e.stopPropagation();var g=b.classList.toggle('gross');b.setAttribute('aria-expanded',g);b.setAttribute('aria-label',g?'Originalkarte verkleinern':'Originalkarte vergrößern')});
 
 /* ---------- Tastatur ---------- */
 D.addEventListener('keydown',function(e){if(B.classList.contains('sucht'))return;var t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.nodeName);
@@ -630,7 +636,7 @@ function tcls(n){var d=TT[n]||[],f=String(d[0]||'').toLowerCase(),k=String(d[3]|
 var SK=/^(A|BUTTON|SELECT|OPTION|INPUT|TEXTAREA|H1|H2|H3|SCRIPT|STYLE|TH|LABEL|SUMMARY|SVG)$/i;
 function bad(p,root){while(p&&p!==root){if(SK.test(p.nodeName)||(p.classList&&(p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('qs')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabbtn'))))return true;p=p.parentNode}return false}
 window.ttPage=function(root){if(!root||root.dataset.tt)return;root.dataset.tt='1';
- var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){RE.lastIndex=0;return RE.test(n.nodeValue)&&!bad(n.parentNode,root)?1:3}}),L=[];
+ var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){RE.lastIndex=0;return RE.test(n.nodeValue)&&!n.parentNode.closest('.syk')&&!bad(n.parentNode,root)?1:3}}),L=[];
  while(w.nextNode())L.push(w.currentNode);
  L.forEach(function(n){var t=n.nodeValue,m,last=0,f=D.createDocumentFragment();RE.lastIndex=0;
   while((m=RE.exec(t))){f.appendChild(D.createTextNode(t.slice(last,m.index)));var s=D.createElement('span');s.className='tt '+tcls(m[1]);s.tabIndex=0;s.dataset.t=m[1];s.textContent=m[1];f.appendChild(s);last=m.index+m[1].length}
@@ -944,7 +950,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   st.reverse().forEach(function(b){var a=b[3]===undefined?1:b[3];base=base.map(function(v,i){return v*(1-a)+b[i]*a})});return base}
  function fix(){if(!B.classList.contains('light'))return;var p=D.querySelector('.page.on');if(p)fixEls(p.querySelectorAll('*'))}
  function fixEls(list){
-  [].forEach.call(list,function(el){if(el.dataset.lc)return;
+  [].forEach.call(list,function(el){if(el.dataset.lc||el.classList.contains('syz'))return;
    var own=[].some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()});if(!own||(!el.offsetParent&&!el.closest('#glpop')))return;
    var s=getComputedStyle(el);if(s.webkitBackgroundClip==='text'||s.backgroundClip==='text')return;
    var fg=rgb(s.color);if(!fg||(fg[3]!==undefined&&fg[3]<.5))return;fg=fg.slice(0,3);
