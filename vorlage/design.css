@@ -1122,13 +1122,13 @@ main .fpage .fhead.mitbild h1 { color: #fff; background: none; -webkit-text-fill
 .home-hero.band p { max-width: 520px; color: #dbe3fa; }
 .page .fhead.band { padding: 44px 28px; min-height: 210px; }
 main .home-hero.band h1 { background-image: linear-gradient(90deg, #fff 10%, #a8d8ff 65%, #c2a8ff 100%); }
-main .fhead.band h1 { color: #fff; }
+main .fhead.band h1 { color: #fff; max-width: 480px; text-shadow: 0 1px 10px #0a0f22; }
 .band .kick { color: #8fd6ff!important; }
 .home-hero.band .kick { max-width: 520px; line-height: 1.6; }
 .page .fhead.band .em { color: #e3d4ff!important; }
 @media (max-width: 640px) {
   .home-hero.band { padding: 120px 18px 20px; background: linear-gradient(180deg, #0a0f2200 0, #0a0f22d9 48%, #0a0f22f2 100%), var(--band) 78% top/auto 230px no-repeat, #0b1022; }
-  .page .fhead.band { padding: 88px 16px 16px; min-height: 0; background: linear-gradient(180deg, #0a0f2200 0, #0a0f22d9 62%, #0a0f22f2 100%), var(--band) 78% top/auto 170px no-repeat, #0b1022; }
+  .page .fhead.band { padding: 142px 16px 16px; min-height: 0; background: linear-gradient(180deg, #0a0f2200 95px, #0b1022 192px), var(--band) right top/auto 196px no-repeat, #0b1022; }
 }
 
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

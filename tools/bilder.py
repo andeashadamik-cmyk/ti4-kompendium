@@ -6,6 +6,7 @@ mögliche Helden auf einer Karte).
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
 Stimmungsbilder (KI-erzeugt mit Higgsfield) liegen in bilder/stimmung/: start.webp für die
 Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.webp = Agendakarten.
+Teilen sich Kapitel ein Bild, stehen beide Sprungmarken im Namen: zh_zg.webp.
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
 """
 import re, json, base64
@@ -14,6 +15,7 @@ from pathlib import Path
 ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3')
 NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
 HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen und Porträts © Fantasy Flight Games / Asmodee.</p>'
+HINWEIS_START = HINWEIS.replace('</p>', ' Stimmungsbilder mit KI erstellt.</p>')
 
 
 def breite(b):
@@ -41,11 +43,13 @@ def stimmung_einbauen(seite, bilder, einzeldatei):
     css = []
     for k, b in bilder.items():
         url = data_uri(b) if einzeldatei else f'bilder/stimmung/{k}.webp'
-        ziel = '.home-hero' if k == 'start' else f'#{k}'
-        css.append(f'{ziel}{{--band:url("{url}")}}')
-        if k != 'start':
-            if f'class="fhead" id="{k}"' not in seite: raise SystemExit(f'FEHLER: bilder/stimmung/{k}.webp passt zu keinem Kapitel')
-            seite = seite.replace(f'class="fhead" id="{k}"', f'class="fhead band" id="{k}"', 1)
+        if k == 'start':
+            css.append(f'.home-hero{{--band:url("{url}")}}'); continue
+        kapitel = k.split('_')
+        css.append(','.join(f'#{x}' for x in kapitel) + f'{{--band:url("{url}")}}')
+        for x in kapitel:
+            if f'class="fhead" id="{x}"' not in seite: raise SystemExit(f'FEHLER: bilder/stimmung/{k}.webp – Kapitel „{x}“ gibt es nicht')
+            seite = seite.replace(f'class="fhead" id="{x}"', f'class="fhead band" id="{x}"', 1)
     if not css: return seite
     kopf = '<style id="stimmung">' + ''.join(css) + '</style>' + ('<script>window.TI4START=1</script>' if 'start' in bilder else '')
     return seite.replace('</head>', kopf + '</head>', 1)
@@ -101,5 +105,5 @@ def einbauen(seite, bilder, einzeldatei):
     # JS erfährt, für welche Fraktionen es Bilder gibt
     liste = {f: list(a) for f, a in bilder.items()}
     kopf = '<style id="bilder">' + ''.join(css) + '</style><script>window.TI4BILDER=' + json.dumps(liste) + '</script>'
-    seite = seite.replace('<div id="home"></div></section>', '<div id="home"></div>' + HINWEIS + '</section>', 1)
+    seite = seite.replace('<div id="home"></div></section>', '<div id="home"></div>' + HINWEIS_START + '</section>', 1)
     return seite.replace('</head>', kopf + '</head>', 1)
