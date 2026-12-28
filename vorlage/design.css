@@ -1030,6 +1030,9 @@ body.light .lp8 .lpgo .ln { background: linear-gradient(135deg, #1766a8, #6a45d0
 @media (max-width:900px) { .gallery { grid-template-columns: 1fr 1fr } }
 @media (max-width:640px) {
   #topbar { justify-content: flex-end }
+  /* Spalten dürfen schmaler werden als ihr längstes Wort (breite Schriftarten) */
+  .g2, .cmp, .cmp .cc .grid, .cmp .cc .g2 { grid-template-columns: minmax(0, 1fr) }
+  .page { overflow-wrap: break-word }
   /* Breite Tabellen für sich seitlich scrollen statt die ganze Seite zu verbreitern */
   .page table:not(.hsys) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch }
 }
