@@ -462,7 +462,7 @@ function renderHomeLists(){var h='',K='';
   var h='<div class="rb"><ol class="rs" aria-label="Phasen">'+PH.map(function(x,i){var zu=i===3&&!T.m;return '<li class="'+(i===T.p?'an':i<T.p?'ok':'')+(zu?' zu':'')+'"><button type="button" data-p="'+i+'"'+(zu?' disabled title="Erst nach Mecatol Rex"':'')+(i===T.p?' aria-current="step"':'')+'>'+x.k+'</button></li>'}).join('')+'</ol>';
   h+='<div class="rm">'+(SB[T.p]?'<img src="'+SB[T.p]+'" alt="" width="1040" height="650">':'')+'<div class="rmt"><small>Runde '+T.r+'</small><b tabindex="-1">'+p.n+'</b><span>'+p.t+'</span></div></div>';
   h+='<ul class="rc">'+L.map(function(x,i){return '<li><label><input type="checkbox" data-c="'+i+'"'+(T.c.indexOf(i)>-1?' checked':'')+'><span>'+x+'</span></label></li>'}).join('')+'</ul>';
-  if(T.p===2)h+='<label class="tsw"><input type="checkbox" data-t="mec"'+(T.m?' checked':'')+'><span>Der Custodians-Marker ist weg: Agendaphase spielen</span></label>';
+  if(T.p===2)h+='<label class="tsw"><input type="checkbox" data-t="mec"'+(T.m?' checked':'')+'><span>Der Hütermarker ist weg: Agendaphase spielen</span></label>';
   var letzte=T.p===3||(T.p===2&&!T.m);
   h+='<div class="rw"><button type="button" class="btn" data-t="zur"'+(T.r===1&&T.p===0?' disabled':'')+'>← Zurück</button><button type="button" class="btn tgo" data-t="wei">'+(letzte?'Runde '+(T.r+1)+' beginnen':PH[T.p+1].n)+' →</button></div></div>';
   h+='<div class="rp"><div class="rph"><b>Siegpunkte</b><div class="tz" role="group" aria-label="Ziel">'+[10,14].map(function(z){return '<button type="button" data-z="'+z+'" aria-pressed="'+(z===T.z)+'">bis '+z+'</button>'}).join('')+'</div></div>';
@@ -556,7 +556,7 @@ var GL=[
 ['Raumwerften?','Raumwerft','Das Gebäude, in dem du Einheiten baust. Wie viel du bauen kannst, zeigt der Wert Produktion.'],
 ['Relikte?n?','Relikt','Mächtige Einzelkarte. Du bekommst sie z. B. aus 3 passenden Fragmenten oder von Planeten der Zerbrochenen Dimension.'],
 ['Fragmente?n?','Fragment','Bekommst du beim Erkunden. Drei passende Fragmente tauschst du gegen ein Relikt.'],
-['Wilde[nm]? Raum|Wilder Raum','Wilder Raum','Leere Systeme ohne Planeten mit einem Erkundungsmarker. Deine Schiffe dort können ihn erkunden.'],
+['Wilde[nm]? Raum|Wilder Raum','Wilder Raum','Leere Systeme ohne Planeten mit einem Erkundungsmarker. Zum Erkunden brauchst du die Technologie Dark Energy Tap oder eine Karte, die es erlaubt.'],
 ['Spezialisierung(?:en)?','Technologie-Spezialisierung','Farbiges Symbol auf manchen Planeten. Beim Erforschen ersetzt es eine Voraussetzung dieser Farbe.'],
 ['Abwartez[uü]ge?','Abwartezug','Eine billige Aktion statt zu passen – so siehst du erst, was die anderen tun.'],
 ['Startbereichs?','Startbereich','Die Systeme um dein Heimatsystem, die du in den ersten Runden normalerweise besetzt.'],
