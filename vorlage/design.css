@@ -742,7 +742,7 @@ body.easy .qcwrap { display: none }
 .uxc:focus-visible,.uxt:focus-visible,.uxhd:focus-visible,.uxmk:focus-visible { outline: 2px solid var(--c,var(--blue)); outline-offset: 2px }
 .uxhide { display: none!important }
 .uxhd { cursor: pointer }
-.card.uxkz > :not(.ftc-h):not(.fkh):not(.fkk) { display: none }
+.card.uxkz > :where(:not(.ftc-h, .fkh, .fkk)) { display: none }
 .card.uxkz { padding-bottom: 10px }
 .tdrop .card.uxkz > :not(.ftc-h) { display: revert }
 .uxprog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 14px; font-size: .82em; color: var(--mu) }
