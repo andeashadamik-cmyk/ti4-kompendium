@@ -1683,4 +1683,59 @@ body .fpage .tabp .card.ftc.tpc { background: linear-gradient(100deg, color-mix(
   .fpage .tabp[data-tab="ov"] > .sub[id$="-dp"], .fpage .tabp[data-tab="ov"] > .sub[id$="-dp"] + .hint, .fpage .tabp[data-tab="ov"] > .sub[id$="-dp"] + .hint + .card { grid-column: 2; }
 }
 
+/* --- Grundlagen-Kapitel: jede Abschnittsart mit fester Farbe und Symbol ------ */
+.ks-regel, .ks-regel + *, .ks-regel + .hint + * { --c: #5cb8ff; }
+.ks-regel::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14'/%3E%3C/svg%3E"); }
+.ks-blick, .ks-blick + *, .ks-blick + .hint + * { --c: #35d0c8; }
+.ks-blick::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'/%3E%3C/svg%3E"); }
+.ks-karten, .ks-karten + *, .ks-karten + .hint + * { --c: #b990ff; }
+.ks-karten::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h10v14H9zM9 7l-5 2 4 12 7-3'/%3E%3C/svg%3E"); }
+.ks-tipp, .ks-tipp + *, .ks-tipp + .hint + * { --c: #4fd08a; }
+.ks-tipp::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17h6M10 21h4M12 3a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11z'/%3E%3C/svg%3E"); }
+.ks-fehler, .ks-fehler + *, .ks-fehler + .hint + * { --c: #ff8a6b; }
+.ks-fehler::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4L2.5 20h19zM12 10v4M12 17v.01'/%3E%3C/svg%3E"); }
+.ks-ziel, .ks-ziel + *, .ks-ziel + .hint + * { --c: #ffc857; }
+.ks-ziel::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'/%3E%3C/svg%3E"); }
+.ks-plan, .ks-plan + *, .ks-plan + .hint + * { --c: #4fd08a; }
+.ks-plan::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17'/%3E%3C/svg%3E"); }
+.ks-marker, .ks-marker + *, .ks-marker + .hint + * { --c: #6f9bff; }
+.ks-marker::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9v6M9 12h6'/%3E%3C/svg%3E"); }
+.ks-rat, .ks-rat + *, .ks-rat + .hint + * { --c: #e08bff; }
+.ks-rat::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M6 8h12M6 8l-3 7h6zM18 8l-3 7h6zM8 20h8'/%3E%3C/svg%3E"); }
+.ks-handel, .ks-handel + *, .ks-handel + .hint + * { --c: #e8c43a; }
+.ks-handel::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14l-4-4M20 16H6l4 4'/%3E%3C/svg%3E"); }
+.ks-planet, .ks-planet + *, .ks-planet + .hint + * { --c: #ff9d5c; }
+.ks-planet::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Cpath d='M3 16c4 1 14-3 18-8'/%3E%3C/svg%3E"); }
+.ks-kampf, .ks-kampf + *, .ks-kampf + .hint + * { --c: #ff7a7a; }
+.ks-kampf::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4l12 12M20 4L8 16M14 18l4-4M6 14l4 4M18 18l2 2M4 20l2-2'/%3E%3C/svg%3E"); }
+.ks-blitz, .ks-blitz + *, .ks-blitz + .hint + * { --c: #b990ff; }
+.ks-blitz::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L5 14h6l-1 8 8-12h-6z'/%3E%3C/svg%3E"); }
+.sub.ks { display: flex; align-items: center; gap: 12px; margin: 46px 0 8px; padding: 0; border: 0; font-size: 1.4em; line-height: 1.25; }
+.sub.ks::before { content: ""; flex: none; width: 36px; height: 36px; border-radius: 10px; background-color: var(--c); background-position: center; background-size: 22px; background-repeat: no-repeat; }
+.sub.ks + .hint { margin: 0 0 14px !important; }
+@media (max-width: 640px) { .sub.ks { margin-top: 36px; font-size: 1.24em; } }
+.ks + .card, .ks + .hint + .card, .ks + :is(.grid, .g2) > .card, .ks + .hint + :is(.grid, .g2) > .card { --k: var(--c); background: linear-gradient(100deg, color-mix(in srgb, var(--k) 18%, var(--panel)), color-mix(in srgb, var(--k) 6%, var(--panel)) 70%); border: 1px solid color-mix(in srgb, var(--k) 34%, transparent); border-left: 5px solid var(--k); }
+:is(.ks + .card, .ks + .hint + .card, .ks + :is(.grid, .g2) > .card, .ks + .hint + :is(.grid, .g2) > .card) > h3 { font-size: 1.16em; color: color-mix(in srgb, var(--c) 45%, #fff); }
+body.light :is(.ks + .card, .ks + .hint + .card, .ks + :is(.grid, .g2) > .card, .ks + .hint + :is(.grid, .g2) > .card) > h3 { color: color-mix(in srgb, var(--c) 42%, #0b1020); }
+/* Häufige Fehler: jede Zeile mit Kreuz */
+.ks-fehler + .hint + .card > ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ks-fehler + .hint + .card > ul > li { position: relative; padding-left: 28px; max-width: none; }
+.ks-fehler + .hint + .card > ul > li::before { content: "✕"; position: absolute; left: 4px; top: 0; font-weight: 800; color: var(--c); }
+/* Für Einsteiger: leicht, mittel, schwer */
+#zc2 + .grid > .card:nth-child(1) { --k: var(--ok); }
+#zc2 + .grid > .card:nth-child(2) { --k: #e8b43a; }
+#zc2 + .grid > .card:nth-child(3) { --k: var(--bad); }
+/* Einzelkarten in ihrer Gruppenfarbe */
+.page:not(.fpage) .ftgrid > .card { --k: var(--tc, var(--c, var(--blue))); background: linear-gradient(100deg, color-mix(in srgb, var(--k) 18%, var(--panel)), color-mix(in srgb, var(--k) 6%, var(--panel)) 70%); border: 1px solid color-mix(in srgb, var(--k) 34%, transparent); border-left: 5px solid var(--k); }
+.page:not(.fpage) .ftgrid > .card h3 { font-size: 1.14em; color: color-mix(in srgb, var(--k) 40%, #fff); }
+body.light .page:not(.fpage) .ftgrid > .card h3 { color: color-mix(in srgb, var(--k) 40%, #0b1020); }
+.page:not(.fpage) .ftgrid > .card > .rule { font-style: normal; font-size: 1em; line-height: 1.5; opacity: 1; border-left: 0; padding-left: 0; background: none !important; }
+.page:not(.fpage) .ftgrid > .card > p > b:first-child { color: color-mix(in srgb, var(--k) 55%, var(--tx)); }
+.page:not(.fpage) h3.tcolh { font-size: 1.24em; }
+.lxl dt { color: color-mix(in srgb, var(--c, var(--blue)) 45%, var(--tx)); }
+.ks ~ :is(.grid, .g2) + :is(.hint, .card, .tip), .ks ~ .hint + .card.tebox, .ks ~ .card + .hint, .ks ~ .sbp + .hint { margin-top: 14px !important; }
+.lpc .ftc-h { flex-wrap: wrap; }
+.lpc .ftc-h > * { min-width: 0; }
+@media screen and (min-width: 1600px) { .ttree { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
