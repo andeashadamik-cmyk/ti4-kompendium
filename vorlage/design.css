@@ -2885,10 +2885,9 @@ body:not(.light) .fpage :is(.inreiter a, .spr a, h4[style*="--c"], .hsum td) { c
 }
 
 /* --- Spielplan: Stärke über die Runden --------------------------------------- */
-.splan { --hc: color-mix(in srgb, var(--c) 70%, #fff); margin: 22px 0 26px; }
+.splan { --hc: color-mix(in srgb, var(--c) 70%, #fff); margin: 14px 0 30px; }
 body.light .splan { --hc: color-mix(in srgb, var(--c) 48%, #000); }
-.splan .spl-h { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
-.splan .spl-h h3 { margin: 0; font-size: 20px; }
+.kurz .spl-z a { display: inline-block; padding: 6px 0; font-weight: 700; }
 .spl-k { position: relative; padding-left: 62px; }
 .spl-y { position: absolute; left: 0; top: 0; height: 170px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; color: var(--mu); }
 .spl-y i { font-style: normal; }
@@ -2923,5 +2922,6 @@ body.light :is(.spl-f b.sw, .spl-l .sw i) { background: #b3263c; color: #fff; }
   .spl-l li > i { position: absolute; left: 0; float: none; margin: 4px 0 0; }
   .spl-r { font-size: 12px; }
 }
+@media (min-width: 641px) { .fpage .tabp .sub[id] { scroll-margin-top: calc(var(--tbh) + 72px); } }
 
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

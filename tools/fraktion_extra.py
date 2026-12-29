@@ -91,7 +91,7 @@ def spielplan(f, d):
         liste += (f'<li{k}><i aria-hidden="true">{z}</i><small>{esc(x["wann"])}</small><h4>{esc(x["name"])}</h4>'
                   f'<p>{esc(x["was"])}</p><p class="spl-t"><b>{"Jetzt" if stark else "So kommst du durch"}:</b> {esc(x["tun"])}</p></li>')
     q = ', '.join(f'<a href="{html.escape(u)}">{esc(n)}</a>' for n, u in d['quellen'])
-    return (f'<div class="splan"><div class="spl-h"><h3>Wann du stark bist</h3>{mark}</div>'
+    return (f'<div class="sub" id="{f}-sp">Spielplan: wann du stark bist{mark}</div><div class="splan">'
             f'<div class="spl-k" aria-hidden="true"><span class="spl-y"><i>stark</i><i>schwach</i></span><div class="spl-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fl" d="{w}L100 100L0 100Z"/><path class="li" d="{w}"/></svg>{knopf}</div>'
             f'<div class="spl-r">{"".join(f"<span>Runde {i}</span>" for i in range(1, 5))}<span>Runde 5+</span></div></div>'
             f'<ol class="spl-l" style="--n:{len(P)}">{liste}</ol><p class="hint">Quelle: {q}. Mit den Kartentexten abgeglichen. Der Verlauf der Kurve ist geschätzt.</p></div>')
@@ -99,8 +99,10 @@ def spielplan(f, d):
 
 def seite(t, f, d, pa, sp=None):
     if sp:
-        t, n = re.subn(r'(<h3 class="nurvor">Kurz erklärt für Einsteiger</h3><p>).*?</p></div>', lambda m: m[1] + esc(sp['idee']) + '</p></div>' + spielplan(f, sp), t, count=1, flags=re.S)
+        t, n = re.subn(r'(<h3 class="nurvor">Kurz erklärt für Einsteiger</h3><p>).*?</p></div>', lambda m: f'{m[1]}{esc(sp["idee"])}</p><p class="spl-z"><a href="#{f}-sp">Zum Spielplan: wann du stark bist</a></p></div>', t, count=1, flags=re.S)
         if n != 1: raise SystemExit(f'FEHLER: fraktion_extra – {f}: Kurztext nicht gefunden')
+        t = ersetze(t, f'<div class="sub" id="{f}-r1">', spielplan(f, sp) + f'<div class="sub" id="{f}-r1">', f)
+        t = ersetze(t, f'<a href="#{f}-r1">Die erste Runde</a>', f'<a href="#{f}-sp">Spielplan</a> <a href="#{f}-r1">Die erste Runde</a>', f)
     # Kopf: der Hinweis auf die Namensquelle wandert in den Quellencheck
     m = re.search(r' <span class="hint">DE-Name lt\. deutschem TI-Wiki</span>', t)
     if m:
