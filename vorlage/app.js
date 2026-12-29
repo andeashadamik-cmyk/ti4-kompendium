@@ -132,7 +132,7 @@ function kicks(f,z){var k=(f.sec.querySelector('.fhead .kick').dataset.raw||f.se
 function render(){var a=byId(cA.value),b=byId(cB.value);if(!a||!b){cOut.innerHTML='<p class="hint">Wähle zwei Fraktionen.</p>';return;}
  try{localStorage.setItem(CKEY,JSON.stringify({a:a.id,b:b.id}))}catch(e){}
  var g=document.createElement('div');g.className='cmp';
- [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> ';var hn=document.createElement('div');hn.innerHTML='<b>'+esc(f.name)+'</b><small></small>';h.appendChild(hn);kicks(f,hn.lastChild);g.appendChild(h);});
+ [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> <span class="cp bi-'+f.id+'-held" aria-hidden="true"></span>';var hn=document.createElement('div');hn.innerHTML='<b>'+esc(f.name)+'</b><small></small>';h.appendChild(hn);kicks(f,hn.lastChild);g.appendChild(h);});
  var ra=rates(a),rb=rates(b),keys=Object.keys(ra);
  var t=document.createElement('div');t.className='crow cbw';t.innerHTML='Bewertung im Vergleich<small>◆ Einschätzung</small>';g.appendChild(t);
  var bx=document.createElement('div');bx.className='card';bx.style.gridColumn='1/-1';
@@ -314,7 +314,11 @@ var WZ=[
  ['#zcmp','<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>','Vergleichen','Zwei Fraktionen nebeneinander','Vergleich'],
  ['#zhl','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>','Grundlagen lernen','Der Lernpfad in 15 Schritten – unten','Lernen']];
 function wzIc(x){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>'}
-home.innerHTML='<div class="gx"><div class="gx-l"><div class="gx-k"><h1>Wähle dein Volk</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft.</p><div class="gx-w"><a href="#zcb">Meine Fraktion finden</a><a href="#zhl">Spiel lernen</a></div></div><div class="gx-d"></div></div><div class="gx-m" role="group" aria-label="Galaxiekarte mit allen Fraktionen"></div></div>'+
+home.innerHTML='<div class="gx"><div class="gx-l"><div class="gx-k"><h1>Wähle dein Volk</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft.</p><div class="gx-w"><a href="#zcb">Meine Fraktion finden</a><a href="#zhl">Spiel lernen</a></div></div><div class="gx-f" role="group" aria-label="Galaxiekarte filtern">'+
+ [['Niedrig','Leicht'],['Mittel','Mittel'],['Hoch','Schwer']].map(function(x){return '<button type="button" data-d="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'}).join('')+
+ '<select data-g="str" aria-label="Stark in"><option value="">Stark in …</option>'+['Mobilität','Kampfkraft','Wirtschaft','Diplomatie','Expansion','Verteidigung','Spielende','Fehlertoleranz'].map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('')+'</select>'+
+ '<select data-g="o" aria-label="Erweiterung"><option value="">Erweiterung …</option><option value="base">Grundspiel</option><option value="pok">Prophezeiung der Könige</option><option value="te">Thunder\'s Edge</option></select>'+
+ '<p aria-live="polite"><span></span> <button type="button" data-x="1" hidden>Zurücksetzen</button></p></div><div class="gx-d"></div></div><div class="gx-m" role="group" aria-label="Galaxiekarte mit allen Fraktionen"></div></div>'+
  '<div id="hLists"></div>'+
  '<div class="wege"><div id="lernpfad"><h2>Neu bei Twilight Imperium?</h2><p id="lpInfo">15 kurze Schritte, danach deine Fraktion.</p><ol class="lw"><li><a href="#zhl"><i>1</i>Begriffe</a></li><li><a href="#za"><i>2</i>Strategie</a></li><li><a href="#zsk"><i>3</i>Strategiekarten</a></li><li><a href="#zau"><i>4</i>Aufträge</a></li><li><a href="#ztb"><i>5</i>Technologien</a></li><li><a href="#zak"><i>6</i>Aktionskarten</a></li><li><a href="#zag"><i>7</i>Agenden</a></li><li><a href="#zc"><i>8</i>Fraktion wählen</a></li><li><a href="#zb"><i>9</i>Expedition</a></li><li><a href="#zge"><i>10</i>Ereignisse</a></li><li><a href="#zex"><i>11</i>Erkundung</a></li><li><a href="#zrel"><i>12</i>Relikte</a></li><li><a href="#zlp"><i>13</i>Legendäre Planeten</a></li><li><a href="#zd"><i>14</i>Tisch &amp; Gegner</a></li><li><a href="#zcmp"><i>15</i>Vergleichen</a></li></ol><a class="lpnext" id="lpNext" href="#zhl">Los geht’s</a></div>'+
  '<div><h2>Heute wird gespielt?</h2><p>Das brauchst du am Tisch.</p><ul class="wl">'+[2,3,4,1].map(function(i){var w=WZ[i];return '<li><a href="'+w[0]+'">'+wzIc(w[1])+'<b>'+w[2]+'</b><span>'+w[3]+'</span></a></li>'}).join('')+'</ul></div></div>'+
@@ -337,16 +341,26 @@ function renderGal(){var q=norm(G.q.trim());
  var L=F.filter(function(f){return(!G.o||oKey(f.origin)===G.o)&&(!G.d||f.diff===G.d)&&(!G.f||isFav(f.id))&&(!q||norm(f.name+' '+f.tags.join(' ')+' '+f.quote+' '+f.origin).indexOf(q)>-1)&&(!G.str||(f.rt[G.str]||0)>=G.min)});
  var DO={Niedrig:0,Mittel:1,Hoch:2},nm=function(f){return f.name.replace(/^(Das|Die|Der) /,'')};
  L.sort(function(a,b){var d=0;if(G.sort==='_avg')d=b.avg-a.avg;else if(G.sort==='_diff')d=(DO[a.diff]||0)-(DO[b.diff]||0);else if(G.sort)d=(b.rt[G.sort]||0)-(a.rt[G.sort]||0);return d||nm(a).localeCompare(nm(b),'de')});
+ zeigFilter(L);
  D.getElementById('gal').innerHTML=L.length?L.map(card).join(''):'<div class="gempty">Keine Fraktion passt zu diesen Filtern. <button type="button" class="chip" id="gReset">Filter zurücksetzen</button></div>';
  var nf=[G.o,G.d,G.f,G.sort,G.str].filter(Boolean).length;D.querySelector('#gMore span').textContent=nf?' ('+nf+' aktiv)':'';
  D.getElementById('gCount').textContent=(L.length===F.length?'30 Fraktionen':L.length+' von 30')+(G.sort?' · sortiert nach '+(G.sort==='_avg'?'Gesamtwert':G.sort==='_diff'?'Schwierigkeit':G.sort):'');}
+/* Ein Filter für beides: Galaxiekarte und Liste zeigen immer denselben Stand */
+function zeigFilter(L){[].forEach.call(home.querySelectorAll('.fgroup'),function(g){var k=g.dataset.k;[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',(k==='f'?!!G.f:b.dataset.v===G[k])?'true':'false')})});
+ D.getElementById('gStr').value=G.str;D.getElementById('gMin').value=String(G.min);D.getElementById('gMin').disabled=!G.str;
+ var X=home.querySelector('.gx-f');[].forEach.call(X.querySelectorAll('[data-d]'),function(b){b.setAttribute('aria-pressed',b.dataset.d===G.d?'true':'false')});[].forEach.call(X.querySelectorAll('select'),function(s){s.value=G[s.dataset.g]});
+ var an=!!(G.d||G.o||G.str||G.f||G.q.trim());X.querySelector('p span').textContent=!an?'':L.length===1?'1 Volk passt':(L.length||'Kein')+(L.length?' Völker passen':' Volk passt');X.querySelector('[data-x]').hidden=!an;
+ if(window.TI4GALAXIE)TI4GALAXIE(an?L.map(function(f){return f.id}):null)}
+function filterLeer(){G={q:'',o:'',d:'',f:'',sort:G.sort,str:'',min:7};D.getElementById('gQ').value='';renderGal()}
+home.querySelector('.gx-f').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.x){filterLeer();home.querySelector('.gx-f button').focus({preventScroll:true});return}G.d=G.d===b.dataset.d?'':b.dataset.d;renderGal()});
+home.querySelector('.gx-f').addEventListener('change',function(e){G[e.target.dataset.g]=e.target.value;renderGal()});
 home.addEventListener('click',function(e){
  var s=e.target.closest('.gstar');if(s){e.preventDefault();e.stopPropagation();toggleFav(s.dataset.id);if(G.f)renderGal();return;}
  var fb=e.target.closest('.fgroup button');if(fb){var g=fb.parentNode,k=g.dataset.k;
   if(k==='f'){G.f=G.f?'':'1';fb.setAttribute('aria-pressed',G.f?'true':'false');}
   else{G[k]=fb.dataset.v;[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b===fb?'true':'false')});}
   renderGal();return;}
- if(e.target.id==='gReset'){G={q:'',o:'',d:'',f:'',sort:G.sort,str:'',min:7};D.getElementById('gQ').value='';D.getElementById('gStr').value='';D.getElementById('gMin').value='7';[].forEach.call(home.querySelectorAll('.fgroup'),function(g){[].forEach.call(g.children,function(b,i){b.setAttribute('aria-pressed',(i===0&&g.dataset.k!=='f')?'true':'false')})});renderGal();return;}
+ if(e.target.id==='gReset'){filterLeer();return;}
  var t=e.target.closest('a[data-scroll]');if(t){e.preventDefault();D.getElementById('galerie').scrollIntoView({behavior:'smooth'});setTimeout(function(){D.getElementById('gQ').focus({preventScroll:true})},400);}
 });
 D.getElementById('gMore').addEventListener('click',function(){var o=home.classList.toggle('fauf');this.setAttribute('aria-expanded',o?'true':'false')});
@@ -445,13 +459,15 @@ function renderHomeLists(){var h='',K='';
   I.className='gx-d'+(f&&hatBild(f.id,'held')?'':' ohne');I.style.setProperty('--cc',f?f.c:w?'#8290bb':'#ffd166');
   I.innerHTML=f?(hatBild(f.id,'held')?'<div class="p bi-'+f.id+'-held" aria-hidden="true"></div>':'')+'<h2>'+esc(f.name)+'</h2><p class="s">'+esc(/CODEX/i.test(f.origin)?'Codex':ONAME[oKey(f.origin)])+', '+esc((DIFFN[f.diff]||f.diff).toLowerCase())+'</p><p>'+esc(f.quote)+'</p><a href="#'+f.id+'">Fraktion öffnen</a>':
    w?'<h2>'+w[2]+'</h2><p>'+w[3]+'</p><a href="'+w[0]+'"'+(x.dataset.scroll?' data-scroll="1"':'')+'>Öffnen</a>':'<h2>Mecatol Rex entscheidet</h2><p>Klicke auf die Mitte, und der Zufall wählt ein Volk für dich.</p>'}
+ window.TI4GALAXIE=function(ids){[].forEach.call(M.querySelectorAll('.hx'),function(x){x.classList.toggle('aus',!!ids&&(!x.dataset.id?!x.dataset.m:ids.indexOf(x.dataset.id)<0))});
+  var a=M.querySelector('.an');if(ids&&ids.length&&(!a||a.classList.contains('aus')))zeig(M.querySelector('[data-id="'+ids[0]+'"]'))};
  var vor=null;
  M.addEventListener('pointerdown',function(){vor=M.querySelector('.an')});
  M.addEventListener('mouseover',function(e){var x=e.target.closest('.hx');if(x&&!matchMedia('(hover: none)').matches)zeig(x)});
  M.addEventListener('focusin',function(e){var x=e.target.closest('.hx');if(x&&x.matches(':focus-visible'))zeig(x)});
  /* Am Handy zeigt das erste Antippen die Kurzinfo, das zweite öffnet */
  M.addEventListener('click',function(e){var x=e.target.closest('.hx');if(!x)return;
-  if(x.dataset.m){var L=M.querySelectorAll('[data-id]:not(.an)');zeig(L[Math.floor(Math.random()*L.length)]);return}
+  if(x.dataset.m){var L=M.querySelectorAll('[data-id]:not(.an):not(.aus)');if(L.length)zeig(L[Math.floor(Math.random()*L.length)]);return}
   if(e.detail&&matchMedia('(hover: none)').matches&&vor!==x){e.preventDefault();e.stopPropagation();zeig(x)}});
  zeig(M.querySelector('[data-id="'+((P.recent&&FI[P.recent[0]])?P.recent[0]:'sol')+'"]')||M.querySelector('[data-id]'))})();
 
@@ -651,7 +667,7 @@ var GLONE=GL.map(function(g){return new RegExp('^(?:'+g[0]+')$','u')});
 var SKIP=/^(A|BUTTON|SELECT|OPTION|INPUT|TEXTAREA|H1|H2|SCRIPT|STYLE|TH|LABEL|SUMMARY)$/;
 function glossPage(root){var scope=root.classList.contains('fpage')?root.querySelector('.tabp.on'):root;if(!scope||scope.dataset.gl)return;scope.dataset.gl='1';
  var used={},walker=D.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-  var p=n.parentNode;while(p&&p!==scope){if(SKIP.test(p.nodeName)||(p.classList&&(p.classList.contains('syk')||p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('qs')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabnext')||p.classList.contains('chk'))))return NodeFilter.FILTER_REJECT;p=p.parentNode;}
+  var p=n.parentNode;while(p&&p!==scope){if(SKIP.test(p.nodeName)||(p.classList&&(p.classList.contains('syk')||p.classList.contains('abl')||p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('qs')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabnext')||p.classList.contains('chk'))))return NodeFilter.FILTER_REJECT;p=p.parentNode;}
   return GLRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(n){var txt=n.nodeValue,re=new RegExp(GLRE.source,'gu'),m,last=0,frag=null;
@@ -703,7 +719,7 @@ function tcls(n){var d=TT[n]||[],f=String(d[0]||'').toLowerCase(),k=String(d[3]|
 var SK=/^(A|BUTTON|SELECT|OPTION|INPUT|TEXTAREA|H1|H2|H3|SCRIPT|STYLE|TH|LABEL|SUMMARY|SVG)$/i;
 function bad(p,root){while(p&&p!==root){if(SK.test(p.nodeName)||(p.classList&&(p.classList.contains('sub')||p.classList.contains('mk')||p.classList.contains('gl')||p.classList.contains('tt')||p.classList.contains('qs')||p.classList.contains('kick')||p.classList.contains('tag')||p.classList.contains('tabbtn'))))return true;p=p.parentNode}return false}
 window.ttPage=function(root){if(!root||root.dataset.tt)return;root.dataset.tt='1';
- var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){RE.lastIndex=0;return RE.test(n.nodeValue)&&!n.parentNode.closest('.syk')&&!bad(n.parentNode,root)?1:3}}),L=[];
+ var w=D.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){RE.lastIndex=0;return RE.test(n.nodeValue)&&!n.parentNode.closest('.syk,.abl')&&!bad(n.parentNode,root)?1:3}}),L=[];
  while(w.nextNode())L.push(w.currentNode);
  L.forEach(function(n){var t=n.nodeValue,m,last=0,f=D.createDocumentFragment();RE.lastIndex=0;
   while((m=RE.exec(t))){f.appendChild(D.createTextNode(t.slice(last,m.index)));var s=D.createElement('span');s.className='tt '+tcls(m[1]);s.tabIndex=0;s.dataset.t=m[1];s.textContent=m[1];f.appendChild(s);last=m.index+m[1].length}
@@ -881,7 +897,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   if(n){var b=D.createElement('div');b.className='uxbar fkbar';b.setAttribute('role','group');b.setAttribute('aria-label','Ansicht der Karten');b.innerHTML='<span class="fkt">Antippen zeigt mehr</span><div class="uxg uxr"><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
    b.addEventListener('click',function(e){var x=e.target.closest('.uxt');if(x)setAnsicht(x.dataset.a==='zu')});
    var i=t.querySelector(':scope > .inreiter');if(i)i.appendChild(b);else t.insertBefore(b,t.firstChild)}})}
- function bar(pg){var tree=pg.querySelector('.ttree');if(!tree||pg.querySelector('.uxbar'))return;
+ function bar(pg){if(!pg.querySelector('.ttree,.card[data-th]')||pg.querySelector('.uxbar'))return;
   var cards=[].slice.call(pg.querySelectorAll('.ftgrid > .card[id]'));if(cards.length<4)return;
   var vds=[],eds=[];cards.forEach(function(c){c._vd=vdOf(c);c._ed=edOf(c);if(c._vd&&vds.indexOf(c._vd)<0)vds.push(c._vd);if(c._ed&&eds.indexOf(c._ed)<0)eds.push(c._ed)});
   var RK=['Komplexität 1','Komplexität 2','Komplexität 3','Sehr gefragt','Sehr stark','Stark','Lohnt sich','Leicht','Mittel','Schwer','Große Wirkung','Gut','Situativ','Mittlere Wirkung','Ordentlich','Kleine Wirkung','Riskant','Eher nicht','Fraktionsplanet'];vds.sort(function(a,b){var i=RK.indexOf(a),j=RK.indexOf(b);return (i<0?99:i)-(j<0?99:j)});eds.sort(function(a,b){var o=ED.map(function(e){return e[1]});return o.indexOf(a)-o.indexOf(b)});
@@ -889,19 +905,22 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   var b=D.createElement('div');b.className='uxbar';b.setAttribute('role','group');b.setAttribute('aria-label','Karten filtern');
   function grp(lbl,key,vals){if(vals.length<2)return '';return '<div class="uxg"><span class="uxl">'+lbl+'</span><button type="button" class="uxc on" data-k="'+key+'" data-v="" aria-pressed="true">Alle</button>'+
    vals.map(function(v){return '<button type="button" class="uxc" data-k="'+key+'" data-v="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>'}).join('')+'</div>'}
-  b.innerHTML='<button type="button" class="uxf" aria-expanded="false">Filter<span></span></button>'+grp('Bewertung','vd',vds)+grp('Erweiterung','ed',eds)+
-   '<div class="uxg uxr"><span class="uxn" aria-live="polite"></span><span class="uxl">Ansicht</span><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
+  var ths=[];cards.forEach(function(c){var t=c.dataset.th;if(t&&ths.indexOf(t)<0)ths.push(t)});if(ths.length)pg.classList.add('liste');
+  b.innerHTML='<input type="search" class="uxs" placeholder="Karte suchen" aria-label="Karte suchen">'+grp('Art','th',ths).replace('uxg','uxg uxa')+'<button type="button" class="uxf" aria-expanded="false">Filter<span></span></button>'+grp('Bewertung','vd',vds)+grp('Erweiterung','ed',eds)+
+   '<div class="uxg uxr"><span class="uxn" aria-live="polite"></span><span class="uxl">Ansicht</span><button type="button" class="uxc uxt" data-a="zu">'+(ths.length?'Liste':'Kurz')+'</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
   var first=cards[0].closest('.ftgrid'),anchor=first.previousElementSibling&&first.previousElementSibling.classList.contains('tcolh')?first.previousElementSibling:first;
   var top=anchor;var sub=null,p=anchor.previousElementSibling;while(p&&!sub){if(p.classList.contains('sub'))sub=p;p=p.previousElementSibling}
   if(sub){var after=sub.nextElementSibling;while(after&&after.classList&&after.classList.contains('hinfo'))after=after.nextElementSibling;top=after||anchor}
   top.parentNode.insertBefore(b,top);
-  var F={vd:'',ed:''};
-  function apply(){var n=0;cards.forEach(function(c){var ok=(!F.vd||c._vd===F.vd)&&(!F.ed||c._ed===F.ed);c.classList.toggle('uxhide',!ok);if(ok)n++;
+  var F={vd:'',ed:'',th:''},su=b.querySelector('.uxs'),leer=D.createElement('p');leer.className='uxleer';leer.hidden=true;leer.textContent='Keine Karte passt. Suche kürzen oder Filter auf „Alle“ stellen.';b.parentNode.insertBefore(leer,b.nextSibling);
+  function glatt(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'")}
+  function apply(){var n=0,q=glatt(su.value.trim());cards.forEach(function(c){if(q&&!c._tx)c._tx=glatt(c.textContent);var ok=(!F.vd||c._vd===F.vd)&&(!F.ed||c._ed===F.ed)&&(!F.th||c.dataset.th===F.th)&&(!q||c._tx.indexOf(q)>-1);c.classList.toggle('uxhide',!ok);if(ok)n++;
     var nd=pg.querySelector('.ttree a.tnode[href="#'+c.id+'"]');if(nd)nd.classList.toggle('uxdim',!ok)});
    [].forEach.call(pg.querySelectorAll('.ftgrid'),function(g){var any=g.querySelector('.card[id]:not(.uxhide)');g.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'));
     var h=g.previousElementSibling;if(h&&h.classList.contains('tcolh'))h.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'))});
-   var nf=(F.vd?1:0)+(F.ed?1:0);b.querySelector('.uxf span').textContent=nf?' ('+nf+')':'';b.querySelector('.uxf').classList.toggle('an',!!nf);
-   b.querySelector('.uxn').textContent=nf?n+' von '+cards.length+' Karten':cards.length+' Karten'}
+   var nf=(F.vd?1:0)+(F.ed?1:0);leer.hidden=n>0;b.querySelector('.uxf span').textContent=nf?' ('+nf+')':'';b.querySelector('.uxf').classList.toggle('an',!!nf);
+   b.querySelector('.uxn').textContent=nf||F.th||q?n+' von '+cards.length+' Karten':cards.length+' Karten'}
+  su.addEventListener('input',apply);
   b.addEventListener('click',function(e){var f=e.target.closest('.uxf');if(f){var o=b.classList.toggle('auf');f.setAttribute('aria-expanded',o?'true':'false');return}
    var c=e.target.closest('.uxc:not(.uxt)');if(c){F[c.dataset.k]=c.dataset.v;[].forEach.call(b.querySelectorAll('.uxc[data-k="'+c.dataset.k+'"]'),function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});apply();return}
    var t=e.target.closest('.uxt');if(!t)return;var zu=t.dataset.a==='zu';setAnsicht(zu)});
