@@ -2879,4 +2879,9 @@ body:not(.light) .fpage :is(.inreiter a, .spr a, h4[style*="--c"], .hsum td) { c
 }
 #hLists:not(:empty) { margin-bottom: 30px; }
 
+/* Reiterleiste der Fraktionen am Handy: bündig am unteren Rand, mit Platz für den Strich auf dem iPhone */
+@media(max-width:640px) {
+  main .fpage.on .tabs { margin: 0 !important; padding: 4px 6px env(safe-area-inset-bottom) !important; border-bottom: 0 !important; }
+}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
