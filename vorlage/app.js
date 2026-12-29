@@ -401,7 +401,7 @@ function renderHomeLists(){var h='',K='';
  KS.forEach(function(k){var v=F.map(function(f){return f.rt[k]||0}),m=v.reduce(function(a,b){return a+b},0)/v.length,sd=Math.sqrt(v.reduce(function(a,b){return a+(b-m)*(b-m)},0)/v.length)||1;M[k]=[m,sd]});
  function z(f,k){return ((f.rt[k]||0)-M[k][0])/M[k][1]}
  function zahl(v){return String(v).replace('.',',')}
- var STREIT=['hacan','jolnar','arborec'];
+ var STREIT=['hacan','jolnar'];
  /* Neigung aus den Spielstil-Etiketten der Fraktion */
  var TAG={kampf:/kampf|kriegssonnen|schlacht|opferschiff|zerstörer|befreiung|invasion/i,handel:/handel|wirtschaft|diplomatie|piraterie/i,tech:/techno/i,raum:/mobil|expansion|erkundung|träger|wegekontrolle/i,politik:/abstimm|politik|diplomatie|intrigen|mecatol/i,trick:/hinterhalt|piraterie|aktionskarten|überraschung|initiative|wurml|intrigen|raub|indoktrination|agenten/i};
  function etikett(a,f){return f.tags.filter(function(t){return TAG[a].test(t)})[0]}
