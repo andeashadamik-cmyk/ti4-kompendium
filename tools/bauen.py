@@ -61,12 +61,16 @@ print(f'Prüfung: {len(FIDS)} Fraktionen, {len(ids)} IDs, {len(links)} Sprungmar
 if SITE.exists(): shutil.rmtree(SITE)
 (SITE / 'daten').mkdir(parents=True)
 KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1428">'
-        '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">'
+        '<link rel="icon" sizes="48x48" href="symbol-48.png"><link rel="icon" sizes="192x192" href="symbol-192.png"><link rel="apple-touch-icon" href="symbol-apple-180.png">'
         '<meta name="apple-mobile-web-app-capable" content="yes">')
 SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
 BILDER, STIMMUNG, SCHAU = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT)
 SYMBOLE = BI.symbole(ROOT)
+# App-Symbol oben links: klein genug, um es in beide Fassungen direkt einzubetten
+LOGO = '<img class="logo" src="data:image/webp;base64,%s" width="48" height="48" alt="">' % base64.b64encode((ROOT / 'bilder' / 'app-symbol.webp').read_bytes()).decode()
+assert '<!--@logo-->' in S and '<!--@logo-->' in WEB
+S, WEB = S.replace('<!--@logo-->', LOGO), WEB.replace('<!--@logo-->', LOGO)
 S, WEB = technik.einbauen(S, ROOT), technik.einbauen(WEB, ROOT)  # Daten für den Technologieplaner
 WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False, film=BI.filme(ROOT))
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)

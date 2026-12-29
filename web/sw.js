@@ -1,6 +1,6 @@
 // Offline-Unterstützung: erst Netz (damit Updates ankommen), sonst Zwischenspeicher
-const CACHE = 'ti4-kompendium-v3';
-const START = ['./', './index.html', './design.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'/*@bilder*/];
+const CACHE = 'ti4-kompendium-v4';
+const START = ['./', './index.html', './design.css', './app.js', './manifest.webmanifest', './symbol-48.png', './symbol-192.png', './symbol-512.png'/*@bilder*/];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(START))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

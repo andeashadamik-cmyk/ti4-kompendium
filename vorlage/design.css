@@ -2760,4 +2760,6 @@ main .fpage:not([data-cur=ov]) .fhead.mitbild .em.fi.wp{width:36px!important;hei
 .vidl svg { flex: none; color: var(--c); }
 .vidl small { display: block; color: var(--mu); }
 
+.smark .logo { flex: none; width: 48px; height: 48px; }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
