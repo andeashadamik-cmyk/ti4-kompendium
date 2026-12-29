@@ -2407,9 +2407,71 @@ body.light .kii[aria-pressed=true]{color:#fff}
 .klk{margin:12px 0 0}.klk .btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:1100px){.kg{grid-template-columns:1fr}.kg>.kb{display:contents}.krb{order:-1;position:sticky;top:var(--tbh);z-index:5;box-shadow:0 6px 14px #0006;min-height:0;padding:10px 14px}.krt{font-size:18px;margin-bottom:4px}.krz b{font-size:28px}.krl{height:10px;margin-top:6px}.kg{gap:12px}}
 @media(max-width:640px){.kl{padding:12px 8px}.kfs{gap:8px}.kfb{display:none}.kr{grid-template-columns:1fr 70px 1fr}.kz{flex-direction:column;gap:6px;align-items:flex-start}.kr .kz-v{flex-direction:column;align-items:flex-end}.kz0{align-items:center}.kr .kz0.kz-v{align-items:center}.ke{font-size:13px;hyphens:manual}.ks3 button{width:42px}.ks3 output{min-width:32px}.kexs{grid-template-columns:1fr;gap:18px}.kkt>span{width:100%}.kkt>span .btn{flex:1}.kkt .tz{width:100%}.kkt .tz button{flex:1}}
-@media(max-width:1100px){body.kampfda #topBtn{display:none!important}}
+@media(max-width:1100px){body:is(.kampfda,.planda) #topBtn{display:none!important}}
 @media(max-width:350px){.kr{grid-template-columns:1fr 58px 1fr}.ks3 button{width:38px}.ks3 output{min-width:26px}.ke{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.krl i{transition:none}}
 @media print{#kampf,.klk,.kwi{display:none}}
+
+/* ---------- Technologieplaner (v83) ---------- */
+#techplan{--fb:#4aa8ff;--fg:#3fcf7f;--fy:#e8c43a;--fr:#ff6b6b;--fx:#9aa6cc;--k2:var(--blue)}
+body.light #techplan{--fb:#1f74c9;--fg:#178a4c;--fy:#a07c00;--fr:#c93a3a;--fx:#5d6890}
+#techplan .tz,#techplan .tz button{border-radius:3px}
+#techplan .btn{align-self:auto}
+.wgo{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin-bottom:6px}
+.wgf{display:flex;gap:10px;align-items:end;flex:1 1 280px;max-width:420px}
+.wgf>span:last-child{flex:1;min-width:0}
+.wgf b,.wgp legend{display:block;font:600 17px/1.2 var(--ti);margin-bottom:6px;padding:0}
+.wgf select{width:100%;height:44px;padding:0 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel2);color:var(--tx);font:inherit;font-size:16px;text-overflow:ellipsis}
+.wgp{border:0;margin:0;padding:0;min-width:0}
+.wgp>div{display:flex;flex-wrap:wrap;gap:8px}
+.wgp>div>span{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.wgp button{width:36px;height:44px;border:0;background:none;color:var(--tx);font-family:inherit;font-size:22px;font-weight:600;line-height:1;padding:0;cursor:pointer;touch-action:manipulation}
+.wgp button:disabled{opacity:.35;cursor:default}
+.wgp .sy{width:24px;height:24px;margin:0}
+.wgp output{min-width:22px;text-align:center;font:600 19px/1 var(--ti)}
+.wgq{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.wgq input{width:22px;height:22px;flex:none}
+.wgr{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:26px;align-items:start;margin-top:10px}
+.wgm{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:12px}
+.wgc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wgg{margin-bottom:14px}
+.wgg h3{font:600 17px/1.2 var(--ti);margin:0 0 8px;color:var(--fc,var(--tx))}
+.wgg>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.wgc .wgg>div{grid-template-columns:1fr}
+.wgk{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:68px;padding:8px 30px 8px 11px;text-align:left;border:1px solid var(--line);border-left:4px solid var(--fc);border-radius:0;background:var(--panel);color:var(--tx);font:inherit;font-size:15px;line-height:1.25;cursor:pointer;touch-action:manipulation;overflow-wrap:break-word;hyphens:auto}
+.wgk b{font-weight:600}
+.wgk span{display:flex;gap:3px;min-height:16px}
+.wgk .sy{width:17px;height:17px;margin:0}
+.wgk:hover{border-color:var(--fc)}
+.wgk em,.wgs em{display:grid;place-items:center;font:700 15px/1 var(--ti);color:#0a1020;background:var(--fc);clip-path:var(--hex)}
+body.light :is(.wgk,.wgs) em{color:#fff}
+.wgk em{position:absolute;right:5px;top:6px;width:27px;height:24px}
+.wgk em.ok{background:none;clip-path:none}
+.wgk em svg{width:22px;height:22px;fill:none;stroke:var(--fc);stroke-width:3}
+.wgk.hat{background:color-mix(in srgb,var(--fc) 20%,var(--panel))}
+.wgk.weg{border-color:var(--fc)}
+.wgk.ziel{outline:3px solid var(--fc);outline-offset:-1px}
+.wge{position:sticky;top:calc(var(--tbh) + 12px);background:var(--panel);padding:16px 18px;max-height:calc(100vh - var(--tbh) - 24px);overflow:auto}
+.wge p{margin:0 0 12px}
+.wge .wgt{font:600 21px/1.25 var(--ti)}
+.wgh{border-left:4px solid #ffc857;padding-left:12px}
+.wgs{list-style:none;margin:0;padding:0}
+.wgs li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:10px 0;position:relative}
+.wgs li+li{border-top:1px solid var(--line)}
+.wgs em{width:34px;height:30px}
+.wgs a{font-weight:600;color:var(--tx);margin-right:8px}
+.wgs .ziel a{font-weight:700;color:var(--fc)}
+.wgv{display:inline-flex;vertical-align:-2px}
+.wgs .wga{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}
+.wgv .sy{width:16px;height:16px;margin:0 2px 0 0}
+.wgs small{display:block;color:var(--mu);font-size:14.5px;line-height:1.4;margin-top:3px}
+.wgl{border:0;background:none;padding:4px 0;margin:0;color:var(--tx);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.wgx{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:none;color:var(--mu);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+.wgx:hover{color:var(--tx);border-color:var(--fc)}
+#techplan :is(button,select,input,a):focus-visible{outline:3px solid #ffd166;outline-offset:1px}
+@media(max-width:1100px){.wgr{grid-template-columns:1fr;gap:16px}.wge{order:-1;position:static;max-height:none}}
+@media(max-width:700px){.wgc{grid-template-columns:1fr;gap:0}.wgc .wgg>div,.wgg>div{grid-template-columns:1fr 1fr}.wgf .kfb{display:none}.wgf{max-width:none}.wgp,.wgp>div{width:100%}.wgp>div{display:grid;grid-template-columns:1fr 1fr}.wgp>div>span{justify-content:space-between}.wgp button{width:48px}.wgm .tz{flex:1 1 100%}.wgm .tz button{flex:1}.wgm .btn{flex:1}.wgx,.wgl{min-height:40px}.wge{padding:14px}}
+@media(max-width:350px){.wgp button{width:38px}.wgs li{grid-template-columns:34px 1fr}.wgx{grid-column:2;justify-self:start}}
+@media print{#techplan{display:none}}
 
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

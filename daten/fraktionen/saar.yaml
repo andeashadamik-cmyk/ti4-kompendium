@@ -72,7 +72,7 @@ fraktionstechnologien:
   warum: Schützt deine größte Schwachstelle, die Werften.
 - name: Floating Factory II
   art: EINHEITEN-AUFWERTUNG (RAUMWERFT)
-  voraussetzung: 2× Blau
+  voraussetzung: 2× Gelb
   kartentext: Steht im Weltraum. Bewegung 2, Kapazität 5, PRODUKTION 7. Wird sie blockiert, ist sie zerstört.
   bedeutung: Deine fliegenden Raumwerften werden schneller und bauen mehr.
   tipp: >-

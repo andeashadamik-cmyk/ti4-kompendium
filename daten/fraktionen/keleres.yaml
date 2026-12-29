@@ -75,7 +75,7 @@ fraktionstechnologien:
   quelle: true
 - name: Executive Order
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: 2× Gelb
+  voraussetzung: 1× Gelb
   kartentext: >-
     AKTION: Erschöpfen und die oberste oder unterste Agenda-Karte ziehen; alle stimmen sofort darüber
     ab, als wärst du Sprecher. Du darfst Handelswaren und Ressourcen als Stimmen nutzen.

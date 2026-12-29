@@ -52,7 +52,7 @@ geschichte:
 fraktionstechnologien:
 - name: Radical Advancement
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: 2× Grün
+  voraussetzung: 1× Grün
   kartentext: >-
     Zu Beginn der Statusphase darfst du eine Technologie (keine Aufwertung) gegen eine gleichfarbige mit
     genau 1 Voraussetzung mehr tauschen.
