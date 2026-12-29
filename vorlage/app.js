@@ -783,7 +783,7 @@ window.TI4TECHWEG=TECHWEG;
  /* --- Rundenbegleiter --- */
  var SKN=['Führungsstärke','Diplomatie','Politik','Infrastruktur','Handel','Kriegsführung','Technologie','Imperium'],SKI=['leadership','diplomacy','politics','construction','trade','warfare','technology','imperial'],
   SKC=['#ff6b6b','#ff9f43','#e8c43a','#3fcf7f','#4fe0a0','#4aa8ff','#7d97ff','#c9a2ff'],
-  AUF=[].map.call(D.querySelectorAll('.tcard[id^="pa-"]'),function(k){return {id:k.id,n:k.querySelector('h3').textContent.trim(),t:k.querySelector('.rule').textContent.trim(),p:/STUFE II\b/.test(k.querySelector('.tag').textContent)?2:1}}),AI={},UN=[],wach=null;
+  AUF=[].map.call(D.querySelectorAll('.tcard[id^="pa-"]'),function(k){return {id:k.id,n:k.querySelector('h3').textContent.trim(),t:k.querySelector('.rule').textContent.trim(),p:/STUFE II\b/i.test(k.querySelector('.tag').textContent)?2:1}}),AI={},UN=[],wach=null;
  AUF.forEach(function(a){AI[a.id]=a});
  function sitz(id){for(var i=0;i<T.s.length;i++)if(T.s[i].f===id)return i;return -1}
  function ids(){return da().map(function(x){return x.f})}

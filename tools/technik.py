@@ -56,3 +56,23 @@ def daten(seite, root):
 
 def einbauen(seite, root):
     return seite.replace('</head>', '<script>window.TI4TECH=' + json.dumps(daten(seite, root), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></head>', 1)
+
+
+KLEIN = {'der', 'im', 'je', 'nur', 'wähle', 'ausser', 'dafür', 'dagegen', 'verdeckt', 'gewerteten', 'geheimen', 'gefährlichen', 'like', 'a'}
+FEST = {'PVS', 'I', 'II', 'III', 'IV', 'VI', 'X', 'HYPERION', '4X41D'}
+
+
+def schreibweise(seite):
+    """Kartenzeilen in normaler Schreibweise statt in Großbuchstaben"""
+    def wort(m, anfang):
+        w = m[0]
+        if w in FEST: return {'HYPERION': 'Hyperion'}.get(w, w)
+        k = w.lower()
+        if k in KLEIN and not anfang: return 'außer' if k == 'ausser' else k
+        return '-'.join(t[:1].upper() + t[1:] for t in k.split('-'))
+    def zeile(m):
+        teile = H.unescape(m[2]).split(' · ')
+        if any(c.islower() for c in H.unescape(m[2]).replace('×', '')): return m[0]
+        neu = [re.sub(r"[0-9]*[A-ZÄÖÜ][A-ZÄÖÜ0-9’'\\-]*", lambda w: wort(w, w.start() == 0), t) for t in teile]
+        return m[1] + H.escape(' · '.join(neu), quote=False) + '</span>'
+    return re.sub(r'(<span class="tag"[^>]*>)([^<]*)</span>', zeile, seite)
