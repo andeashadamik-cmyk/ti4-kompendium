@@ -208,7 +208,7 @@ xxcha:
   schwer:
     fleet: Du baust Abwehr statt großer Flotten.
     conquer: Angriffe auf eine fremde Heimat liegen dir nicht.
-  runden: ['Political Favor gegen eine gute Gegenleistung verkaufen', 'Kommandanten freischalten: Planeten mit zusammen 12 Einfluss', 'Das Flaggschiff an die wichtigste Engstelle stellen']
+  runden: ['Quash für andere nur gegen Bezahlung einsetzen', 'Kommandanten freischalten: Planeten mit zusammen 12 Einfluss', 'Das Flaggschiff an die wichtigste Engstelle stellen']
   karte: Du wirfst eine aufgedeckte Agenda ab, Xxcha bezahlt den Strategiemarker.
 yin:
   flagge: ['9 (x2)', 1, 3]
