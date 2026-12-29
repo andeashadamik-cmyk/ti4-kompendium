@@ -493,6 +493,164 @@ D.addEventListener('click',function(e){var b=e.target.closest('.ht');if(!b||!win
  new IntersectionObserver(function(e){sicht=e[e.length-1].isIntersecting;stand()}).observe(H);
  knopf()})();
 
+/* ---------- Kampfrechner: spielt jeden Kampf 12.000-mal nach den Regeln durch ----------
+   Einheit: k Name, w Kampfwert, n Würfel, s Schadensresistenz, c Kosten, j Jäger; ab Jägerabwehr [Wert,Würfel], wk Weltraumkanone, bo Bombardement */
+var KAMPF=(function(){
+ var RANG=['J','I','Z','H','K','M','T','S','F','W'];
+ /* Flaggschiffe: Kampfwert, Würfel, Extras */
+ var FL={arborec:[7,2],letnev:[5,2,{bo:[5,3]}],hacan:[7,2],sol:[5,2],creuss:[5,1],muaat:[5,2],l1z1x:[5,2],mentak:[7,2],naalu:[9,2],nekro:[9,2],saar:[5,2,{ab:[6,4]}],sardakk:[6,2],jolnar:[6,2],winnu:[7,1],xxcha:[7,2,{wk:[5,3]}],yin:[9,2],yssaril:[5,2],argent:[7,2],empyrean:[5,2],mahact:[5,2],naazrokha:[9,2],nomad:[7,2,{ab:[8,3]}],titans:[7,2],cabal:[5,2,{bo:[5,1]}],keleres:[7,2],deepwrought:[7,2],firmament:[5,2],bastion:[9,1],crimson:[5,2],ralnel:[8,2]};
+ function einheit(f,k,zwei){
+  if(k==='J')return {w:(f==='naalu'?8:9)-zwei,n:1,c:.5,j:1};
+  if(k==='Z')return {w:(f==='argent'||f==='crimson'?8:9)-zwei,n:1,c:1,ab:zwei?[6,3]:[9,2]};
+  if(k==='K')return {w:7-zwei,n:1,c:2,s:f==='titans'&&zwei};
+  if(k==='T')return {w:9,n:1,c:3,s:f==='sol'&&zwei};
+  if(k==='S')return {w:f==='l1z1x'&&zwei?4:5,n:1,c:4,s:1,bo:f==='sardakk'?[4,2]:[f==='l1z1x'&&zwei?4:5,1]};
+  if(k==='W')return {w:3,n:3,c:f==='muaat'&&zwei?10:12,s:1,bo:[3,3]};
+  if(k==='F'){if(f==='nomad'&&zwei)return {w:5,n:2,c:8,s:1,ab:[5,3]};var x=FL[f]||[7,2],e={w:x[0],n:x[1],c:8,s:1};for(var y in x[2]||{})e[y]=x[2][y];return e}
+  if(k==='I')return {w:(f==='sol'?7:8)-zwei,n:1,c:.5};
+  if(k==='M')return {w:6,n:f==='naazrokha'?2:1,c:2,s:1};
+  if(k==='H')return {w:7-zwei,n:1,c:0,s:1}}
+ /* Welche Einheiten haben eine Stufe II, die im Kampf etwas ändert? */
+ function hatII(f,k){return 'JZKI'.indexOf(k)>-1||k==='P'||(k==='T'&&f==='sol')||(k==='S'&&f==='l1z1x')||(k==='F'&&f==='nomad')||(k==='W'&&f==='muaat')}
+ function rechne(C,N){N=N||12000;
+  var raum=C.m==='r',saat=20251;function z(){saat=saat+0x6D2B79F5|0;var t=Math.imul(saat^saat>>>15,1|saat);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
+  function p(wert,plus){return Math.max(0,Math.min(1,(11-wert+plus)/10))}
+  function wurf(n,q){var h=0;while(n-->0)if(z()<q)h++;return h}
+  function seite(X,ver){var f=X.f,u=X.u||{},st=X.s||{},o=X.o||{},S={f:f,o:o,L:[],P:u.P||0,p2:!!st.P,start:[],ver:ver};
+   RANG.forEach(function(k){var n=u[k]||0;if(k==='H')n=!raum&&ver&&f==='titans'?S.P:0;
+    else if(raum?(k==='I'||(k==='M'&&f!=='naazrokha')):'IM'.indexOf(k)<0)n=0;
+    if(!n)return;var e=einheit(f,k,k==='H'?(st.P?1:0):(st[k]&&hatII(f,k)?1:0));e.k=k;
+    if(raum&&k==='M')e.w=8;
+    if(k==='M'&&f==='naazrokha'&&raum&&u.F)e.n++;
+    S.L.push(e);S.start.push(n)});
+   S.mod=(f==='sardakk'?1:f==='jolnar'?-1:0)+(X.b||0);S.b1=X.b1||0;S.schild=f==='letnev'&&o.neu?2:1;
+   S.fl=S.L.findIndex(function(e){return e.k==='F'});S.hat=function(k){return S.L.some(function(e){return e.k===k})};
+   /* Schiffe im Orbit für das Bombardement */
+   S.bo=[];if(!raum&&!ver)['S','W','F'].forEach(function(k){var n=k==='F'?Math.min(1,u.F||0):u[k]||0,e=einheit(f,k,st[k]&&hatII(f,k)?1:0);if(n&&e.bo)S.bo.push([e.bo[0],e.bo[1]*n])});
+   S.ohneSchild=!ver&&!!(u.W||(u.F&&f==='letnev'));return S}
+  var A=seite(C.a,false),V=seite(C.v,true);
+  function neu(S){S.n=S.start.slice();S.d=S.n.map(function(){return 0});S.g=S.d.slice()}
+  function summe(S,ohneJ){var t=0;for(var i=0;i<S.n.length;i++)if(!ohneJ||!S.L[i].j)t+=S.n[i];return t}
+  function lebt(S,i){return i>=0&&S.n[i]>0}
+  function mechDa(S){var i=S.L.findIndex(function(e){return e.k==='M'});return lebt(S,i)}
+  /* Treffer auf S verteilen: erst Schadensresistenz, dann die billigsten Einheiten. Gibt Gegentreffer zurück (Mech der Sardakk). */
+  function treffer(S,G,h,nurNJ,kampf){var i,zu=0,sperre=raum?(G.f==='mentak'&&lebt(G,G.fl)):(G.f==='mentak'&&kampf&&mechDa(G));
+   if(!sperre)for(i=S.L.length-1;i>=0&&h>0;i--){var e=S.L[i];if(!e.s)continue;while(h>0&&S.n[i]>S.d[i]){S.d[i]++;S.g[i]++;h-=S.schild;if(kampf&&!raum&&S.f==='sardakk'&&e.k==='M')zu++}}
+   for(var r=nurNJ?0:1;r<2&&h>0;r++)for(i=0;i<S.L.length&&h>0;i++){if(!r&&S.L[i].j)continue;while(h>0&&S.n[i]>0){weg(S,i);h--}}
+   return zu}
+  function weg(S,i){S.n[i]--;if(S.d[i])S.d[i]--;if(S.g[i]>S.d[i])S.g[i]=S.d[i];if(S.L[i].k==='F'&&S.f==='yin'&&raum)S.knall=true}
+  function knall(){if(!A.knall&&!V.knall)return false;[A,V].forEach(function(S){S.n=S.n.map(function(){return 0})});return true}
+  function voll(S,G,h,nurNJ){while(h>0){h=treffer(S,G,h,nurNJ,true);var t=S;S=G;G=t;nurNJ=false}}
+  function kanone(S,G){/* S schießt auf G */if(raum&&G.f==='argent'&&lebt(G,G.fl))return 0;if(!raum&&G.f==='l1z1x'&&G.o.l4)return 0;
+   var w=[],i;if(S.P)w.push([S.p2?5:6,S.P]);
+   if(raum){if(lebt(S,S.fl)&&S.L[S.fl].wk)w.push(S.L[S.fl].wk)}else if(S.f==='xxcha'){i=S.L.findIndex(function(e){return e.k==='M'});if(lebt(S,i))w.push([8,S.n[i]])}
+   return feuer(S,w,G.o.anti?-1:0)}
+  function feuer(S,w,plus){if(!w.length)return 0;var h=0,b=10;w.forEach(function(x){h+=wurf(x[1],p(x[0],plus));b=Math.min(b,x[0])});if(S.o.plasma)h+=wurf(1,p(b,plus));return h}
+  function bomben(){if(!A.bo.length)return 0;var sch=(V.P>0||(V.f==='arborec'&&mechDa(V)))&&!A.ohneSchild;return sch?0:feuer(A,A.bo,0)}
+  function abwehr(S){var h=0;S.L.forEach(function(e,i){if(e.ab)h+=wurf(e.ab[1]*S.n[i],p(e.ab[0],0))});return h}
+  function abwehrTrifft(G,S,h){G.L.forEach(function(e,i){if(e.j)while(h>0&&G.n[i]>0){weg(G,i);h--}});
+   if(S.f==='argent')for(var i=G.L.length-1;i>=0&&h>0;i--)while(h>0&&G.L[i].s&&G.n[i]>G.d[i]){G.d[i]++;h--}}
+  function hinterhalt(S){if(S.f!=='mentak')return 0;var r=2,h=0;['K','Z'].forEach(function(k){var i=S.L.findIndex(function(e){return e.k===k});if(i<0)return;var x=Math.min(r,S.n[i]);r-=x;h+=wurf(x,p(S.L[i].w,0))});return h}
+  function sturm(S,war){if(!S.o.sturm||war<3)return null;return true}
+  function angriff(S,G,runde){var h=0,nj=0,mech=!raum&&S.f==='jolnar'&&mechDa(S),flagge=raum&&S.f==='sardakk'&&lebt(S,S.fl);
+   for(var i=0;i<S.L.length;i++){if(!S.n[i])continue;var e=S.L[i],q=S.mod+(runde===1?S.b1:0),w=e.n,x=0;
+    if(mech&&e.k==='I')q++;if(flagge&&e.k!=='F')q++;
+    if(e.k==='F'){if(S.f==='mahact'&&S.o.mahact)q+=2;if(S.f==='bastion')q+=S.o.eg||0;if(S.f==='winnu')w=summe(G,true)}
+    if(e.k==='M'&&S.f==='nekro'&&S.o.xy)q+=2;
+    var c=p(e.w,q);
+    if(e.k==='F'&&S.f==='jolnar'){for(var y=0;y<w*S.n[i];y++){var a=1+Math.floor(z()*10);if(a+q>=e.w)x++;if(a>=9)x+=2}}else x=wurf(w*S.n[i],c);
+    if(raum&&S.f==='l1z1x'&&(e.k==='S'||e.k==='F')&&lebt(S,S.fl))nj+=x;else h+=x}
+   return [h,nj]}
+  function flicken(S){if(!S.o.dura)return;for(var i=S.L.length-1;i>=0;i--)if(S.d[i]>S.g[i]){S.d[i]--;return}}
+  var E={a:0,v:0,p:0,runden:0,ra:A.L.map(function(){return 0}),rv:V.L.map(function(){return 0}),ka:0,kv:0,n:N};
+  for(var t=0;t<N;t++){neu(A);neu(V);A.knall=V.knall=false;var r=0,h,k;
+   if(raum){h=kanone(A,V);if(h)treffer(V,A,h);h=kanone(V,A);if(h)treffer(A,V,h);knall();
+    if(summe(A)&&summe(V)){var na=summe(A,true),nv=summe(V,true),sa=sturm(A,na),sv=sturm(V,nv);
+     [[sa,V],[sv,A]].forEach(function(x){if(x[0])for(var i=0;i<x[1].L.length;i++)if(!x[1].L[i].j&&x[1].n[i]>0){weg(x[1],i);break}});
+     h=hinterhalt(A);k=hinterhalt(V);if(h)treffer(V,A,h);if(k)treffer(A,V,k);
+     h=abwehr(A);k=abwehr(V);abwehrTrifft(V,A,h);abwehrTrifft(A,V,k);knall()}
+   }else{h=bomben();if(h)treffer(V,A,h);h=kanone(V,A);if(h)treffer(A,V,h);
+    if(V.o.magen&&summe(A)&&summe(V))voll(A,V,1)}
+   while(summe(A)&&summe(V)&&r<60){r++;A.g.fill(0);V.g.fill(0);
+    if(raum)[A,V].forEach(function(S){if(S.f==='letnev'&&lebt(S,S.fl))S.d[S.fl]=0});
+    var x=angriff(A,V,r),y=angriff(V,A,r);
+    if(!raum){var xa=x[0],ya=y[0];if(A.f==='sardakk'&&A.o.walk&&ya)x[0]++;if(V.f==='sardakk'&&V.o.walk&&xa)y[0]++}
+    if(raum){if(x[1])treffer(V,A,x[1],true,true);if(y[1])treffer(A,V,y[1],true,true);treffer(V,A,x[0],false,true);treffer(A,V,y[0],false,true);knall()}
+    else{var ga=treffer(V,A,x[0],false,true),gv=treffer(A,V,y[0],false,true);if(ga)voll(A,V,ga);if(gv)voll(V,A,gv)}
+    flicken(A);flicken(V);
+    if(!raum&&A.f==='l1z1x'&&summe(A)&&summe(V)){h=bomben();if(h)treffer(V,A,h)}}
+   var la=summe(A),lv=summe(V);E.runden+=r;
+   if(la&&!lv)E.a++;else if(lv&&!la)E.v++;else E.p++;
+   A.L.forEach(function(e,i){E.ka+=(A.start[i]-A.n[i])*e.c;if(la&&!lv)E.ra[i]+=A.n[i]});V.L.forEach(function(e,i){E.kv+=(V.start[i]-V.n[i])*e.c;if(lv&&!la)E.rv[i]+=V.n[i]})}
+  function rest(S,R,n){return S.L.map(function(e,i){return [e.k,n?R[i]/n:0,S.start[i]]})}
+  return {a:E.a/N,v:E.v/N,p:E.p/N,runden:E.runden/N,ra:rest(A,E.ra,E.a),rv:rest(V,E.rv,E.v),ka:E.ka/N,kv:E.kv/N}}
+ return {rechne:rechne,hatII:hatII,einheit:einheit}})();
+window.TI4KAMPF=KAMPF;
+(function(){var W=D.getElementById('kampf');if(!W)return;
+ var LS='ti4kampf',NAME={J:['Jäger','jaeger'],Z:['Zerstörer','zerstoerer'],K:['Kreuzer','kreuzer'],T:['Träger','traeger'],S:['Schlacht\u00adschiff','schlacht'],W:['Kriegs\u00adsonne','sonne'],F:['Flagg\u00adschiff','flagg'],I:['Infanterie','inf'],M:['Mech','mech'],P:['PVS','pvs'],H:['PVS','pvs']},
+  MAX={J:30,I:30,Z:8,K:8,T:4,S:5,W:2,F:1,M:4,P:6},EIN={J:'Jäger',I:'Infanterie',Z:'Zerstörer',K:'Kreuzer',T:'Träger',S:'Schlachtschiff',W:'Kriegssonne',F:'Flaggschiff',M:'Mech',H:'PVS'},MEHR={S:'Schlachtschiffe',W:'Kriegssonnen',F:'Flaggschiffe',M:'Mechs'};
+ function leer(f){return {f:f||'',u:{},s:{},o:{},b:0,b1:0}}
+ function beispiel(){return {m:'r',r:{a:leer(),v:leer()},b:{a:leer(),v:leer()}}}
+ var K=null,uhr=0;
+ try{K=JSON.parse(localStorage.getItem(LS)||'null');if(!K||!K.r||!K.b||!K.r.a.u||!K.b.v.u||(K.m!=='r'&&K.m!=='b'))K=null}catch(e){}
+ if(!K){K=beispiel();K.r.a.u={J:3,K:1,T:1};K.r.v.u={J:2,Z:1,T:1};K.b.a.u={I:4,M:1};K.b.v.u={I:3,P:1};
+  try{var T=JSON.parse(localStorage.getItem('ti4partie')||'null');if(T&&T.s){['r','b'].forEach(function(m){K[m].a.f=FI[T.s[0].f]?T.s[0].f:'';K[m].v.f=T.s[1]&&FI[T.s[1].f]?T.s[1].f:''})}}catch(e){}}
+ ['r','b'].forEach(function(m){['a','v'].forEach(function(s){if(K[m][s].f&&!FI[K[m][s].f])K[m][s].f=''})});
+ function X(s){return K[K.m][s]}
+ function sichern(){try{localStorage.setItem(LS,JSON.stringify(K))}catch(e){}}
+ function wer(s){var f=X(s).f;return f?FI[f].name.replace(/^(Der|Die|Das) /,''):s==='a'?'Angreifer':'Verteidiger'}
+ function zeilen(){if(K.m==='r')return [['J','Z','K','T','S','W','F'].concat(X('a').f==='naazrokha'||X('v').f==='naazrokha'?['M']:[]).concat(['P'])];
+  return [['I','M','P'],['S','W'].concat(['letnev','cabal'].indexOf(X('a').f)>-1?['F']:[])]}
+ function darf(s,k){if(K.m==='r')return k!=='M'||X(s).f==='naazrokha';return k==='P'?s==='v':'SWF'.indexOf(k)<0||s==='a'}
+ function knopf(s,k){if(!darf(s,k))return '<div class="kz kz-'+s+' kz0" aria-hidden="true">–</div>';var n=X(s).u[k]||0,nm=EIN[k]||'PVS',rolle=s==='a'?'Angreifer':'Verteidiger';
+  return '<div class="kz kz-'+s+(n?' hat':'')+'"><div class="ks3"><button type="button" data-k="'+k+'" data-s="'+s+'" data-d="-1" aria-label="'+rolle+': 1 '+nm+' weniger"'+(n?'':' disabled')+'>−</button><output>'+n+'</output><button type="button" data-k="'+k+'" data-s="'+s+'" data-d="1" aria-label="'+rolle+': 1 '+nm+' mehr"'+(n>=MAX[k]?' disabled':'')+'>+</button></div>'+
+   (n&&KAMPF.hatII(X(s).f,k)?'<button type="button" class="kii" data-ii="'+k+'" data-s="'+s+'" aria-pressed="'+!!X(s).s[k]+'" aria-label="'+rolle+': '+nm+' Stufe II">Stufe II</button>':'')+'</div>'}
+ var OPT=[['sturm','r','Sturmkanone','ab 3 eigenen Schiffen ohne Jäger'],['dura','rb','Duranium-Panzerung','repariert jede Runde 1 Einheit'],['anti','rb','Antimassen-Deflektoren','−1 auf Weltraumkanonen gegen dich'],['plasma','rb','Plasmabrenner','1 Würfel mehr bei PVS oder Bombardement'],['magen','b','Magen-Abwehrschirm','mit Gebäude auf dem Planeten','v'],
+  ['neu','rb','Nichteuklidischer Schutzschild','','','letnev'],['walk','b','Walküren-Partikelfeld','','','sardakk'],['l4','b','L4-Disruptoren','','a','l1z1x'],['mahact','r','Flaggschiff +2','der Gegner hat keinen Marker in deinem Flottenpool','','mahact'],['xy','b','Mechs +2','der Gegner hat einen X- oder Y-Marker','','nekro']];
+ function plus(s,n,t,u,min,max){var w=n==='eg'?X(s).o.eg||0:X(s)[n]||0;return '<div class="kpl"><span><b>'+t+'</b><small>'+u+'</small></span><div class="ks3"><button type="button" data-pl="'+n+'" data-s="'+s+'" data-d="-1" aria-label="'+t+' senken"'+(w<=min?' disabled':'')+'>−</button><output>'+(w>0&&n!=='eg'?'+':'')+String(w).replace('-','−')+'</output><button type="button" data-pl="'+n+'" data-s="'+s+'" data-d="1" aria-label="'+t+' erhöhen"'+(w>=max?' disabled':'')+'>+</button></div></div>'}
+ function extras(s){var x=X(s);return '<fieldset class="kex kz-'+s+'"><legend>'+esc(wer(s))+'</legend>'+plus(s,'b','Bonus auf jeden Kampfwurf','z. B. +1 für den Verteidiger im Nebel',-2,4)+plus(s,'b1','Nur in Runde 1','z. B. +1 durch Morale Boost',0,4)+(x.f==='bastion'&&K.m==='r'?plus(s,'eg','Systeme mit eigenem Planeten','ohne Heimat; je +1 für das Flaggschiff',0,8):'')+
+  OPT.filter(function(o){return o[1].indexOf(K.m)>-1&&(!o[4]||o[4]===s)&&(!o[5]||o[5]===x.f)}).map(function(o){return '<label><input type="checkbox" data-o="'+o[0]+'" data-s="'+s+'"'+(x.o[o[0]]?' checked':'')+'><span><b>'+o[2]+'</b>'+(o[3]?'<small>'+o[3]+'</small>':'')+'</span></label>'}).join('')+'</fieldset>'}
+ var AUTO={sardakk:'+1 auf Kampfwürfe (Unrelenting)',jolnar:'−1 auf Kampfwürfe (Fragile)',mentak:'Ambush und keine Schadensresistenz gegen Flaggschiff oder Mech',argent:'Raid Formation: überzählige Jägerabwehr beschädigt Schiffe',letnev:'Flaggschiff repariert sich jede Runde',l1z1x:'Harrow und Treffer auf Nicht-Jäger mit dem Flaggschiff',winnu:'Flaggschiff: 1 Würfel je gegnerischem Schiff ohne Jäger',yin:'Fällt das Flaggschiff, sind alle Schiffe zerstört',naazrokha:'Mechs kämpfen im Weltraum mit',titans:'PVS kämpfen am Boden mit',xxcha:'Weltraumkanonen von Flaggschiff und Mechs',nomad:'Jägerabwehr des Flaggschiffs',saar:'Jägerabwehr des Flaggschiffs'};
+ function zahl(x){return x.toFixed(1).replace('.',',').replace(',0','')}
+ function male(k,x){return zahl(x)+' '+(Math.abs(x-1)<.05?EIN[k]:MEHR[k]||EIN[k])}
+ function rest(R){return R.filter(function(x){return x[1]>=.05}).map(function(x){return male(x[0],x[1])}).join(', ')}
+ function proz(E){var a=Math.round(E.a*100),v=Math.round(E.v*100),p=100-a-v;if(p<0){if(a>v)a+=p;else v+=p;p=0}if(E.p<.005&&p){if(a>v)a+=p;else v+=p;p=0}return [a,p,v]}
+ function text(E,P){var a=P[0],v=P[2],w=a>=v?'a':'v',x=Math.max(a,v),n=wer(w);
+  return x>=99?'Fast sicherer Sieg: '+n:x>=75?'Klarer Vorteil: '+n:x>=58?'Leichter Vorteil: '+n:a+v<40?'Meist überlebt niemand':'Der Kampf ist offen'}
+ function pz(x,e){return x===100&&e<1?'&gt; 99 %':x===0&&e>0?'&lt; 1 %':x+' %'}
+ function bereit(){var g=function(s,L){return L.some(function(k){return (X(s).u[k]||0)>0&&darf(s,k)})},R=K.m==='r'?['J','Z','K','T','S','W','F','M']:['I','M'];
+  if(!g('a',R))return K.m==='r'?'Gib dem Angreifer mindestens 1 Schiff.':'Gib dem Angreifer Infanterie oder Mechs, die landen.';
+  if(!g('v',R.concat('P')))return K.m==='r'?'Gib dem Verteidiger mindestens 1 Schiff oder PVS.':'Gib dem Verteidiger Truppen oder PVS. Ohne beides landest du ohne Kampf.';return ''}
+ function ergebnis(){var B=W.querySelector('.krb'),Z=W.querySelector('.krd'),f=bereit();if(f){B.innerHTML='<p class="krt">'+f+'</p>';Z.innerHTML='';return}
+  var E=KAMPF.rechne({m:K.m,a:X('a'),v:X('v')}),P=proz(E),ra=rest(E.ra),rv=rest(E.rv);
+  B.innerHTML='<p class="krt" role="status">'+esc(text(E,P))+'</p><div class="krz"><b class="kz-a">'+pz(P[0],E.a)+'</b>'+(P[1]?'<span>'+P[1]+' % '+(K.m==='r'?'beide zerstört':'niemand übrig')+'</span>':'')+'<b class="kz-v">'+pz(P[2],E.v)+'</b></div><div class="krl" aria-hidden="true"><i class="kz-a" style="width:'+P[0]+'%"></i><i style="width:'+P[1]+'%"></i><i class="kz-v" style="width:'+P[2]+'%"></i></div>';
+  Z.innerHTML='<dl><div><dt>Übrig nach einem Sieg: '+esc(wer('a'))+'</dt><dd>'+(P[0]?ra||'–':'kommt kaum vor')+'</dd></div><div><dt>Übrig nach einem Sieg: '+esc(wer('v'))+'</dt><dd>'+(P[2]?rv||'nur das PVS':'kommt kaum vor')+'</dd></div><div><dt>Verluste im Schnitt, in Ressourcen</dt><dd>'+esc(wer('a'))+': '+zahl(E.ka)+'<br>'+esc(wer('v'))+': '+zahl(E.kv)+'</dd></div><div><dt>Dauer</dt><dd>'+(E.runden<.95?'meist keine ganze Runde':'etwa '+zahl(E.runden)+(zahl(E.runden)==='1'?' Runde':' Runden'))+'</dd></div></dl>'+
+   (K.m==='b'&&P[1]?'<p class="hint">Bleibt niemand übrig, behält der Verteidiger den Planeten.</p>':'')+
+   (K.m==='b'&&(X('v').u.P||(X('v').f==='arborec'&&X('v').u.M))&&(X('a').u.S||X('a').u.F)&&!X('a').u.W&&!(X('a').f==='letnev'&&X('a').u.F)?'<p class="hint">Der Planetare Schild verhindert dein Bombardement. Eine Kriegssonne hebt ihn auf.</p>':'')}
+ function kopf(s){var x=X(s),r=s==='a'?'Angreifer':'Verteidiger';return '<div class="kf kz-'+s+'" style="--cc:'+(x.f?FI[x.f].c:'transparent')+'"><span class="kfb'+(x.f&&hatBild(x.f,'held')?' bi-'+x.f+'-held':'')+'" aria-hidden="true">'+(x.f?hatBild(x.f,'held')?'':FI[x.f].code:'')+'</span><label><b>'+r+'</b><select data-f="'+s+'"><option value="">Ohne Fraktion</option>'+F.slice().sort(function(a,b){return a.name.localeCompare(b.name,'de')}).map(function(f){return '<option value="'+f.id+'"'+(f.id===x.f?' selected':'')+'>'+esc(f.name)+'</option>'}).join('')+'</select></label></div>'}
+ function male2(){var a=D.activeElement,m=a&&W.contains(a)?['data-k','data-s','data-d','data-ii','data-pl','data-o','data-f','data-m','data-t'].filter(function(n){return a.hasAttribute(n)}).map(function(n){return '['+n+'="'+a.getAttribute(n)+'"]'}).join(''):'',auf=W.querySelector('.kop'),offen=auf&&auf.open;
+  var Z=zeilen(),au=['a','v'].filter(function(s){return AUTO[X(s).f]}).map(function(s){return '<li><b>'+esc(wer(s))+':</b> '+AUTO[X(s).f]+'</li>'}).join('');
+  W.innerHTML='<div class="kkt"><div class="tz" role="group" aria-label="Art des Kampfs"><button type="button" data-m="r" aria-pressed="'+(K.m==='r')+'">Raumkampf</button><button type="button" data-m="b" aria-pressed="'+(K.m==='b')+'">Bodenkampf</button></div><span><button type="button" class="btn" data-t="tausch">Seiten tauschen</button><button type="button" class="btn" data-t="leer">Leeren</button></span></div>'+
+   '<div class="kg"><div class="kl"><div class="kfs">'+kopf('a')+kopf('v')+'</div>'+Z.map(function(L,i){return (i?'<p class="kor">Angreifer im Orbit, für das Bombardement</p>':'')+L.map(function(k){return '<div class="kr">'+knopf('a',k)+'<div class="ke"><i class="sy sy-'+NAME[k][1]+'" aria-hidden="true"></i><span>'+NAME[k][0]+'</span></div>'+knopf('v',k)+'</div>'}).join('')}).join('')+'</div>'+
+   '<div class="kb"><div class="krb"></div><div class="krd"></div></div></div>'+
+   '<details class="kop"'+(offen?' open':'')+'><summary>Technologien und Boni</summary><div class="kexs">'+extras('a')+extras('v')+'</div></details>'+
+   (au?'<div class="kau"><b>Schon eingerechnet</b><ul>'+au+'</ul></div>':'');
+  if(m){var n=W.querySelector(m);if(n&&n.disabled)n=n.parentNode.querySelector('button:not(:disabled)');if(n)n.focus({preventScroll:true})}
+  ergebnis()}
+ function neu(){sichern();male2()}
+ W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,x=d.s&&X(d.s);
+  if(d.k)x.u[d.k]=Math.max(0,Math.min(MAX[d.k],(x.u[d.k]||0)+ +d.d));
+  else if(d.ii)x.s[d.ii]=!x.s[d.ii];
+  else if(d.pl){if(d.pl==='eg')x.o.eg=(x.o.eg||0)+ +d.d;else x[d.pl]=(x[d.pl]||0)+ +d.d}
+  else if(d.m)K.m=d.m;
+  else if(d.t==='tausch'){var t=K[K.m].a;K[K.m].a=K[K.m].v;K[K.m].v=t}
+  else if(d.t==='leer')['a','v'].forEach(function(s){K[K.m][s]=leer(X(s).f)});
+  else return;neu()});
+ W.addEventListener('change',function(e){var d=e.target.dataset;if(d.f)X(d.f).f=e.target.value;else if(d.o)X(d.s).o[d.o]=e.target.checked;else return;neu()});
+ D.addEventListener('click',function(e){var a=e.target.closest('a[data-kampf]');if(a){K.m=a.dataset.kampf;neu()}});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){D.body.classList.toggle('kampfda',e[e.length-1].isIntersecting)}).observe(W);
+ male2()})();
+
 /* ---------- Spieltisch: Sitzordnung, Rundenbegleiter, Nachbarn ---------- */
 (function(){var W=D.getElementById('tisch'),R=D.getElementById('runde'),N=D.getElementById('nOut'),SW=D.getElementById('spWahl');if(!W||!R||!N)return;
  var LS='ti4partie',O=window.TI4OPP,PA=window.TI4PAIR,AD=window.TI4ADV,SE=window.TI4SELF,TY=window.TI4TYP;

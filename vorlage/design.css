@@ -2343,4 +2343,73 @@ main .warn{border-radius:0}
 @media(max-width:900px){.sbild li{position:relative}.sbk{display:flex;margin:8px auto 4px}}
 @media print{.sbw,.sbk{display:none!important}}
 
+/* ---------- Kampfrechner (v82) ---------- */
+#kampf{--ka:#6cc6ff;--kv:#ff8a80}
+body.light #kampf{--ka:#1766b0;--kv:#b8322c}
+.kkt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.kkt>span{display:flex;gap:8px}
+#kampf .tz,#kampf .tz button{border-radius:3px}
+#kampf .btn{align-self:auto}
+.kg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:26px;align-items:start}
+.kl{background:var(--panel);padding:14px 16px}
+.kfs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}
+.kf{display:flex;gap:10px;align-items:center;min-width:0;border-bottom:3px solid var(--k2);padding-bottom:10px}
+.kz-a{--k2:var(--ka)}.kz-v{--k2:var(--kv)}
+.kf.kz-v{flex-direction:row-reverse;text-align:right}
+.kfb{flex:none;width:52px;height:46px;clip-path:var(--hex);background:color-mix(in srgb,var(--k2) 26%,var(--panel2)) center 12%/cover no-repeat;display:grid;place-items:center;font-weight:700}
+.kf label{flex:1;min-width:0;display:block}
+.kf label b{display:block;color:var(--k2);font:600 17px/1.2 var(--ti);margin-bottom:4px}
+.kf select{width:100%;height:42px;padding:0 8px;border:1px solid var(--line);border-radius:3px;background:var(--panel2);color:var(--tx);font:inherit;font-size:16px;text-overflow:ellipsis}
+.kr{display:grid;grid-template-columns:1fr 112px 1fr;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.kr:last-child{border-bottom:0}
+.ke{display:grid;justify-items:center;gap:3px;text-align:center;font-size:14px;line-height:1.15}
+.ke .sy{width:46px;height:32px;margin:0}
+body.light .ke .sy{filter:drop-shadow(0 0 1px #0b1020cc)}
+.kz{display:flex;align-items:center;gap:10px}
+.kr .kz-v{flex-direction:row-reverse}
+.kz0{color:var(--mu);justify-content:center}
+.ks3{display:inline-flex;align-items:center}
+.ks3 button{width:44px;height:44px;border:1px solid var(--line);border-radius:3px;background:var(--panel2);color:var(--tx);font-family:inherit;font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer;touch-action:manipulation}
+.ks3 button:hover:not(:disabled){border-color:var(--k2,var(--blue))}
+.ks3 button:disabled{opacity:.35;cursor:default}
+.ks3 output{min-width:40px;text-align:center;font:600 21px/1 var(--ti);color:var(--mu);font-variant-numeric:tabular-nums}
+.kz.hat output{color:var(--k2)}
+.kii{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:none;color:var(--mu);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.kii[aria-pressed=true]{background:var(--k2);border-color:var(--k2);color:#0a1020;font-weight:700}
+body.light .kii[aria-pressed=true]{color:#fff}
+#kampf :is(button,select,input,summary):focus-visible{outline:3px solid #ffd166;outline-offset:1px}
+.kor{margin:16px 0 2px;color:var(--mu);font-size:15px}
+.kb{position:sticky;top:calc(var(--tbh) + 12px)}
+.krb{background:var(--panel);padding:16px 18px;min-height:128px}
+.krt{margin:0 0 10px;font:600 21px/1.25 var(--ti)}
+.krz{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.krz b{font:700 38px/1 var(--ti);color:var(--k2);font-variant-numeric:tabular-nums}
+.krz span{color:var(--mu);font-size:14px;text-align:center}
+.krl{display:flex;gap:2px;height:14px;margin-top:10px;overflow:hidden}
+.krl i{background:var(--mu);opacity:.9;transition:width .25s}
+.krl i[class]{background:var(--k2);opacity:1}
+.krl i[style="width:0%"]{display:none}
+.krd dl{margin:14px 0 0;display:grid;gap:12px}
+.krd dt{color:var(--mu);font-size:15px}
+.krd dd{margin:2px 0 0;font-weight:600}
+.kop,.kwi{margin-top:16px}
+.kop summary,.kwi summary{cursor:pointer;padding:12px 0;font-weight:600}
+.kexs{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.kex{border:0;border-top:3px solid var(--k2);margin:0;padding:10px 0 0;min-width:0}
+.kex legend{color:var(--k2);font:600 17px/1.2 var(--ti);padding:0 10px 0 0}
+.kex label,.kpl{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line)}
+.kpl{justify-content:space-between}
+.kex label{cursor:pointer}
+.kex input{width:22px;height:22px;flex:none;accent-color:var(--k2)}
+.kex small{display:block;color:var(--mu);font-size:14px;line-height:1.3}
+.kex b{font-weight:600}
+.kau{margin-top:12px}.kau ul{margin:6px 0 0}
+.klk{margin:12px 0 0}.klk .btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:1100px){.kg{grid-template-columns:1fr}.kg>.kb{display:contents}.krb{order:-1;position:sticky;top:var(--tbh);z-index:5;box-shadow:0 6px 14px #0006;min-height:0;padding:10px 14px}.krt{font-size:18px;margin-bottom:4px}.krz b{font-size:28px}.krl{height:10px;margin-top:6px}.kg{gap:12px}}
+@media(max-width:640px){.kl{padding:12px 8px}.kfs{gap:8px}.kfb{display:none}.kr{grid-template-columns:1fr 70px 1fr}.kz{flex-direction:column;gap:6px;align-items:flex-start}.kr .kz-v{flex-direction:column;align-items:flex-end}.kz0{align-items:center}.kr .kz0.kz-v{align-items:center}.ke{font-size:13px;hyphens:manual}.ks3 button{width:42px}.ks3 output{min-width:32px}.kexs{grid-template-columns:1fr;gap:18px}.kkt>span{width:100%}.kkt>span .btn{flex:1}.kkt .tz{width:100%}.kkt .tz button{flex:1}}
+@media(max-width:1100px){body.kampfda #topBtn{display:none!important}}
+@media(max-width:350px){.kr{grid-template-columns:1fr 58px 1fr}.ks3 button{width:38px}.ks3 output{min-width:26px}.ke{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.krl i{transition:none}}
+@media print{#kampf,.klk,.kwi{display:none}}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
