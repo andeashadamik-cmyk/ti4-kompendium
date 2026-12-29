@@ -305,17 +305,20 @@ function renderAsMe(){var el=D.getElementById('asMe');if(!el)return;var h='';
 
 /* ---------- Startseite ---------- */
 var home=D.getElementById('home');
-home.innerHTML='<div class="home-hero'+(window.TI4START?' band':'')+'"><div class="kick">TWILIGHT IMPERIUM 4 · GRUNDSPIEL · PROPHEZEIUNG DER KÖNIGE · CODEX · THUNDER\'S EDGE</div><h1>Strategie-Kompendium</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft.</p><div class="hcta"><a class="hc1" href="#zcb">Meine Fraktion finden</a><a class="hc2" href="#zhl">Spiel lernen</a></div></div>'+
+/* Werkzeuge: Ziel, Zeichen, Name, Erklärung, Kurzname auf der Galaxiekarte */
+var WZ=[
+ ['#galerie','<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>','Alle Fraktionen','Alle 30 auf einen Blick, mit Filtern','Übersicht'],
+ ['#zcb','<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.9.4-1.3 1-1.3 2M12 17h.01"/>','Fraktionsberater','6 Fragen, 3 passende Fraktionen','Berater'],
+ ['#zd','<circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-1.5 2.6 7 .4 11.5-2.6s7.5-6.8 5.5-7.4"/>','Am Spieltisch','Eure Fraktionen, Nachbarn, Gegner','Spieltisch'],
+ ['#zst','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>','Spielhilfe','Rundenablauf &amp; Timing zum Nachschlagen','Spielhilfe'],
+ ['#zcmp','<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>','Vergleichen','Zwei Fraktionen nebeneinander','Vergleich'],
+ ['#zhl','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>','Grundlagen lernen','Der Lernpfad in 15 Schritten – unten','Lernen']];
+function wzIc(x){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>'}
+home.innerHTML='<div class="gx"><div class="gx-l"><div class="gx-k"><h1>Wähle dein Volk</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft.</p><div class="gx-w"><a href="#zcb">Meine Fraktion finden</a><a href="#zhl">Spiel lernen</a></div></div><div class="gx-d"></div></div><div class="gx-m" role="group" aria-label="Galaxiekarte mit allen Fraktionen"></div></div>'+
  '<div id="hLists"></div>'+
- '<div class="tiles'+(window.TI4START?' mitbild':'')+'">'+
- '<a class="tile" href="#galerie" data-scroll="1" style="--sk:var(--sk-fraktion);--tc:#5cc8ff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>Alle Fraktionen</b><span>Alle 30 auf einen Blick, mit Filtern</span></a>'+
- '<a class="tile" href="#zcb" style="--sk:var(--sk-zc);--tc:#f0c24a"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.9.4-1.3 1-1.3 2M12 17h.01"/></svg></div><b>Fraktionsberater</b><span>6 Fragen, 3 passende Fraktionen</span></a>'+
- '<a class="tile" href="#zd" style="--sk:var(--sk-zag);--tc:#ff9f43"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-1.5 2.6 7 .4 11.5-2.6s7.5-6.8 5.5-7.4"/></svg></div><b>Am Spieltisch</b><span>Eure Fraktionen, Nachbarn, Gegner</span></a>'+
- '<a class="tile" href="#zst" style="--sk:var(--sk-zst);--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><b>Spielhilfe</b><span>Rundenablauf &amp; Timing zum Nachschlagen</span></a>'+
- '<a class="tile" href="#zcmp" style="--sk:var(--sk-zc);--tc:#a98bff"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div><b>Vergleichen</b><span>Zwei Fraktionen nebeneinander</span></a>'+
- '<a class="tile" href="#zhl" style="--sk:var(--sk-zhl);--tc:#4fe0a0"><div class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></div><b>Grundlagen lernen</b><span>Der Lernpfad in 15 Schritten – unten</span></a></div>'+
- '<div class="hrow" id="lernpfad"><h2>Dein Lernpfad</h2><small id="lpInfo">15 Grundlagen-Schritte, danach deine Fraktion</small><a class="lpnext" id="lpNext" href="#zhl">Los geht’s →</a></div><ol class="lpath lp8'+(window.TI4START?' mitbild':'')+'"><li><a href="#zhl" style="--sk:var(--sk-zhl)"><span class="ln">1</span><b>Begriffe</b></a></li><li><a href="#za" style="--sk:var(--sk-za)"><span class="ln">2</span><b>Strategie</b></a></li><li><a href="#zsk" style="--sk:var(--sk-zsk)"><span class="ln">3</span><b>Strategiekarten</b></a></li><li><a href="#zau" style="--sk:var(--sk-zau)"><span class="ln">4</span><b>Aufträge</b></a></li><li><a href="#ztb" style="--sk:var(--sk-ztb)"><span class="ln">5</span><b>Technologien</b></a></li><li><a href="#zak" style="--sk:var(--sk-zak)"><span class="ln">6</span><b>Aktionskarten</b></a></li><li><a href="#zag" style="--sk:var(--sk-zag)"><span class="ln">7</span><b>Agenden</b></a></li><li><a href="#zc" style="--sk:var(--sk-zc)"><span class="ln">8</span><b>Fraktion wählen</b></a></li><li><a href="#zb" style="--sk:var(--sk-zb)"><span class="ln">9</span><b>Expedition</b></a></li><li><a href="#zge" style="--sk:var(--sk-zge)"><span class="ln">10</span><b>Ereignisse</b></a></li><li><a href="#zex" style="--sk:var(--sk-zex)"><span class="ln">11</span><b>Erkundung</b></a></li><li><a href="#zrel" style="--sk:var(--sk-zrel)"><span class="ln">12</span><b>Relikte</b></a></li><li><a href="#zlp" style="--sk:var(--sk-zlp)"><span class="ln">13</span><b>Legendäre Planeten</b></a></li><li><a href="#zd" style="--sk:var(--sk-zd)"><span class="ln">14</span><b>Tisch &amp; Gegner</b></a></li><li><a href="#zcmp" style="--sk:var(--sk-zcmp)"><span class="ln">15</span><b>Vergleichen</b></a></li><li><a href="#galerie" class="lpgo"><span class="ln">→</span><b>Fraktion lesen</b></a></li></ol>'+
- '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small><a class="lpnext" href="#zcb">Welche passt zu mir? →</a></div>'+
+ '<div class="wege"><div id="lernpfad"><h2>Neu bei Twilight Imperium?</h2><p id="lpInfo">15 kurze Schritte, danach deine Fraktion.</p><ol class="lw"><li><a href="#zhl"><i>1</i>Begriffe</a></li><li><a href="#za"><i>2</i>Strategie</a></li><li><a href="#zsk"><i>3</i>Strategiekarten</a></li><li><a href="#zau"><i>4</i>Aufträge</a></li><li><a href="#ztb"><i>5</i>Technologien</a></li><li><a href="#zak"><i>6</i>Aktionskarten</a></li><li><a href="#zag"><i>7</i>Agenden</a></li><li><a href="#zc"><i>8</i>Fraktion wählen</a></li><li><a href="#zb"><i>9</i>Expedition</a></li><li><a href="#zge"><i>10</i>Ereignisse</a></li><li><a href="#zex"><i>11</i>Erkundung</a></li><li><a href="#zrel"><i>12</i>Relikte</a></li><li><a href="#zlp"><i>13</i>Legendäre Planeten</a></li><li><a href="#zd"><i>14</i>Tisch &amp; Gegner</a></li><li><a href="#zcmp"><i>15</i>Vergleichen</a></li></ol><a class="lpnext" id="lpNext" href="#zhl">Los geht’s</a></div>'+
+ '<div><h2>Heute wird gespielt?</h2><p>Das brauchst du am Tisch.</p><ul class="wl">'+[2,3,4,1].map(function(i){var w=WZ[i];return '<li><a href="'+w[0]+'">'+wzIc(w[1])+'<b>'+w[2]+'</b><span>'+w[3]+'</span></a></li>'}).join('')+'</ul></div></div>'+
+ '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small><a class="lpnext" href="#zcb">Welche passt zu mir?</a></div>'+
  '<div class="filters"><input id="gQ" type="search" placeholder="Name oder Spielstil filtern, z. B. „Handel“ …" aria-label="Fraktionen filtern"><button type="button" id="gMore" aria-expanded="false">Filter &amp; Sortierung<span></span></button>'+
  '<div class="fgroup" data-k="o" role="group" aria-label="Erweiterung"><button type="button" data-v="" aria-pressed="true">Alle</button><button type="button" data-v="base">Grundspiel</button><button type="button" data-v="pok">Prophezeiung</button><button type="button" data-v="te">Thunder\'s Edge</button></div>'+
  '<div class="fgroup" data-k="d" role="group" aria-label="Schwierigkeit"><button type="button" data-v="" aria-pressed="true">Jede Schwierigkeit</button><button type="button" data-v="Niedrig">Leicht</button><button type="button" data-v="Mittel">Mittel</button><button type="button" data-v="Hoch">Schwer</button></div>'+
@@ -426,8 +429,40 @@ function renderHomeLists(){var h='',K='';
   else if(b.classList.contains('rav')){var a=D.getElementById('cA'),c=D.getElementById('cB');a.value=W.dataset.a;c.value=W.dataset.b;a.dispatchEvent(new Event('change'));location.hash='zcmp'}});
  frage(false);})();
 
+/* ---------- Galaxiekarte: Mecatol Rex, 6 Werkzeuge, 12 Völker der Erweiterungen, 18 aus Grundspiel und Codex ---------- */
+(function(){var G=home.querySelector('.gx'),M=G&&G.querySelector('.gx-m'),I=G&&G.querySelector('.gx-d');if(!M)return;
+ var K={jolnar:'Jol-Nar',creuss:'Creuss',l1z1x:'L1Z1X',letnev:'Letnev',hacan:'Hacan',muaat:'Muaat',yin:'Yin',yssaril:'Yssaril',saar:'Saar',sol:'Sol',xxcha:'Xxcha',mentak:'Mentak',naalu:'Naalu',nekro:'Nekro',sardakk:'Sardakk',winnu:'Winnu',arborec:'Arborec',empyrean:'Empyrean',nomad:'Nomade',keleres:'Keleres',argent:'Argent',mahact:'Mahact',naazrokha:'Naaz-Rokha',titans:'Titanen',cabal:'Vuil’Raith',deepwrought:'Scholarat',firmament:'Firmament',bastion:'Bastion',crimson:'Rebellion',ralnel:'Ral Nel'};
+ function ring(n){var S=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],q=0,r=-n,o=[];for(var i=0;i<6;i++)for(var j=0;j<n;j++){o.push([q,r]);q+=S[i][0];r+=S[i][1]}return o}
+ var innen=[],aussen=[];F.forEach(function(f){var o=oKey(f.origin);(!/CODEX/i.test(f.origin)&&o!=='base'?innen:aussen).push(f)});
+ function feld(p,cls,cc,inh){return ' class="hx'+cls+'" style="--cc:'+cc+';left:'+(50+150*p[0]/11).toFixed(3)+'%;top:'+(50+173.205*(p[1]+p[0]/2)/12.124).toFixed(3)+'%"><span>'+inh+'</span>'}
+ function volk(f,p){return '<a href="#'+f.id+'" data-id="'+f.id+'" aria-label="'+esc(f.name)+'"'+feld(p,'',f.c,(hatBild(f.id,'wappen')?'<i class="w bi-'+f.id+'-wappen"></i>':'<i class="w">'+f.code+'</i>')+'<b>'+(K[f.id]||esc(f.name.replace(/^(Das|Die|Der) /,'')))+'</b>')+'</a>'}
+ var h='',R=[ring(1),ring(2),ring(3)];
+ h+=WZ.map(function(w,i){return '<a href="'+w[0]+'" data-w="'+i+'" aria-label="'+w[2]+'"'+(i?'':' data-scroll="1"')+feld(R[0][i],' t','#8290bb',wzIc(w[1])+'<b>'+w[4]+'</b>')+'</a>'}).join('');
+ h+='<button type="button" data-m="1" aria-label="Zufällige Fraktion wählen"'+feld([0,0],' mr sy-mecatol','#ffd166','<b>Zufall</b>')+'</button>';
+ h+=innen.map(function(f,i){return R[1][i]?volk(f,R[1][i]):''}).join('')+aussen.map(function(f,i){return R[2][i]?volk(f,R[2][i]):''}).join('');
+ M.innerHTML=h;
+ function zeig(x){var a=M.querySelector('.an');if(a===x)return;if(a)a.classList.remove('an');x.classList.add('an');var f=FI[x.dataset.id],w=WZ[x.dataset.w];
+  I.className='gx-d'+(f&&hatBild(f.id,'held')?'':' ohne');I.style.setProperty('--cc',f?f.c:w?'#8290bb':'#ffd166');
+  I.innerHTML=f?(hatBild(f.id,'held')?'<div class="p bi-'+f.id+'-held" aria-hidden="true"></div>':'')+'<h2>'+esc(f.name)+'</h2><p class="s">'+esc(/CODEX/i.test(f.origin)?'Codex':ONAME[oKey(f.origin)])+', '+esc((DIFFN[f.diff]||f.diff).toLowerCase())+'</p><p>'+esc(f.quote)+'</p><a href="#'+f.id+'">Fraktion öffnen</a>':
+   w?'<h2>'+w[2]+'</h2><p>'+w[3]+'</p><a href="'+w[0]+'"'+(x.dataset.scroll?' data-scroll="1"':'')+'>Öffnen</a>':'<h2>Mecatol Rex entscheidet</h2><p>Klicke auf die Mitte, und der Zufall wählt ein Volk für dich.</p>'}
+ var vor=null;
+ M.addEventListener('pointerdown',function(){vor=M.querySelector('.an')});
+ M.addEventListener('mouseover',function(e){var x=e.target.closest('.hx');if(x&&!matchMedia('(hover: none)').matches)zeig(x)});
+ M.addEventListener('focusin',function(e){var x=e.target.closest('.hx');if(x&&x.matches(':focus-visible'))zeig(x)});
+ /* Am Handy zeigt das erste Antippen die Kurzinfo, das zweite öffnet */
+ M.addEventListener('click',function(e){var x=e.target.closest('.hx');if(!x)return;
+  if(x.dataset.m){var L=M.querySelectorAll('[data-id]:not(.an)');zeig(L[Math.floor(Math.random()*L.length)]);return}
+  if(e.detail&&matchMedia('(hover: none)').matches&&vor!==x){e.preventDefault();e.stopPropagation();zeig(x)}});
+ zeig(M.querySelector('[data-id="'+((P.recent&&FI[P.recent[0]])?P.recent[0]:'sol')+'"]')||M.querySelector('[data-id]'))})();
+
+/* ---------- Heimatsystem groß ansehen ---------- */
+D.addEventListener('click',function(e){var b=e.target.closest('.ht');if(!b||!window.HTMLDialogElement)return;
+ var d=D.createElement('dialog');d.className='htg';d.setAttribute('aria-label',b.getAttribute('aria-label').replace(' vergrößern',''));
+ d.innerHTML='<div class="'+b.className.replace('ht ','')+'"></div><button type="button">Schließen</button>';D.body.appendChild(d);
+ d.addEventListener('click',function(){d.close()});d.addEventListener('close',function(){d.remove();b.focus()});d.showModal()});
+
 /* ---------- Bewegtes Startbild: ohne Ton, anhaltbar; sonst bleibt das Standbild ---------- */
-(function(){var H=home.querySelector('.home-hero.band');if(!H||!window.TI4FILM||TI4FILM.indexOf('start')<0||!('IntersectionObserver' in window))return;
+(function(){var H=home.querySelector('.gx');if(!H||!window.TI4FILM||TI4FILM.indexOf('start')<0||!('IntersectionObserver' in window))return;
  var spar=navigator.connection&&navigator.connection.saveData,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,an=P.film===undefined?!(spar||ruhig):P.film,sicht=false,box=null,v=null;
  var b=D.createElement('button');b.type='button';b.className='bfb';H.appendChild(b);
  function knopf(){var t=an?'Bewegtes Bild anhalten':'Bewegtes Bild abspielen';b.title=t;b.setAttribute('aria-label',t);b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(an?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z')+'"/></svg>'}
@@ -845,7 +880,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
    c.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs,.gl,button'))return;var zu=c.classList.contains('uxkz');if(zu)klapp(c,false);else if(h.contains(e.target))klapp(c,true)})});
   if(n){var b=D.createElement('div');b.className='uxbar fkbar';b.setAttribute('role','group');b.setAttribute('aria-label','Ansicht der Karten');b.innerHTML='<span class="fkt">Antippen zeigt mehr</span><div class="uxg uxr"><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
    b.addEventListener('click',function(e){var x=e.target.closest('.uxt');if(x)setAnsicht(x.dataset.a==='zu')});
-   var i=t.querySelector(':scope > .inreiter');t.insertBefore(b,i?i.nextSibling:t.firstChild)}})}
+   var i=t.querySelector(':scope > .inreiter');if(i)i.appendChild(b);else t.insertBefore(b,t.firstChild)}})}
  function bar(pg){var tree=pg.querySelector('.ttree');if(!tree||pg.querySelector('.uxbar'))return;
   var cards=[].slice.call(pg.querySelectorAll('.ftgrid > .card[id]'));if(cards.length<4)return;
   var vds=[],eds=[];cards.forEach(function(c){c._vd=vdOf(c);c._ed=edOf(c);if(c._vd&&vds.indexOf(c._vd)<0)vds.push(c._vd);if(c._ed&&eds.indexOf(c._ed)<0)eds.push(c._ed)});
@@ -887,10 +922,10 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
    var pb=f.parentNode.querySelector('.uxprog');if(pb){pb.querySelector('.uxpf').style.width=Math.round(done/NCH*100)+'%';
     pb.querySelector('.uxpt').textContent=done+' von '+NCH+' Kapiteln gelesen'+(r?' · dieses ✓':'');
     var mb=pb.querySelector('.uxmk');mb.textContent=r?'Als ungelesen markieren':'Als gelesen markieren';mb.setAttribute('aria-pressed',r?'true':'false')}});
-  var nx=null;CH.forEach(function(f){var r=S.read.indexOf(f.id)>-1,a=D.querySelector('.lp8 a[href="#'+f.id+'"]');if(!r&&!nx)nx=f;if(a){a.classList.toggle('fertig',r);a.classList.remove('dran')}});
-  var na=nx&&D.querySelector('.lp8 a[href="#'+nx.id+'"]'),ln=D.getElementById('lpNext'),li=D.getElementById('lpInfo');if(na)na.classList.add('dran');
-  if(ln){ln.href=nx?'#'+nx.id:'#galerie';ln.textContent=!nx?'Fraktion lesen →':done?'Weiter mit Schritt '+(CH.indexOf(nx)+1)+' →':'Los geht’s →'}
-  if(li)li.textContent=done?done+' von '+NCH+' Schritten gelesen':NCH+' Grundlagen-Schritte, danach deine Fraktion';
+  var nx=null;CH.forEach(function(f){var r=S.read.indexOf(f.id)>-1,a=D.querySelector('.lw a[href="#'+f.id+'"]');if(!r&&!nx)nx=f;if(a){a.classList.toggle('fertig',r);a.classList.remove('jetzt')}});
+  var na=nx&&D.querySelector('.lw a[href="#'+nx.id+'"]'),ln=D.getElementById('lpNext'),li=D.getElementById('lpInfo');if(na)na.classList.add('jetzt');
+  if(ln){ln.href=nx?'#'+nx.id:'#galerie';ln.textContent=!nx?'Fraktion lesen':done?'Weiter mit Schritt '+(CH.indexOf(nx)+1):'Los geht’s'}
+  if(li)li.textContent=done?done+' von '+NCH+' Schritten gelesen.':NCH+' kurze Schritte, danach deine Fraktion.';
   var sm=D.querySelector('aside details.ag[data-g="grund"] > summary .agt');if(sm){var c=sm.querySelector('.uxcnt');if(!c){c=D.createElement('span');c.className='uxcnt';sm.appendChild(c)}c.textContent=done+' von '+NCH+' gelesen';D.querySelector('aside').style.setProperty('--lp',Math.round(done/NCH*100)+'%')}}
  function mark(id,on){var i=S.read.indexOf(id);if(on&&i<0)S.read.push(id);if(!on&&i>-1)S.read.splice(i,1);save();renderProg()}
  CH.forEach(function(f){var pb=D.createElement('div');pb.className='uxprog';

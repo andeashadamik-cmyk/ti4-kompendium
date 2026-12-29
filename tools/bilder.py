@@ -2,7 +2,8 @@
 
 Bilder liegen in bilder/<fraktion>/ als wappen.webp, agent.webp, kommandant.webp, held.webp.
 Weitere Porträts: agent2/agent3 (Nomade: drei Agenten-Karten) und held2/held3 (Keleres: drei
-mögliche Helden auf einer Karte).
+mögliche Helden auf einer Karte). heimat.webp ist das Original-Systemfeld der Heimat; heimat2 zeigt
+bei Firmament die Obsidian-Seite. Keleres nutzt die Felder von Mentak, Xxcha und Argent.
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
 Stimmungsbilder (KI-erzeugt mit Higgsfield) liegen in bilder/stimmung/: start.webp für die
 Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.webp = Agendakarten.
@@ -16,9 +17,9 @@ Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
 import re, json, base64
 from pathlib import Path
 
-ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3')
+ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3', 'heimat', 'heimat2')
 NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
-HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen, Porträts und Spielsymbole © Fantasy Flight Games / Asmodee.</p>'
+HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen, Porträts, Systemfelder und Spielsymbole © Fantasy Flight Games / Asmodee.</p>'
 HINWEIS_START = HINWEIS.replace('</p>', ' Stimmungs- und Schaubilder mit KI erstellt.</p>')
 
 
@@ -60,7 +61,7 @@ def stimmung_einbauen(seite, bilder, einzeldatei, film=()):
         kapitel = name.split('_')
         if len(kapitel) > 1: wurzel += [f'--{art}-{x}:var(--{art}-{name})' for x in kapitel]
         if art == 'sk': continue
-        if name == 'start': css.append('.home-hero{--band:var(--st-start)}'); continue
+        if name == 'start': css.append('.gx{--band:var(--st-start)}'); continue
         if name == 'fraktion': css.append('.fpage .fhead{--band:var(--st-fraktion)}'); continue
         for x in kapitel:
             if f'class="fhead" id="{x}"' not in seite: raise SystemExit(f'FEHLER: bilder/stimmung/{k}.webp – Kapitel „{x}“ gibt es nicht')

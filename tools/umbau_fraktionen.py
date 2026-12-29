@@ -102,11 +102,11 @@ class Umbau:
 
     @staticmethod
     def titel(chunk, n, t):
-        return re.sub(r'^(<div class="sub" id="[^"]+">)[^<]*', lambda m: m.group(1) + '%d · %s' % (n, t), chunk, count=1)
+        return re.sub(r'^(<div class="sub" id="[^"]+">)[^<]*', lambda m: m.group(1) + t, chunk, count=1)
 
     @staticmethod
     def inreiter(text, links):
-        return '<p class="inreiter"><b>In diesem Reiter:</b> %s <span>%s</span></p>' % (text, ' · '.join('<a href="#%s">%s</a>' % l for l in links))
+        return '<div class="inreiter">%s<span class="spr">%s</span></div>' % ('<p>%s</p>' % text if text else '', ' '.join('<a href="#%s">%s</a>' % l for l in links))
 
     # ---------- Kopfleiste ----------
     def quantensprung(self, x, fid, name):
@@ -143,8 +143,14 @@ class Umbau:
         trs = ''.join('<tr%s><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % r for r in rows)
         hv = strip(tiles['Heimat']); pm = re.search(r'\((.*?)\)', hv)
         extra = pm.group(1) if pm else (hv if hv.startswith('je nach') else '')
+        heim = {'keleres': [('mentak', '', 'Mentak'), ('xxcha', '', 'Xxcha'), ('argent', '', 'Argent')],
+                'firmament': [(fid, '', 'Als Firmament'), (fid, '2', 'Als Obsidian')]}.get(fid, [(fid, '', '')])
+        pn = ', '.join(strip(r[1]) for r in rows if not r[0])
+        feld = '<div class="hts n%d%s">%s</div>' % (len(heim), ' obs' if fid == 'firmament' else '', ''.join(
+            '<figure><button type="button" class="ht bi-%s-heimat%s" aria-label="Heimatsystem vergrößern: %s"></button>%s</figure>'
+            % (h, z, H.escape(t or H.unescape(pn)), '<figcaption>%s</figcaption>' % t if t else '') for h, z, t in heim))
         home = ('<div class="stat st-home"><div class="st-h"><small>Heimatsystem%s</small>%s</div>'
-                '<table class="hsys"><tr><th>Planet</th><th class="n">Ressourcen</th><th class="n">Einfluss</th></tr>%s</table>'
+                + feld.replace('%', '%%') + '<table class="hsys"><tr><th>Planet</th><th class="n">Ressourcen</th><th class="n">Einfluss</th></tr>%s</table>'
                 '<p class="st-note">%s</p><p class="st-leg">%s</p></div>') % (' · ' + extra if extra else '', mk, trs, ps[0], ps[1] if len(ps) > 1 else '')
         sa = re.search(r'<div class="card "><h3>Startaufstellung</h3>(.*?)</div>', x)
         chips = ''.join('<span class="uchip">%s</span>' % u.strip() for u in re.split(r'\s·\s', sa.group(1)))
@@ -239,14 +245,22 @@ class Umbau:
         _, ld = self.panel(x, 'ld', 'win'); _, win = self.panel(x, 'win', 'qc')
         assert set(ov) == {'fn', 'sw', 'bt'} and set(r1) == {'r1', 'te', 'ft', 'ex'} and set(ld) == {'ld', 'un', 'dp'} and set(win) == {'ph', 'mu', 'er', 'ck'}, 'unerwartete Abschnitte'
         ovpre = re.sub(r'^<p class="inreiter">.*?</p>', '', ovpre, count=1)
+        # Leitsatz und Kurzerklärung stehen ohne Kasten am Anfang
+        ovpre, k = re.subn(r'(<div class="quote">.*?</div>)(.*?)<div class="card" style="[^"]*"><h3 class="ich">(?:<svg.*?</svg>)?(Kurz erklärt für Einsteiger</h3><p)[^>]*>(.*?</p>)</div>',
+                           r'<div class="kurz">\1<h3 class="nurvor">\3>\4</div>\2', ovpre, count=1, flags=re.S)
+        assert k == 1, 'Kurzerklärung nicht gefunden'
+        # Hinweis auf uneinige Quellen erst nach der Geschichte
+        bw = re.search(r'<div class="card box-w".*?</div>', ovpre[:ovpre.index('<div class="kurz">')], re.S)
+        if bw: ovpre = ovpre.replace(bw.group(0), '', 1).replace('</details>', '</details>' + bw.group(0), 1)
         fn = ov['fn'].replace('Wie die Fraktion startet und welche Sonderregeln sie hat.',
                               'Welche Sonderregeln die Fraktion hat – ihre Fähigkeiten auf dem Fraktionsbogen. Die Startaufstellung steht oben in der Kopfleiste.')
         bt = re.match(r'<div class="sub" id="[^"]+">\d+ · ([^<]*)', ov['bt']).group(1)
         T = self.titel
+        e = ovpre.index('</p></div>', ovpre.index('<div class="kurz">')) + len('</p></div>')
         OV = ('<div class="tabp" data-tab="ov" role="tabpanel">' +
-              self.inreiter('Wer die Fraktion ist, was sie kann und wo sie stark ist.',
+              ovpre[:e] + self.inreiter('',
                             [(fid + '-sw', 'Stärken &amp; Schwächen'), (fid + '-fn', 'Fraktionsfähigkeiten'), (fid + '-ft', 'Fraktionstechnologien'), (fid + '-bt', bt), (fid + '-dp', 'Vertragskarte')]) +
-              ovpre + T(ov['sw'], 1, 'Stärken &amp; Schwächen') + T(fn, 2, 'Fraktionsfähigkeiten') + T(r1['ft'], 3, 'Fraktionstechnologien') +
+              ovpre[e:] + T(ov['sw'], 1, 'Stärken &amp; Schwächen') + T(fn, 2, 'Fraktionsfähigkeiten') + T(r1['ft'], 3, 'Fraktionstechnologien') +
               T(ov['bt'], 4, bt) + T(ld['dp'], 5, 'Vertragskarte') + '</div>')
         LD = ('<div class="tabp" data-tab="ld" role="tabpanel">' +
               self.inreiter('Deine Sonderfiguren: Anführer, Mech und Flaggschiff.', [(fid + '-ld', 'Agent · Kommandant · Held'), (fid + '-un', 'Mech &amp; Flaggschiff')]) +
@@ -257,7 +271,7 @@ class Umbau:
         TE = (T(te[:m.start()], 1, 'Technologiebaum') + '<div class="card"><h3>Empfohlene Reihenfolge</h3>' + m.group(1) +
               '<p class="hint" style="margin:10px 0 0">Was die einzelnen Technologien bringen und warum sie hier stehen, erklärt der <a href="#%s-tp">Praxis-Check</a> darunter. Den kompletten Baum aller Farben findest du im Kapitel <a href="#zt2">Technologien</a>.</p></div>' % fid +
               te[m.end():] +
-              '<div class="sub" id="%s-tp">2 · Praxis-Check: Darum lohnen sich diese Technologien<span class="mk mk-e">◆ EINSCHÄTZUNG</span></div>' % fid +
+              '<div class="sub" id="%s-tp">Praxis-Check: Darum lohnen sich diese Technologien<span class="mk mk-e">◆ EINSCHÄTZUNG</span></div>' % fid +
               '<p class="hint hinfo" style="margin:-4px 0 10px">%sJede Technologie aus deinem Pfad: was sie macht, warum sie für diese Fraktion gut ist und ein Tipp für die Praxis. Regeltexte und Tipps stammen aus den Technologie- und Fraktionstechnologie-Karten des Kompendiums.</p>' % self.HI +
               self.praxis(fid, fname, te, r1['ft']))
         TECH = ('<div class="tabp" data-tab="tech" role="tabpanel">' +
