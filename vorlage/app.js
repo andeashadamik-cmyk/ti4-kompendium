@@ -739,18 +739,18 @@ window.TI4TECHWEG=TECHWEG;
 (function(){var W=D.getElementById('tisch'),R=D.getElementById('runde'),N=D.getElementById('nOut'),SW=D.getElementById('spWahl');if(!W||!R||!N)return;
  var LS='ti4partie',O=window.TI4OPP,PA=window.TI4PAIR,AD=window.TI4ADV,SE=window.TI4SELF,TY=window.TI4TYP;
  function leer(n){var a=[];for(var i=0;i<n;i++)a.push({f:'',p:0});return a}
- function neu(){return {n:6,s:leer(6),r:1,p:0,c:[],sp:-1,z:10,m:false,an:false,los:false}}
+ function neu(){return {n:6,s:leer(6),r:1,p:0,c:[],sp:-1,z:10,m:false,an:false,los:false,sk:[],us:[],pa:[],zug:'',sek:0,tg:[],nul:'',ho:[],ab:{nr:1,v:{}},h:[]}}
  var T=neu(),platz=-1,filter='',alle=false,sicher=false;
  function gut(d){return d&&d.n>=3&&d.n<=8&&Array.isArray(d.s)&&d.s.length===d.n&&d.s.every(function(x){return x&&(x.f===''||FI[x.f])})}
  try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(gut(d)){for(var k in d)T[k]=d[k]}
   else{/* Auswahl aus früheren Versionen übernehmen */var a=JSON.parse(localStorage.getItem('ti4tisch')||'null');if(a&&a.sel&&a.sel.length){var L=a.sel.filter(function(x){return FI[x]}).slice(0,8);T.n=Math.max(3,L.length);T.s=leer(T.n);L.forEach(function(x,i){T.s[i].f=x});T.an=!!a.on}}}catch(e){}
- if(!Array.isArray(T.c))T.c=[];
+ ['c','sk','us','pa','tg','ho','h'].forEach(function(k){if(!Array.isArray(T[k]))T[k]=[]});if(!T.ab||!T.ab.v)T.ab={nr:1,v:{}};
  function sichern(){try{localStorage.setItem(LS,JSON.stringify(T))}catch(e){}}
  function da(){return T.s.filter(function(x){return x.f})}
  function kurz(id){return id==='crimson'?'Rebellion':id==='bastion'?'Bastion':O[id]?O[id].n:FI[id].name}
  function pic(id,c){return hatBild(id,'held')?'<span class="'+c+' bi-'+id+'-held" aria-hidden="true"></span>':'<span class="'+c+'" aria-hidden="true">'+FI[id].code+'</span>'}
  var PH=[
-  {n:'Strategiephase',k:'Strategie',t:'Strategiekarten wählen',l:function(){return ['Der Sprecher wählt zuerst, dann reihum im Uhrzeigersinn.',T.n<=4?'Zu '+(T.n===3?'dritt':'viert')+' nimmt jeder 2 Strategiekarten, in zwei Runden.':'Jeder nimmt 1 Strategiekarte.','Auf jede übrige Karte kommt 1 Handelsware.',T.n<=4?'Zugreihenfolge festlegen: Bei zwei Karten zählt die niedrigere Zahl.':'Zugreihenfolge festlegen: niedrigste Zahl zuerst.']}},
+  {n:'Strategiephase',k:'Strategie',t:'Strategiekarten wählen',l:function(){return ['Der Sprecher wählt zuerst, dann reihum im Uhrzeigersinn.',proK()>1?'Zu dritt oder viert nimmt jeder 2 Strategiekarten, in zwei Runden.':'Jeder nimmt 1 Strategiekarte.','Auf jede übrige Karte kommt 1 Handelsware.',proK()>1?'Zugreihenfolge festlegen: Bei zwei Karten zählt die niedrigere Zahl.':'Zugreihenfolge festlegen: niedrigste Zahl zuerst.']}},
   {n:'Aktionsphase',k:'Aktion',t:'Reihum je 1 Aktion, bis alle gepasst haben',l:function(){return ['Reihum genau eine Aktion: Taktik, Strategie oder Material („AKTION:“).','Bei jeder Strategieaktion fragen: Wer nutzt die Sekundärfähigkeit?','Passen geht erst, wenn die eigene Strategiekarte benutzt ist.','Alle haben gepasst.']}},
   {n:'Statusphase',k:'Status',t:'Werten und aufräumen',l:function(){return ['Aufträge werten, in Initiativreihenfolge: je höchstens 1 öffentlichen und 1 geheimen.','Der Sprecher deckt einen öffentlichen Auftrag auf.','Jeder zieht 1 Aktionskarte.','Kommandomarker vom Spielplan zurücknehmen.','2 Kommandomarker erhalten und alle neu verteilen.','Karten bereit machen.','Einheiten reparieren.','Strategiekarten zurücklegen.']}},
   {n:'Agendaphase',k:'Agenda',t:'Zwei Abstimmungen',l:function(){return ['Erste Agenda aufdecken, vorlesen und abstimmen. Der Sprecher stimmt zuletzt.','Ergebnis abhandeln.','Zweite Agenda aufdecken, vorlesen und abstimmen.','Ergebnis abhandeln, danach alle Planeten bereit machen.']}}];
@@ -781,22 +781,81 @@ window.TI4TECHWEG=TECHWEG;
  function schliesse(){var i=platz;platz=-1;filter='';tisch();var b=W.querySelector('.tps[data-i="'+i+'"]');if(b)b.focus({preventScroll:true})}
 
  /* --- Rundenbegleiter --- */
- function sieger(){return T.s.filter(function(x){return x.f&&x.p>=T.z})}
+ var SKN=['Führungsstärke','Diplomatie','Politik','Infrastruktur','Handel','Kriegsführung','Technologie','Imperium'],SKI=['leadership','diplomacy','politics','construction','trade','warfare','technology','imperial'],
+  SKC=['#ff6b6b','#ff9f43','#e8c43a','#3fcf7f','#4fe0a0','#4aa8ff','#7d97ff','#c9a2ff'],
+  AUF=[].map.call(D.querySelectorAll('.tcard[id^="pa-"]'),function(k){return {id:k.id,n:k.querySelector('h3').textContent.trim(),t:k.querySelector('.rule').textContent.trim(),p:/STUFE II\b/.test(k.querySelector('.tag').textContent)?2:1}}),AI={},UN=[],wach=null;
+ AUF.forEach(function(a){AI[a.id]=a});
+ function sitz(id){for(var i=0;i<T.s.length;i++)if(T.s[i].f===id)return i;return -1}
+ function ids(){return da().map(function(x){return x.f})}
+ function proK(){return da().length<=4?2:1}
+ function rum(i){/* im Uhrzeigersinn ab Platz i */var o=[];for(var k=0;k<T.n;k++){var f=T.s[(i+k)%T.n].f;if(f)o.push(f)}return o}
+ function karten(id){return [0,1,2,3,4,5,6,7].filter(function(k){return id&&T.sk[k]===id})}
+ function hatSp(){return T.sp>-1&&T.s[T.sp]&&T.s[T.sp].f}
+ function waehlt(){if(!hatSp())return '';var L=rum(T.sp);for(var r=0;r<proK();r++)for(var i=0;i<L.length;i++)if(karten(L[i]).length<=r)return L[i];return ''}
+ function verteilt(){return ids().every(function(f){return karten(f).length>=proK()})}
+ function nul(){return T.nul&&sitz(T.nul)>-1?T.nul:sitz('naalu')>-1?'naalu':''}
+ function ini(id){var k=karten(id);return id===nul()?0:k.length?k[0]+1:99}
+ function folge(){return rum(0).sort(function(a,b){return ini(a)-ini(b)})}
+ function amZug(){var L=folge().filter(function(f){return T.pa.indexOf(f)<0});return L.indexOf(T.zug)>-1?T.zug:L[0]||''}
+ function naechster(id){var L=folge(),i=L.indexOf(id);for(var k=1;k<=L.length;k++){var f=L[(i+k)%L.length];if(T.pa.indexOf(f)<0)return f}return ''}
+ function ware(k){return T.tg[k]||0}
+ function pkt(id,d){var x=T.s[sitz(id)];if(x)x.p=Math.max(0,Math.min(20,x.p+d))}
+ function putz(){/* nur, was zu den Fraktionen am Tisch gehört */var L=ids(),da1=function(f){return L.indexOf(f)>-1};for(var k=0;k<8;k++)if(T.sk[k]&&!da1(T.sk[k])){T.sk[k]='';T.us[k]=0}T.pa=T.pa.filter(da1);T.ho=T.ho.filter(function(a){return a&&AI[a.id]});T.ho.forEach(function(a){a.w=(a.w||[]).filter(da1)})}
+ function sieger(){return da().filter(function(x){return x.p>=T.z}).sort(function(a,b){return ini(a.f)-ini(b.f)})}
+ function kn(id,a,v,an,zu,mehr){return '<button type="button" class="rqw" data-a="'+a+'" data-v="'+esc(v)+'" style="--cc:'+FI[id].c+'"'+(an===null?'':' aria-pressed="'+!!an+'"')+(zu?' disabled':'')+'>'+badge(FI[id])+'<span>'+esc(kurz(id))+'</span>'+(mehr||'')+'</button>'}
+ function sprWahl(){return '<div class="rqs">'+T.s.map(function(x,i){return x.f?kn(x.f,'spr',i,T.sp===i,T.sp===i):''}).join('')+(hatSp()?'':'<button type="button" class="rqw" data-a="los">Auslosen</button>')+'</div>'}
+ function reihe(L,an){return '<ol class="rqo">'+L.map(function(f){return '<li'+(f===an?' class="an"':'')+' style="--cc:'+FI[f].c+'">'+badge(FI[f])+esc(kurz(f))+'</li>'}).join('')+'</ol>'}
+ function text(k,i){var r=D.querySelectorAll('#sk-'+SKI[k]+' .rule')[i];return r?r.innerHTML:''}
+ function tafel(){var w=waehlt(),fertig=hatSp()&&!w;
+  var h='<p class="rqz" role="status">'+(!hatSp()?'<b>Wer ist Sprecher?</b>':w?'<b>'+esc(kurz(w))+' wählt</b>'+(proK()>1?' die '+(karten(w).length+1)+'. Karte':''):'<b>Alle Karten sind verteilt</b>')+'</p>'+(hatSp()?'':sprWahl());
+  h+='<div class="rqk">'+SKN.map(function(n,k){var f=sitz(T.sk[k])>-1?T.sk[k]:'',g=f?0:ware(k)+(fertig?1:0);
+   return '<button type="button" data-a="karte" data-v="'+k+'" class="'+(f?'weg':'')+'" style="--kc:'+SKC[k]+(f?';--cc:'+FI[f].c:'')+'"'+(hatSp()?'':' disabled')+' aria-label="'+(k+1)+' '+n+(f?', bei '+esc(kurz(f))+', zurücklegen':g?', '+g+(g>1?' Handelswaren':' Handelsware'):'')+'"><i class="sy sy-'+'sk'+(k+1)+'" aria-hidden="true"></i>'+(f?'<em>'+badge(FI[f])+'</em>':g?'<em class="hw"><i class="sy sy-hw" aria-hidden="true"></i>'+g+'</em>':'')+'<b>'+n+'</b></button>'}).join('')+'</div>';
+  if(fertig){h+='<p class="rqh">Auf jeder übrigen Karte liegt jetzt 1 Handelsware mehr. So geht es weiter:</p>'+reihe(folge());
+   if(sitz('naalu')>-1)h+='<label class="rqn"><span>Der „0“-Marker liegt bei</span><select data-a="nul">'+ids().map(function(f){return '<option value="'+f+'"'+(f===nul()?' selected':'')+'>'+esc(kurz(f))+'</option>'}).join('')+'</select></label>'}
+  return h}
+ function zuege(){if(!verteilt())return '<p class="rqh">Mit verteilten Strategiekarten zeigt der Begleiter hier, wer am Zug ist.</p><button type="button" class="btn" data-p="0">Karten verteilen</button>';
+  var z=amZug(),L=folge(),h='';
+  if(!z)h='<p class="rqz" role="status"><b>Alle haben gepasst</b></p>';
+  else{var K=karten(z),of=K.filter(function(k){return !T.us[k]});
+   h='<div class="rqa" style="--cc:'+FI[z].c+'">'+pic(z,'nkb')+'<div><p class="rqz" role="status"><b>'+esc(kurz(z))+'</b> am Zug</p><div class="rqs">'+K.map(function(k){return '<button type="button" class="rqw rqc" data-a="spiel" data-v="'+k+'" style="--cc:'+SKC[k]+'" aria-pressed="'+!!T.us[k]+'"><b>'+(k+1)+'</b><span>'+SKN[k]+(T.us[k]?' benutzt':' ausspielen')+'</span></button>'}).join('')+'</div></div></div>';
+   if(T.sek&&T.sk[T.sek-1]===z){var q=T.sek-1,R2=rum((sitz(z)+1)%T.n).filter(function(f){return f!==z});h+='<div class="rqt" style="--cc:'+SKC[q]+'"><p><b>'+esc(kurz(z))+':</b> '+text(q,0)+'</p>'+(q===2?'<p class="rqh">Wer bekommt den Sprechermarker?</p>'+sprWahl():'')+'<p><b>Danach alle anderen, wenn sie wollen:</b> '+text(q,1)+'</p>'+reihe(R2)+'</div>'}
+   h+='<div class="rqb"><button type="button" class="btn tgo" data-a="zug">Zug fertig</button><button type="button" class="btn" data-a="pass"'+(of.length?' disabled aria-describedby="rqpass"':'')+'>Passen</button>'+(of.length?'<small id="rqpass">Passen geht erst nach der Strategiekarte.</small>':'')+'</div>'}
+  h+='<ol class="rqi" aria-label="Zugreihenfolge">'+L.map(function(f){var p=T.pa.indexOf(f)>-1;return '<li><button type="button" data-a="dran" data-v="'+f+'" style="--cc:'+FI[f].c+'" class="'+(f===z?'an':p?'aus':'')+'"'+(f===z?' aria-current="true"':'')+' aria-label="'+esc(kurz(f))+', Initiative '+ini(f)+(p?', hat gepasst':'')+'"><i>'+ini(f)+'</i>'+badge(FI[f])+'<span>'+esc(kurz(f))+(p?'<small>gepasst</small>':'')+'</span></button></li>'}).join('')+'</ol>';
+  if(!T.m)h+='<details class="rqd" data-d="mec"><summary>Mecatol Rex: Hütermarker genommen</summary><p class="rqh">Wer war es? Das gibt 1 Siegpunkt, und ab jetzt spielt ihr die Agendaphase.</p><div class="rqs">'+ids().map(function(f){return kn(f,'mecatol',f,null)}).join('')+'</div></details>';
+  return h}
+ function wreihe(){var L=rum(((hatSp()?T.sp:0)+(hatSp()?1:0))%T.n);if(L.indexOf('argent')>0){L.splice(L.indexOf('argent'),1);L.unshift('argent')}return L}
+ function stand(){var S={},o=[];ids().forEach(function(f){var v=T.ab.v[f];if(f!=='nekro'&&v&&v.w&&v.s>0)S[v.w]=(S[v.w]||0)+v.s});for(var k in S)o.push([k,S[k]]);o.sort(function(a,b){return b[1]-a[1]});
+  if(!o.length)return 'Noch keine Stimmen. Bleibt es dabei, entscheidet der Sprecher.';
+  return o.map(function(x,i){var n=sitz(x[0])>-1?kurz(x[0]):x[0];return (i?'':'<b>')+esc(n)+' '+x[1]+(i?'':'</b>')}).join(', ')+(o[1]&&o[1][1]===o[0][1]?'. Gleichstand: Der Sprecher entscheidet.':'')}
+ function wahlen(){var h='<div class="rqx"><p class="rqz"><b>'+(T.ab.nr>1?'Zweite':'Erste')+' Agenda</b></p><button type="button" class="btn" data-a="agenda">'+(T.ab.nr>1?'Zurück zur ersten':'Zur zweiten Agenda')+'</button></div>';
+  if(!hatSp())h+='<p class="rqh">Wer ist Sprecher? Danach richtet sich, wer zuerst abstimmt.</p>'+sprWahl();
+  h+='<ol class="rqv">'+wreihe().map(function(f){var v=T.ab.v[f]||{s:0,w:''},n=esc(kurz(f));return '<li>'+badge(FI[f])+'<span><b>'+n+'</b>'+(f==='argent'?'<small>stimmt immer zuerst</small>':T.s[T.sp]&&T.s[T.sp].f===f?'<small>Sprecher</small>':'')+'</span>'+(f==='nekro'?'<small class="rqno">stimmt nicht ab, darf 1× vorhersagen</small>':
+   '<input type="number" inputmode="numeric" min="0" max="99" data-a="st" data-v="'+f+'" value="'+(v.s||'')+'" placeholder="0" aria-label="Stimmen von '+n+'"><select data-a="wf" data-v="'+f+'" aria-label="'+n+' stimmt für"><option value="">Enthaltung</option>'+['Dafür','Dagegen'].concat(ids(),['Anderes']).map(function(o){return '<option value="'+o+'"'+(o===v.w?' selected':'')+'>'+(sitz(o)>-1?esc(kurz(o)):o)+'</option>'}).join('')+'</select>')+'</li>'}).join('')+'</ol><p class="rqe" role="status">'+stand()+'</p>';return h}
+ function auftr(){var L=folge(),h='<div class="ra1"><div class="rph"><b>Aufträge</b></div>'+(T.p===2&&verteilt()?'<p class="rqh">Gewertet wird von links nach rechts, je höchstens 1 öffentlicher und 1 geheimer.</p>':'');
+  h+=T.ho.map(function(o,i){var a=AI[o.id];return '<div class="rao"><div><a href="#'+a.id+'">'+esc(a.n)+'</a><em>'+a.p+(a.p>1?' Punkte':' Punkt')+'</em><button type="button" data-a="aweg" data-v="'+i+'" aria-label="'+esc(a.n)+' entfernen">×</button><small>'+esc(a.t)+'</small></div><div class="raw">'+L.map(function(f){var j=o.w.indexOf(f)>-1;return '<button type="button" data-a="wert" data-v="'+i+'|'+f+'" aria-pressed="'+j+'" aria-label="'+esc(kurz(f))+(j?' hat gewertet':' wertet')+'" title="'+esc(kurz(f))+'">'+badge(FI[f])+'</button>'}).join('')+'</div></div>'}).join('');
+  h+='<select data-a="adazu" aria-label="Aufgedeckten Auftrag hinzufügen"><option value="">'+(T.ho.length?'Auftrag aufgedeckt …':'Aufgedeckte Aufträge eintragen …')+'</option>'+[1,2].map(function(p){return '<optgroup label="Stufe '+(p>1?'II · 2 Punkte':'I · 1 Punkt')+'">'+AUF.filter(function(a){return a.p===p&&!T.ho.some(function(o){return o.id===a.id})}).sort(function(a,b){return a.n.localeCompare(b.n)}).map(function(a){return '<option value="'+a.id+'">'+esc(a.n)+': '+esc(a.t)+'</option>'}).join('')+'</optgroup>'}).join('')+'</select>';
+  return h+'<div class="rao"><div><b>Geheime Aufträge</b><em>je 1 Punkt</em><small>Jeder Tipp zählt einen dazu, höchstens 3.</small></div><div class="raw">'+L.map(function(f){var g=T.s[sitz(f)].g||0;return '<button type="button" data-a="geh" data-v="'+f+'" class="'+(g?'hat':'')+'" aria-label="'+esc(kurz(f))+': '+g+' geheime Aufträge" title="'+esc(kurz(f))+'">'+badge(FI[f])+'<i>'+g+'</i></button>'}).join('')+'</div></div></div>'}
  function runde(){if(!T.los){R.innerHTML='<div class="card rl"><p>Setzt mindestens zwei Fraktionen an den Tisch und tippt auf „Partie starten“. Der Rundenbegleiter führt euch dann durch jede Phase und zählt die Siegpunkte mit.</p><a class="btn" href="#zd1">Zum Spieltisch</a></div>';return}
-  var p=PH[T.p],L=p.l(),S=sieger(),max=Math.max.apply(null,da().map(function(x){return x.p}));
-  var h='<div class="rb"><ol class="rs" aria-label="Phasen">'+PH.map(function(x,i){var zu=i===3&&!T.m;return '<li class="'+(i===T.p?'an':i<T.p?'ok':'')+(zu?' zu':'')+'"><button type="button" data-p="'+i+'"'+(zu?' disabled title="Erst nach Mecatol Rex"':'')+(i===T.p?' aria-current="step"':'')+'>'+x.k+'</button></li>'}).join('')+'</ol>';
+  putz();var p=PH[T.p],L=p.l(),S=sieger(),max=Math.max.apply(null,da().map(function(x){return x.p}));
+  var auf=[].map.call(R.querySelectorAll('details[data-d][open]'),function(d){return d.dataset.d}),h='<div class="rb"><ol class="rs" aria-label="Phasen">'+PH.map(function(x,i){var zu=i===3&&!T.m;return '<li class="'+(i===T.p?'an':i<T.p?'ok':'')+(zu?' zu':'')+'"><button type="button" data-p="'+i+'"'+(zu?' disabled title="Erst nach Mecatol Rex"':'')+(i===T.p?' aria-current="step"':'')+'>'+x.k+'</button></li>'}).join('')+'</ol>';
   h+='<div class="rm">'+(SB[T.p]?'<img src="'+SB[T.p]+'" alt="" width="1040" height="650">':'')+'<div class="rmt"><small>Runde '+T.r+'</small><b tabindex="-1">'+p.n+'</b><span>'+p.t+'</span></div></div>';
-  h+='<ul class="rc">'+L.map(function(x,i){return '<li><label><input type="checkbox" data-c="'+i+'"'+(T.c.indexOf(i)>-1?' checked':'')+'><span>'+x+'</span></label></li>'}).join('')+'</ul>';
+  h+='<div class="rqq">'+(T.p===0?tafel():T.p===1?zuege():T.p===3?wahlen():verteilt()?'<p class="rqh">Gewertet wird in dieser Reihenfolge:</p>'+reihe(folge()):'')+'</div>';
+  h+=(T.p===2?'<div>':'<details class="rqd" data-d="p'+T.p+'"><summary>Ablauf der '+p.n+'</summary>')+'<ul class="rc">'+L.map(function(x,i){return '<li><label><input type="checkbox" data-c="'+i+'"'+(T.c.indexOf(i)>-1?' checked':'')+'><span>'+x+'</span></label></li>'}).join('')+'</ul>'+(T.p===2?'</div>':'</details>');
   if(T.p===2)h+='<label class="tsw"><input type="checkbox" data-t="mec"'+(T.m?' checked':'')+'><span>Der Hütermarker ist weg: Agendaphase spielen</span></label>';
   var letzte=T.p===3||(T.p===2&&!T.m);
   h+='<div class="rw"><button type="button" class="btn" data-t="zur"'+(T.r===1&&T.p===0?' disabled':'')+'>← Zurück</button><button type="button" class="btn tgo" data-t="wei">'+(letzte?'Runde '+(T.r+1)+' beginnen':PH[T.p+1].n)+' →</button></div></div>';
-  h+='<div class="rp"><div class="rph"><b>Siegpunkte</b><div class="tz" role="group" aria-label="Ziel">'+[10,14].map(function(z){return '<button type="button" data-z="'+z+'" aria-pressed="'+(z===T.z)+'">bis '+z+'</button>'}).join('')+'</div></div>';
-  if(S.length)h+='<p class="rpw">'+esc(S.map(function(x){return FI[x.f].name}).join(' und '))+(S.length>1?' haben ':' hat ')+T.z+' Punkte erreicht.</p>';
-  h+=T.s.map(function(x,i){if(!x.f)return '';var f=FI[x.f];return '<div class="rpz'+(x.p===max&&max>0?' vorn':'')+'" style="--cc:'+f.c+'">'+badge(f)+'<span class="rpn"><b>'+esc(kurz(x.f))+(i===0?' <em>Du</em>':'')+'</b><i aria-hidden="true"><u style="width:'+Math.min(100,x.p/T.z*100)+'%"></u></i></span>'+
+  h+='<div class="rr"><div class="rp"><div class="rph"><b>Siegpunkte</b><button type="button" class="rqu" data-a="undo"'+(UN.length?'':' disabled')+'>Rückgängig</button><div class="tz" role="group" aria-label="Ziel">'+[10,14].map(function(z){return '<button type="button" data-z="'+z+'" aria-pressed="'+(z===T.z)+'">bis '+z+'</button>'}).join('')+'</div></div>';
+  if(S.length)h+='<p class="rpw">'+esc(S.map(function(x){return FI[x.f].name}).join(' und '))+(S.length>1?' haben ':' hat ')+T.z+' Punkte erreicht.'+(S.length>1&&ini(S[0].f)<99?' Vorn in der Initiative und damit Sieger: '+esc(FI[S[0].f].name)+'.':'')+'</p>';
+  h+=T.s.map(function(x,i){if(!x.f)return '';var f=FI[x.f];return '<div class="rpz'+(x.p===max&&max>0?' vorn':'')+'" style="--cc:'+f.c+'">'+badge(f)+'<span class="rpn"><b>'+esc(kurz(x.f))+(i===0?' <em>Du</em>':'')+karten(x.f).map(function(k){return '<span class="rqm'+(T.us[k]?' aus':'')+'" style="--kc:'+SKC[k]+'" title="'+SKN[k]+(T.us[k]?', benutzt':'')+'">'+(k+1)+'</span>'}).join('')+'</b><i aria-hidden="true"><u style="width:'+Math.min(100,x.p/T.z*100)+'%"></u></i></span>'+
    '<button type="button" class="rps" data-sp="'+i+'" aria-pressed="'+(T.sp===i)+'" title="Sprecher" aria-label="'+esc(kurz(x.f))+' ist Sprecher"><i class="sy sy-sprecher"></i></button><button type="button" class="rpk" data-m="'+i+'" aria-label="'+esc(kurz(x.f))+': 1 Punkt abziehen"'+(x.p?'':' disabled')+'>−</button><output>'+x.p+'</output><button type="button" class="rpk" data-l="'+i+'" aria-label="'+esc(kurz(x.f))+': 1 Punkt dazu">+</button></div>'}).join('')+
-   '<p class="hint">Der rote Marker zeigt, wer Sprecher ist. Antippen, um ihn weiterzugeben.</p></div>';
-  R.innerHTML='<div class="rg">'+h+'</div>'}
- function weiter(d){if(d>0){if(T.p===3||(T.p===2&&!T.m)){T.r++;T.p=0}else T.p++}else{if(T.p===0){T.r--;T.p=T.m?3:2}else T.p--}T.c=[]}
+   '<p class="hint">Der rote Marker zeigt, wer Sprecher ist. Antippen, um ihn weiterzugeben.</p>'+('wakeLock' in navigator?'<label class="tsw"><input type="checkbox" data-a="wach"'+(wach?' checked':'')+'><span>Bildschirm nicht abschalten</span></label>':'')+'</div>'+auftr()+'</div>';
+  R.innerHTML='<div class="rg" data-ph="'+T.p+'">'+h+'</div>';auf.forEach(function(d){var e=R.querySelector('details[data-d="'+d+'"]');if(e)e.open=true})}
+ function vor(){UN.push(JSON.stringify(T));if(UN.length>40)UN.shift()}
+ function neuR(){var a=D.activeElement,s=a&&R.contains(a)&&a.dataset.a?'[data-a="'+a.dataset.a+'"]'+(a.dataset.v?'[data-v="'+a.dataset.v+'"]':''):'';sichern();tisch();runde();if(s){var e=R.querySelector(s);if(!e||e.disabled)e=R.querySelector('.rqq button:not(:disabled)');if(e)e.focus({preventScroll:true})}}
+ function wachen(an){if(!an){if(wach&&wach!==true)wach.release();wach=null;return}wach=true;navigator.wakeLock.request('screen').then(function(w){if(!wach){w.release();return}wach=w}).catch(function(){wach=null;runde();toast('Der Browser erlaubt das gerade nicht')})}
+ D.addEventListener('visibilitychange',function(){if(wach&&D.visibilityState==='visible')wachen(true)});
+ function weiter(d){if(d>0){if(T.p===3||(T.p===2&&!T.m)){/* neue Runde: Karten zurück, Handelswaren bleiben liegen */var v=verteilt();T.h[T.r]={sk:T.sk,us:T.us,tg:T.tg,nul:T.nul,ab:T.ab};T.tg=SKN.map(function(n,k){return T.sk[k]?0:ware(k)+(v?1:0)});T.sk=[];T.us=[];T.pa=[];T.zug='';T.sek=0;T.nul='';T.ab={nr:1,v:{}};T.r++;T.p=0}else T.p++}
+  else{if(T.p===0){T.r--;T.p=T.m?3:2;var a=T.h[T.r];if(a){T.sk=a.sk;T.us=a.us;T.tg=a.tg;T.nul=a.nul;T.ab=a.ab;T.pa=ids()}}else T.p--}T.c=[]}
 
  /* --- Nachbarn --- */
  function paar(a,b){return PA[a+'|'+b]||PA[b+'|'+a]}
@@ -826,29 +885,52 @@ window.TI4TECHWEG=TECHWEG;
    T.n=n;platz=-1;still('#tisch [data-n="'+n+'"]',alles);return}
   if(b.dataset.f){var id=b.dataset.f,alt=T.s.map(function(x){return x.f}).indexOf(id);
    if(alt===platz){schliesse();return}
-   if(alt>-1){var t=T.s[alt];T.s[alt]=T.s[platz];T.s[platz]=t}else{T.s[platz].f=id;T.s[platz].p=0}
+   if(alt>-1){var t=T.s[alt];T.s[alt]=T.s[platz];T.s[platz]=t}else{T.s[platz].f=id;T.s[platz].p=0;T.s[platz].g=0}
    var fr=-1;for(var j2=1;j2<=T.n;j2++){var z=(platz+j2)%T.n;if(!T.s[z].f){fr=z;break}}
    platz=fr;filter='';alles();var g=W.querySelector(fr>-1?'.tps.an':'.tgo,.tbar .btn');if(g)g.focus({preventScroll:true});return}
   var t2=b.dataset.t;
   if(t2==='fertig')schliesse();
-  else if(t2==='raus'){T.s[platz].f='';T.s[platz].p=0;still('.tps.an',alles)}
+  else if(t2==='raus'){T.s[platz].f='';T.s[platz].p=0;T.s[platz].g=0;still('.tps.an',alles)}
   else if(t2==='misch'){var S=T.s.map(function(x,i){return{x:x,sp:T.sp===i}}).filter(function(y){return y.x.f});for(var a2=S.length-1;a2>0;a2--){var c=Math.floor(Math.random()*(a2+1)),h=S[a2];S[a2]=S[c];S[c]=h}
    T.sp=-1;T.s=leer(T.n);S.forEach(function(y,i){T.s[i]=y.x;if(y.sp)T.sp=i});platz=-1;still('[data-t=misch]',alles);toast('Plätze neu gemischt')}
-  else if(t2==='neu'){if(!war){sicher=true;tisch();W.querySelector('[data-t=neu]').focus();return}T=neu();platz=-1;alles();toast('Neue Partie: Der Tisch ist leer')}
+  else if(t2==='neu'){if(!war){sicher=true;tisch();W.querySelector('[data-t=neu]').focus();return}T=neu();UN=[];platz=-1;alles();toast('Neue Partie: Der Tisch ist leer')}
   else if(t2==='los'){T.los=true;platz=-1;alles();go('zdr')}});
  W.addEventListener('input',function(e){if(e.target.classList.contains('tpq')){filter=e.target.value;var c=e.target.selectionStart;pick();var q=W.querySelector('.tpq');q.focus({preventScroll:true});try{q.setSelectionRange(c,c)}catch(x){}}});
  W.addEventListener('change',function(e){if(e.target.closest('.tsw')){T.an=e.target.checked;sichern();menue();toast(T.an?'Menü zeigt nur eure Fraktionen':'Menü zeigt alle Fraktionen')}});
  W.addEventListener('keydown',function(e){if(e.key==='Escape'&&platz>-1){e.stopPropagation();schliesse()}});
  R.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=b.dataset;
-  if(x.t==='wei'||x.t==='zur'||x.p){if(x.p){if(+x.p===T.p)return;T.p=+x.p;T.c=[]}else weiter(x.t==='wei'?1:-1);sichern();tisch();runde();var m=R.querySelector('.rmt b');m.focus({preventScroll:true});var y=D.getElementById('zdr').getBoundingClientRect().top;if(y<-40)scrollTo({top:y+scrollY-70,behavior:'smooth'})}
+  if(x.a){tu(x.a,x.v);return}
+  if(x.t==='wei'||x.t==='zur'||x.p){if(x.p&&+x.p===T.p)return;vor();if(x.p){T.p=+x.p;T.c=[]}else weiter(x.t==='wei'?1:-1);sichern();tisch();runde();var m=R.querySelector('.rmt b');m.focus({preventScroll:true});var y=D.getElementById('zdr').getBoundingClientRect().top;if(y<-40)scrollTo({top:y+scrollY-70,behavior:'smooth'})}
   else if(x.z){T.z=+x.z;still('#runde [data-z="'+x.z+'"]',function(){sichern();runde()})}
-  else if(x.sp){T.sp=T.sp===+x.sp?-1:+x.sp;still('#runde [data-sp="'+x.sp+'"]',function(){sichern();tisch();runde()})}
-  else if(x.l||x.m){var i=+(x.l||x.m);T.s[i].p=Math.max(0,Math.min(20,T.s[i].p+(x.l?1:-1)));still('#runde [data-'+(x.l?'l':'m')+'="'+i+'"]',function(){sichern();tisch();runde()})}});
- R.addEventListener('change',function(e){var c=e.target;if(c.dataset.c){var i=+c.dataset.c,k=T.c.indexOf(i);if(c.checked&&k<0)T.c.push(i);else if(!c.checked&&k>-1)T.c.splice(k,1);sichern()}
+  else if(x.sp){vor();T.sp=T.sp===+x.sp?-1:+x.sp;still('#runde [data-sp="'+x.sp+'"]',function(){sichern();tisch();runde()})}
+  else if(x.l||x.m){vor();var i=+(x.l||x.m);T.s[i].p=Math.max(0,Math.min(20,T.s[i].p+(x.l?1:-1)));still('#runde [data-'+(x.l?'l':'m')+'="'+i+'"]',function(){sichern();tisch();runde()})}});
+ function tu(a,v){
+  if(a==='undo'){if(!UN.length)return;T=JSON.parse(UN.pop());neuR();return}
+  if(a==='karte'){var k=+v,w=waehlt();if(!T.sk[k]&&!w){toast('Alle haben gewählt. Tippe eine vergebene Karte an, um sie zurückzulegen');return}vor();T.sk[k]=T.sk[k]?'':w;T.us[k]=0;neuR();return}
+  vor();var z=amZug();
+  if(a==='spr')T.sp=+v;
+  else if(a==='los'){var L=T.s.map(function(x,i){return x.f?i:-1}).filter(function(i){return i>-1});T.sp=L[Math.floor(Math.random()*L.length)];toast(kurz(T.s[T.sp].f)+' ist Sprecher')}
+  else if(a==='spiel'){T.zug=z;T.us[+v]=T.us[+v]?0:1;T.sek=T.us[+v]?+v+1:0}
+  else if(a==='zug'){T.zug=naechster(z);T.sek=0}
+  else if(a==='pass'){T.zug=naechster(z);T.pa.push(z);T.sek=0}
+  else if(a==='dran'){T.pa=T.pa.filter(function(f){return f!==v});T.zug=v;T.sek=0}
+  else if(a==='mecatol'){T.m=true;pkt(v,1);toast(kurz(v)+' bekommt 1 Siegpunkt')}
+  else if(a==='agenda')T.ab={nr:T.ab.nr>1?1:2,v:{}};
+  else if(a==='wert'){var q=v.split('|'),o=T.ho[+q[0]],j=o.w.indexOf(q[1]);if(j<0)o.w.push(q[1]);else o.w.splice(j,1);pkt(q[1],(j<0?1:-1)*AI[o.id].p)}
+  else if(a==='geh'){var s=T.s[sitz(v)],g=s.g||0;s.g=g>2?0:g+1;pkt(v,s.g-g)}
+  else if(a==='aweg'){var x=T.ho.splice(+v,1)[0];x.w.forEach(function(f){pkt(f,-AI[x.id].p)});toast(AI[x.id].n+' entfernt')}
+  neuR()}
+ R.addEventListener('input',function(e){var c=e.target;if(c.dataset.a!=='st')return;var v=T.ab.v[c.dataset.v]=T.ab.v[c.dataset.v]||{s:0,w:''};v.s=Math.max(0,Math.min(99,parseInt(c.value,10)||0));if(v.s&&!v.w){v.w='Dafür';c.nextElementSibling.value='Dafür'}sichern();R.querySelector('.rqe').innerHTML=stand()});
+ R.addEventListener('change',function(e){var c=e.target,a=c.dataset.a;if(a==='wach'){wachen(c.checked);return}if(a==='st')return;
+  if(a==='wf'){var v=T.ab.v[c.dataset.v]=T.ab.v[c.dataset.v]||{s:0,w:''};v.w=c.value;sichern();R.querySelector('.rqe').innerHTML=stand();return}
+  if(a==='nul'){vor();T.nul=c.value;neuR();return}
+  if(a==='adazu'){if(!c.value)return;vor();T.ho.push({id:c.value,w:[]});neuR();return}
+  if(c.dataset.c){var i=+c.dataset.c,k=T.c.indexOf(i);if(c.checked&&k<0)T.c.push(i);else if(!c.checked&&k>-1)T.c.splice(k,1);sichern()}
   else if(c.dataset.t==='mec'){T.m=c.checked;still('#runde [data-t=mec]',function(){sichern();runde()})}});
  SW.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;alle=b.dataset.w==='1';still('#spWahl [data-w="'+b.dataset.w+'"]',spick)});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){D.body.classList.toggle('rundeda',T.los&&e[e.length-1].isIntersecting)}).observe(R);
  window.TI4PARTIE=function(){var L=da();if(!L.length)return null;var best=L.slice().sort(function(a,b){return b.p-a.p})[0];
-  return {ziel:T.los?'zdr':'zd1',titel:T.los?'Runde '+T.r+' · '+PH[T.p].n:'Spieltisch einrichten',text:T.los?(best.p?kurz(best.f)+' führt mit '+best.p+(best.p===1?' Punkt':' Punkten'):'Noch keine Punkte'):L.length+' von '+T.n+' Fraktionen gewählt',wappen:L.map(function(x){return x.f})}};
+  return {ziel:T.los?'zdr':'zd1',titel:T.los?'Runde '+T.r+' · '+PH[T.p].n:'Spieltisch einrichten',text:T.los?(T.p===1&&verteilt()&&amZug()?'Am Zug: '+kurz(amZug()):best.p?kurz(best.f)+' führt mit '+best.p+(best.p===1?' Punkt':' Punkten'):'Noch keine Punkte'):L.length+' von '+T.n+' Fraktionen gewählt',wappen:L.map(function(x){return x.f})}};
  alles()})();
 
 /* ---------- Schaubilder: am PC großes Bild mit Schrittliste, am Handy zum Wischen ---------- */
