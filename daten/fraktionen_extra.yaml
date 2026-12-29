@@ -1,0 +1,422 @@
+# Zusätze zu den Fraktionsseiten: Einheitenwerte, Ziel nach Runde 1, passende Aufträge, Vertragskarte aus Käufersicht.
+# flagge:    [Kampf, Bewegung, Kapazität, weitere Fähigkeiten]   (alle Flaggschiffe: Kosten 8, Schadensresistenz)
+# einheiten: [Symbol, Name, Kosten, Kampf, Bewegung, Kapazität, Fähigkeiten]   „–“ = hat die Einheit nicht
+# leicht / schwer: Kürzel des Auftrags (wie in den Sprungmarken pa-…) und der Grund (Einschätzung)
+# runden:    je ein eigener Punkt für die Checkliste in Runde 2, 3 und 4+
+# karte:     Was ein Mitspieler von der Vertragskarte dieser Fraktion hat
+# Werte: TI-Wiki (twilight-imperium.fandom.com), abgeglichen am 29.12.2026
+
+arborec:
+  flagge: ['7 (x2)', 1, 5]
+  einheiten:
+  - [inf, Letani Warrior I, 1 für 2, 8, –, –, Produktion 1]
+  - [inf, Letani Warrior II, 1 für 2, 7, –, –, 'Produktion 2, kehrt bei 6+ zurück']
+  ziel: ['2 Systeme mit Infanterie besetzt', 'Ein zweiter Träger (über den Agenten oder gebaut)', 'Infanterie an der Grenze, die dort selbst baut']
+  leicht:
+    expand: Deine Infanterie baut auf jedem Planeten nach, Eroberungen bleiben besetzt.
+    corner: Mehr gehaltene Planeten heißt mehr Auswahl bei den Eigenschaften.
+    fleet: Mehrere Bauplätze nebeneinander füllen eine Flotte schnell.
+  schwer:
+    trade: Du hast wenig, was andere dir regelmäßig abkaufen.
+    diversify: Du startest mit nur einer Technologie und baust lieber Truppen.
+  runden: ['Kommandanten freischalten: 12 Bodentruppen auf Planeten', 'Letani Warrior II erforschen', 'Grenzplaneten mit Mechs sichern']
+  karte: Du legst dem, der dich gerade angreift, einen Marker in ein System seiner Wahlroute und sperrst es damit.
+letnev:
+  flagge: ['5 (x2)', 1, 3, 'Bombardement 5 (x3)']
+  ziel: ['1–2 Systeme besetzt', 'Ein zweiter Träger im Bau', 'Gravitationsantrieb erforscht']
+  leicht:
+    fleet: Armada erlaubt dir 2 Schiffe mehr pro System als allen anderen.
+    armada: Mit Armada brauchst du dafür nur 6 Marker im Flottenpool.
+    marvel: Dein Flaggschiff repariert sich in jeder Kampfrunde und bleibt lange stehen.
+  schwer:
+    expand: Du startest mit nur einem Träger und breitest dich langsam aus.
+    sway: Du brauchst Einfluss schon für Kommandomarker.
+  runden: ['Kommandanten freischalten: 5 Schiffe ohne Jäger in einem System', 'Eine gemischte Flotte mit Jägern und Zerstörern aufstellen', 'Das Flaggschiff Arc Secundus bauen']
+  karte: Du lässt im Raumkampf alle Würfel des Gegners und beliebige eigene neu werfen.
+hacan:
+  flagge: ['7 (x2)', 1, 3]
+  ziel: ['2 Systeme besetzt', '6 oder mehr Handelswaren auf der Hand', 'Mit jedem Mitspieler einmal gehandelt']
+  leicht:
+    trade: 5 Handelswaren hast du oft schon nach einer Handel-Runde.
+    amass: Handelswaren ersetzen fehlende Ressourcen und Einfluss.
+    centralize: Mit Fertigungsbiomen und Handel sind 10 Handelswaren machbar.
+  schwer:
+    supremacy: Dein Flaggschiff allein übersteht dort selten eine ganze Runde.
+    conquer: Ein Angriff auf eine fremde Heimat kostet dich deine Handelspartner.
+  runden: ['10 Handelswaren ansparen', 'Mit Handel und Politik einen Verbündeten halten', 'Handelswaren für die entscheidende Abstimmung zurücklegen']
+  karte: Du darfst mit allen handeln, auch ohne Nachbarschaft.
+sol:
+  flagge: ['5 (x2)', 1, 12]
+  einheiten:
+  - [inf, Spec Ops I, 1 für 2, 7, –, –, '']
+  - [inf, Spec Ops II, 1 für 2, 6, –, –, kehrt bei 5+ zurück]
+  - [traeger, Advanced Carrier I, 3, 9, 1, 6, '']
+  - [traeger, Advanced Carrier II, 3, 9, 2, 8, Schadensresistenz]
+  ziel: ['2 Systeme mit 3–4 Planeten besetzt', 'Infanterie auf jedem neuen Planeten', 'Ein Weg nach Mecatol Rex ist frei']
+  leicht:
+    expand: Zwei große Träger nehmen früh viele Planeten mit.
+    lead: Du bekommst jede Runde 1 Marker mehr als die anderen.
+    galvanize: Mit Versatile sammelst du die 6 Marker leichter an.
+  schwer:
+    trade: Du hast keine eigene Quelle für Handelswaren.
+    centralize: 10 Handelswaren bekommst du ohne gute Handelspartner nicht zusammen.
+  runden: ['Auf jedem neuen Planeten Infanterie lassen', 'Träger II erforschen', 'Mecatol Rex mit vielen Bodentruppen halten']
+  karte: Du setzt 2 Infanterie auf einen eigenen Planeten, und Sol verliert dafür einen Strategiemarker.
+creuss:
+  flagge: ['5', 1, 3, Delta-Wurmloch]
+  ziel: ['1–2 Systeme besetzt, wenn möglich Mallice', 'Ein zweiter Träger gebaut', 'Je ein Schiff auf zwei Wurmlöchern']
+  leicht:
+    outerrim: Über Wurmlöcher erreichst du Randsysteme auf der anderen Seite des Spielplans.
+    deepspace: Zerstörer springen schnell in leere Systeme und Wurmlochfelder.
+    distant: Du tauchst neben fremden Heimatsystemen auf, ohne quer über die Karte zu fliegen.
+  schwer:
+    fleet: Deine Stärke sind viele kleine Gruppen, nicht eine große Flotte.
+    subdue: Weit verteilte Planeten sind schwer zu halten.
+  karte: Du legst einen Creuss-Wurmlochtoken in ein System mit eigenem Planeten oder ein freies Nicht-Heimatsystem.
+muaat:
+  flagge: ['5 (x2)', 1, 3]
+  einheiten:
+  - [sonne, Prototype War Sun I, 12, '3 (x3)', 1, 6, 'Schadensresistenz, Bombardement 3 (x3)']
+  - [sonne, Prototype War Sun II, 10, '3 (x3)', 3, 6, 'Schadensresistenz, Bombardement 3 (x3)']
+  ziel: ['1–2 Systeme um die Heimat besetzt', 'Ein Träger gebaut', 'Der Weg zur Kriegssonne II begonnen']
+  leicht:
+    marvel: Deine Kriegssonne steht schon beim Aufbau auf dem Spielplan.
+    supremacy: Eine Kriegssonne auf Mecatol Rex genügt dafür.
+    history: Durch Supernovae darfst du fliegen, dort zählen deine Schiffe.
+  schwer:
+    expand: Du startest ohne Träger, die Ausbreitung beginnt langsam.
+    diversify: Dein Forschungsweg führt fast nur durch Rot.
+  runden: ['Einen zweiten Träger bauen', 'Einen Auftrag im Kampf erfüllen', 'Die Kriegssonne nur geschützt durch Jäger bewegen']
+  karte: Du erhältst die Aufwertung der Kriegssonne, ohne sie zu erforschen.
+l1z1x:
+  flagge: ['5 (x2)', 1, 5]
+  einheiten:
+  - [schlacht, Super-Dreadnought I, 4, 5, 1, 2, 'Schadensresistenz, Bombardement 5']
+  - [schlacht, Super-Dreadnought II, 4, 4, 2, 2, 'Schadensresistenz, Bombardement 4']
+  ziel: ['2 Systeme besetzt, eines davon mit Einfluss', 'Gravitationsantrieb erforscht', 'Ein weiteres Schlachtschiff geplant']
+  leicht:
+    conquer: Harrow räumt Verteidiger ab, auch auf fremden Heimatplaneten.
+    marvel: Du baust ohnehin auf große Schiffe, das Flaggschiff passt dazu.
+    supremacy: Mecatol Rex ist sowieso dein Ziel.
+  schwer:
+    sway: Dir fehlt Einfluss.
+    law: 16 Einfluss sind für dich kaum erreichbar.
+  runden: ['Einen Planeten mit viel Einfluss erobern', 'Fealty Uplink bei jeder Eroberung nutzen', 'Kommandomarker für zwei Angriffe aufheben']
+  karte: Du bekommst in der Statusphase 1 Kommandomarker mehr.
+mentak:
+  flagge: ['7 (x2)', 1, 3]
+  einheiten:
+  - [kreuzer, 'Corsair (Quantensprung, mit Kreuzer II)', 2, 6, 3, 2, 'fliegt durch fremde Schiffe, wenn im Ziel fremde Nicht-Jäger-Schiffe stehen']
+  ziel: ['2 Systeme besetzt', 'Kreuzer neben zwei Nachbarn', 'Mindestens 1 Abmachung über Pillage']
+  leicht:
+    trade: Pillage und Handel füllen deinen Vorrat an Handelswaren.
+    deepspace: Deine Kreuzer sind schnell und besetzen leere Systeme nebenbei.
+    fleet: Kreuzer sind billig, fünf davon sind schnell gebaut.
+  schwer:
+    sciences: Du forschst gezielt Gelb und Kreuzer II, nicht breit.
+    subdue: Dir fehlen Truppen für so viele Planeten.
+  runden: ['Promise of Protection nur gegen eine echte Gegenleistung verkaufen', 'Kreuzer neben möglichst viele Nachbarn stellen', 'Einen Kampfauftrag mit Ambush erfüllen']
+  karte: Mentak kann Pillage nicht gegen dich nutzen, solange die Karte ausliegt.
+naalu:
+  flagge: ['9 (x2)', 1, 6]
+  einheiten:
+  - [jaeger, Hybrid Crystal Fighter I, 1 für 2, 8, –, –, '']
+  - [jaeger, Hybrid Crystal Fighter II, 1 für 2, 7, 2, –, fliegt ohne Transport]
+  ziel: ['1–2 Systeme besetzt', 'Ein Weg in Richtung Mecatol Rex', '1 Strategiemarker für Foresight übrig']
+  leicht:
+    outerrim: Mit Jäger II zählen einzelne Jäger als Einheiten in weit verstreuten Systemen.
+    patrol: Jäger II fliegen allein in leere Systeme und bleiben dort stehen.
+    borderlands: Ein Jäger pro Randsystem genügt.
+  schwer:
+    fleet: Jäger zählen hier nicht, du brauchst 5 größere Schiffe.
+    armada: 8 Nicht-Jäger-Schiffe passen nicht zu deiner Jägerflotte.
+  runden: ['1 Strategiemarker für Foresight zurücklegen', 'Den Jägerschwarm ausbauen', 'Zwei Aufträge für die letzte Statusphase vorbereiten']
+  karte: Du bekommst für eine Runde die Initiative 0 und bist vor allen anderen am Zug.
+nekro:
+  flagge: ['9 (x2)', 1, 3]
+  ziel: ['1–2 Systeme besetzt', 'Der erste Technologie-Raub vorbereitet oder geschafft', 'Mehr Kommandomarker als die Nachbarn']
+  leicht:
+    lead: Statt zu forschen bekommst du jedes Mal 3 Kommandomarker.
+    galvanize: Marker sind dein größter Überschuss.
+    diversify: Gestohlene Technologien haben oft verschiedene Farben.
+  schwer:
+    weaponry: Einheiten-Aufwertungen bekommst du nur von Gegnern, die sie besitzen.
+    trade: Du hast keine eigene Quelle für Handelswaren.
+  runden: ['Das Ergebnis einer Agenda vorhersagen', 'Eine weitere Technologie stehlen', 'Kämpfe nur noch für Punkte führen']
+  karte: Nekro kann dir in Kämpfen keine Technologie stehlen, solange die Karte ausliegt.
+saar:
+  flagge: ['5 (x2)', 1, 3, 'Jägerabwehr 6 (x4)']
+  einheiten:
+  - [werft, Floating Factory I, –, –, 1, 4, 'Produktion 5, steht im Weltraum']
+  - [werft, Floating Factory II, –, –, 2, 5, 'Produktion 7, steht im Weltraum']
+  ziel: ['3 Systeme besetzt', '3–5 Handelswaren aus Scavenge', 'Die Werft steht dort, wo du als Nächstes baust']
+  leicht:
+    expand: Zwei Träger und eine fliegende Werft breiten sich schnell aus.
+    subdue: Du darfst auch ohne deine Heimat werten und musst sie nicht verteidigen.
+    outerrim: Deine Schiffe sind ohnehin über den Spielplan verteilt.
+  schwer:
+    defenses: Du brauchst 4 Gebäude und stellst selten PVS auf.
+    cities: Für 7 Gebäude müsstest du deinen Spielstil ändern.
+  runden: ['Handelswaren aus Scavenge gleich ausgeben', 'Die Werft mit einem Schiff in ein Asteroidenfeld stellen', 'Weit entfernte Systeme besetzen']
+  karte: Du schickst bei einer Landung alle Saar-Bodentruppen auf diesem Planeten weg.
+sardakk:
+  flagge: ['6 (x2)', 1, 3]
+  einheiten:
+  - [schlacht, Exotrireme I, 4, 5, 1, 1, 'Schadensresistenz, Bombardement 4 (x2)']
+  - [schlacht, Exotrireme II, 4, 5, 2, 1, 'Schadensresistenz, Bombardement 4 (x2)']
+  ziel: ['2 Systeme besetzt', '2 Technologien erforscht', 'Ein sinnvolles erstes Kampfziel ausgesucht']
+  leicht:
+    expand: Zwei Träger mit 5 Infanterie nehmen früh viele Planeten.
+    conquer: '+1 auf jeden Kampfwurf hilft gerade bei Angriffen auf eine Heimat.'
+    distant: Planeten neben fremden Heimatsystemen kannst du dir erkämpfen.
+  schwer:
+    diversify: Du startest ohne Technologien.
+    sciences: 8 Technologien in 4 Farben dauern für dich zu lange.
+  runden: ['Kommandanten freischalten: 5 Planeten in Nicht-Heimatsystemen', 'Einen Kampfauftrag erfüllen', 'Den Helden für eine Landung hinter der feindlichen Flotte aufheben']
+  karte: Du bekommst +1 im Bodenkampf, gegen Sardakk selbst sogar mit −1 für ihn.
+jolnar:
+  flagge: ['6 (x2)', 1, 3]
+  ziel: ['2 Systeme besetzt', '6 Technologien', 'Beide PVS schützen, was du halten willst']
+  leicht:
+    diversify: Mit 4 Start-Technologien fehlt oft nur sehr wenig.
+    sciences: Niemand kommt leichter auf 8 Technologien in 4 Farben.
+    weaponry: Voraussetzungen hast du schnell zusammen.
+  schwer:
+    conquer: Mit −1 auf jeden Kampfwurf ist eine fremde Heimat ein schlechtes Ziel.
+    supremacy: Deine Flotte hält ein umkämpftes System nur kurz.
+  runden: ['Einen Technologie-Auftrag werten', 'Research Agreement teuer verkaufen', 'PVS an den Engstellen halten, statt anzugreifen']
+  karte: Erforscht Jol-Nar eine allgemeine Technologie, bekommst du sie auch.
+winnu:
+  flagge: ['7', 1, 3]
+  ziel: ['Mecatol Rex erobert oder für Runde 2 vorbereitet', '1 weiteres System besetzt', 'Infanterie zur Verteidigung nachgebaut']
+  leicht:
+    defenses: Auf Mecatol Rex bekommst du PVS und Raumwerft geschenkt.
+    history: Mecatol Rex ist das erste von zwei gesuchten Systemen.
+    sway: Deine Heimat und Mecatol Rex liefern zusammen viel Einfluss.
+  schwer:
+    expand: Deine Truppen sind auf Mecatol Rex gebunden.
+    outerrim: Du spielst in der Mitte, nicht am Rand.
+  runden: ['Auf Mecatol Rex Bodentruppen nachlegen', 'Nachbarn von Mecatol Rex durch Abmachungen ruhig halten', 'Imperium oder einen festen Partner für Imperium sichern']
+  karte: Führt Winnu eine Strategiekarte aus, nutzt du die Sekundärfähigkeit ohne Kommandomarker (Codex-Fassung).
+xxcha:
+  flagge: ['7 (x2)', 1, 3, 'Weltraumkanone 5 (x3)']
+  ziel: ['1–2 Systeme besetzt', '1 freier Planet über Peace Accords im Blick', 'Mindestens 1 Strategiemarker übrig']
+  leicht:
+    sway: Einfluss ist deine Stärke, 8 davon hast du früh.
+    law: 16 Einfluss erreichst du eher als alle anderen.
+    defenses: Mechs, PVS und Werften gehören zu deinem Plan an Engstellen.
+  schwer:
+    fleet: Du baust Abwehr statt großer Flotten.
+    conquer: Angriffe auf eine fremde Heimat liegen dir nicht.
+  runden: ['Political Favor gegen eine gute Gegenleistung verkaufen', 'Kommandanten freischalten: Planeten mit zusammen 12 Einfluss', 'Das Flaggschiff an die wichtigste Engstelle stellen']
+  karte: Du wirfst eine aufgedeckte Agenda ab, Xxcha bezahlt den Strategiemarker.
+yin:
+  flagge: ['9 (x2)', 1, 3]
+  ziel: ['2 Systeme besetzt', 'Der Kommandant ist frei oder kurz davor', '2 Einfluss für Indoctrination übrig']
+  leicht:
+    expand: Zwei Träger und zusätzliche Infanterie besetzen früh viele Planeten.
+    boundaries: Mit Indoctrination nimmst du Nachbarn Planeten ab.
+    diversify: Der Kommandant holt Technologien, die Nachbarn schon haben.
+  schwer:
+    fleet: Mit Devotion opferst du eigene Schiffe.
+    trade: Du hast wenig, was andere dir abkaufen.
+  runden: ['2 Einfluss für Indoctrination bereithalten', 'Einen Geheimauftrag im Bodenkampf erfüllen', 'Devotion nur für einen Punkt oder die eigene Heimat einsetzen']
+  karte: Du ersetzt in einem Bodenkampf gegen 2 oder mehr Truppen 1 gegnerische Infanterie durch eine eigene.
+yssaril:
+  flagge: ['5 (x2)', 2, 3, fliegt durch fremde Schiffe]
+  ziel: ['2 Systeme besetzt', '4 oder mehr Aktionskarten', 'Du passt nach deinen Nachbarn']
+  leicht:
+    lead: Mit Stall Tactics wartest du ab, ohne Marker auszugeben.
+    history: Dein Flaggschiff fliegt an fremden Flotten vorbei zum Ziel.
+    supremacy: Im letzten Zug der Runde erreicht dein Flaggschiff Mecatol Rex oft ungestört.
+  schwer:
+    fleet: Du gewinnst über Karten und Zeit, nicht über große Flotten.
+    subdue: So viele Planeten kannst du kaum verteidigen.
+  runden: ['Kommandanten freischalten: 7 Aktionskarten', 'Eigene Ziele erst im letzten Zug zeigen', 'Sabotage für die Schlussrunde behalten']
+  karte: Du siehst dir die Aktionskarten von Yssaril an und nimmst dir 1 davon.
+argent:
+  flagge: ['7 (x2)', 1, 3]
+  einheiten:
+  - [zerstoerer, Strike Wing Alpha I, 1, 8, 2, 1, 'Jägerabwehr 9 (x2)']
+  - [zerstoerer, Strike Wing Alpha II, 1, 7, 2, 1, 'Jägerabwehr 6 (x3)']
+  ziel: ['2–3 Systeme besetzt, auch mit Zerstörern', 'Der Weg zu Zerstörer II begonnen', '1 PVS an einer Engstelle geplant']
+  leicht:
+    deepspace: Deine Zerstörer sind billig und transportieren sogar 1 Einheit.
+    fleet: Zerstörer kosten nur 1 Ressource.
+    patrol: Ein Zerstörer pro leerem System genügt.
+  schwer:
+    trade: Handelswaren bekommst du nur über Abmachungen.
+    centralize: 10 Handelswaren sind für dich selten.
+  runden: ['Vor jeder Abstimmung Absprachen treffen', '1 PVS oder Zerstörer an jede Engstelle stellen', 'Eine Abstimmung mit Zusatzstimmen entscheiden']
+  karte: Eine deiner Einheiten würfelt bei Jägerabwehr, Bombardement oder Weltraumkanone 1 Würfel mehr.
+empyrean:
+  flagge: ['5 (x2)', 1, 3]
+  ziel: ['2 Systeme besetzt', 'Mit mindestens 2 Spielern eine Abmachung', '1 System im Wilden Raum erkundet']
+  leicht:
+    deepspace: Leere Systeme und Nebel sind dein Zuhause.
+    patrol: Du stehst ohnehin oft in Systemen ohne Planeten.
+    trade: Dark Pact bringt dir und deinem Partner Handelswaren.
+  schwer:
+    conquer: Ein Angriff auf eine Heimat zerstört deine Abmachungen.
+    fleet: Du verteilst deine Schiffe, statt sie zu sammeln.
+  runden: ['Mit allen Nachbarn Vertragskarten tauschen', 'Void Tether vor dem gefährlichsten Nachbarn setzen', 'Durchflugrechte nur noch gegen Punkte vergeben']
+  karte: 'Dark Pact: Gibst du Empyrean so viele Massenprodukte, wie dein Höchstwert angibt, bekommt ihr beide 1 Handelsware extra.'
+mahact:
+  flagge: ['5 (x2)', 1, 3]
+  einheiten:
+  - [inf, Crimson Legionnaire I, 1 für 2, 8, –, –, bringt bei Verlust 1 Massenprodukt]
+  - [inf, Crimson Legionnaire II, 1 für 2, 7, –, –, bringt bei Verlust 1 Massenprodukt und kehrt zurück]
+  ziel: ['1–2 Systeme besetzt', 'Der erste fremde Marker im Flottenpool', 'Ein zweiter Gegner ausgesucht']
+  leicht:
+    fleet: Fremde Marker vergrößern deinen Flottenpool ohne eigene Kosten.
+    armada: Mit mehreren fremden Markern werden 8 Schiffe realistisch.
+    distant: Du kämpfst ohnehin bei deinen Nachbarn.
+  schwer:
+    sway: Einfluss brauchst du für eigene Marker.
+    trade: Wer von dir angegriffen wird, handelt ungern mit dir.
+  runden: ['Einen zweiten Gegner besiegen', 'Den Kommandanten eines Gegners mitnutzen', '8 Schiffe in einem System sammeln']
+  karte: Mahact kann damit Systeme für schon besiegte Gegner sperren. Als Käufer nutzt sie dir nur, wenn dein eigener Marker nicht bei Mahact liegt.
+naazrokha:
+  flagge: ['9 (x2)', 1, 4]
+  mech: ['6 (x2)', im Weltraum 8 (x2)]
+  einheiten:
+  - [mech, Eidolon Maximum (Quantensprung), –, '4 (x4)', 3, –, 'Schadensresistenz, repariert sich in jeder Kampfrunde']
+  ziel: ['2 Systeme mit 3–4 Planeten besetzt', '2 Planeten erkundet, 1 davon mit Mech', '1 oder mehr Fragmente']
+  leicht:
+    lost: Du erkundest mehr und findest so eher Anhänge.
+    monuments: Beim Erkunden mit Mech wählst du aus 2 Karten.
+    expand: Zwei Träger besetzen früh viele Planeten.
+  schwer:
+    centralize: 10 Handelswaren sind ohne Handelspartner schwer.
+    fleet: Dein Geld steckt in Mechs, nicht in Schiffen.
+  runden: ['Jede Erkundung mit einem Mech machen', 'Kommandanten freischalten: Mechs in 3 Systemen', 'Das erste Relikt nutzen']
+  karte: Du tauschst 2 gleiche Fragmente gegen 1 Relikt, statt wie sonst 3.
+nomad:
+  flagge: ['7 (x2)', 1, 3, 'Jägerabwehr 8 (x3)']
+  einheiten:
+  - [flagg, Memoria II, 8, '5 (x2)', 2, 6, 'Schadensresistenz, Jägerabwehr 5 (x3)']
+  ziel: ['2 Systeme besetzt', 'Ein zweiter Träger gebaut', 'Jeden der drei Agenten einmal genutzt']
+  leicht:
+    marvel: Dein Flaggschiff steht schon beim Aufbau auf dem Spielplan.
+    supremacy: Mit Mechs als Sprungziel erreicht Memoria Mecatol Rex schnell.
+    trade: Artuno verdoppelt einmal pro Runde deine Handelswaren.
+  schwer:
+    defenses: Gebäude gehören nicht zu deinem Plan.
+    subdue: Du spielst mit einer starken Flotte, nicht mit vielen Garnisonen.
+  runden: ['Einen Geheimauftrag für den Kommandanten erfüllen', 'Memoria II erforschen', 'Mechs als Sprungziele für Memoria verteilen']
+  karte: Eins deiner Schiffe bekommt für einen Raumkampf Kampfwert, Jägerabwehr und Schadensresistenz von Memoria.
+titans:
+  flagge: ['7 (x2)', 1, 3]
+  einheiten:
+  - [kreuzer, Saturn Engine I, 2, 7, 2, 1, '']
+  - [kreuzer, Saturn Engine II, 2, 6, 3, 2, Schadensresistenz]
+  - [pvs, Hel-Titan I, –, 7, –, –, 'Schadensresistenz, Weltraumkanone 6, Planetarer Schild, Produktion 1']
+  - [pvs, Hel-Titan II, –, 6, –, –, 'Schadensresistenz, Weltraumkanone 5, Planetarer Schild, Produktion 1']
+  ziel: ['2–3 Systeme besetzt (auch deine Kreuzer transportieren)', 'Schläfer auf jedem erkundeten Planeten', 'AI Development Algorithm erforscht']
+  leicht:
+    defenses: Erwachte Schläfer sind PVS und zählen als Gebäude.
+    infra: Schläfer liegen auf eroberten Planeten außerhalb der Heimat.
+    cities: Niemand baut leichter 7 Gebäude.
+  schwer:
+    trade: Du hast wenig Einnahmen an Handelswaren.
+    supremacy: Deine Stärke ist Verteidigung, nicht der Vorstoß.
+  runden: ['Kommandanten freischalten: 5 Gebäude', 'Schläfer an den Grenzen aufwecken', 'Elysium für einen Ausgabe-Auftrag nutzen']
+  karte: Ein eigener Planet bekommt dauerhaft +1/+1 und zählt für alle drei Planeteneigenschaften.
+cabal:
+  flagge: ['5 (x2)', 1, 3, 'Bombardement 5']
+  einheiten:
+  - [werft, Dimensional Tear I, –, –, –, –, 'Produktion 5, bis zu 6 Jäger brauchen keine Kapazität']
+  - [werft, Dimensional Tear II, –, –, –, –, 'Produktion 7, bis zu 12 Jäger brauchen keine Kapazität']
+  ziel: ['1–2 Systeme besetzt', 'Ein zweiter Dimensional Tear steht oder ist geplant', '1 gefangene Einheit']
+  leicht:
+    fleet: Gefangene Einheiten baust du ohne Ressourcen nach.
+    marvel: Auch große Schiffe werden mit gefangenen Einheiten günstig.
+    history: Deine Dimensional Tears machen Systeme zu Gravitationsstrudeln, also zu Anomalien.
+  schwer:
+    trade: Mit einem Gegner, der Einheiten frisst, handeln wenige gern.
+    sway: Einfluss ist bei dir knapp.
+  runden: ['Kommandanten freischalten: Einheiten in 3 Gravitationsstrudeln', 'Gefangene Einheiten statt Ressourcen einsetzen', 'Mit Crucible einen langen Flug vorbereiten']
+  karte: Deine Schiffe fliegen in dieser Aktion ohne Würfeln durch Gravitationsstrudel und bekommen +1 Bewegung.
+keleres:
+  flagge: ['7 (x2)', 1, 6]
+  ziel: ['2 Systeme besetzt', '1 Technologie erforscht', 'Quantensprung über die Expedition freigeschaltet']
+  leicht:
+    trade: Du bekommst in jeder Strategiephase eine Handelsware und volle Massenprodukte.
+    amass: Das ständige Einkommen hilft bei gemischten Kosten.
+    supremacy: Dein Flaggschiff auf Mecatol Rex passt genau zu deinem Plan.
+  schwer:
+    fleet: Du startest mit wenigen Einheiten.
+    conquer: Große Angriffe passen nicht zu einer Handelsfraktion.
+  runden: ['Mit mindestens zwei Spielern handeln', 'Das Flaggschiff nach Mecatol Rex bringen', 'Ein Gesetz durchsetzen, das dir Punkte bringt']
+  karte: Du sagst das Ergebnis einer Agenda voraus. Liegst du richtig, bekommst du 1 Aktionskarte und 2 Handelswaren.
+deepwrought:
+  flagge: ['7 (x2)', 1, 6]
+  ziel: ['1–2 Systeme besetzt', '1 Ozean-Karte im Spiel', '3–4 Technologien']
+  leicht:
+    diversify: Du startest mit 2 Technologien und tauschst sie später hoch.
+    sciences: Radical Advancement verbessert jede Runde eine Technologie.
+    weaponry: Voraussetzungen hast du schneller als die meisten.
+  schwer:
+    conquer: Du koexistierst lieber, statt zu erobern.
+    armada: Eine große Flotte passt nicht zu deinem Plan.
+  runden: ['Visionaria Select zum ersten Mal verkaufen', 'Einen Technologie-Auftrag werten', 'Dem Führenden keine Technologien mehr verkaufen']
+  karte: Du leihst dir bis zum Ende der Statusphase eine allgemeine Technologie des Scholarats.
+firmament:
+  flagge: ['5 (x2)', 1, 3]
+  einheiten:
+  - [flagg, Heaven’s Hollow (als Obsidian), 8, '5 (x3)', 1, 3, Schadensresistenz]
+  ziel: ['1–2 Systeme besetzt', 'Ein zweiter Träger im Bau', 'Black Ops angeboten']
+  leicht:
+    lead: Politik und Geheimaufträge kosten dich wenig Taktikmarker.
+    diversify: Ein kurzer Weg über Grün und Gelb passt zu deinem Plan.
+    deepspace: Kreuzer und Zerstörer besetzen leere Systeme nebenbei.
+  schwer:
+    expand: Du startest mit nur einem Träger.
+    fleet: Vor der Verwandlung bist du im Kampf durchschnittlich.
+  runden: ['Black Ops verkaufen', 'Einen Geheimauftrag über einen Plot werten', 'Vor der Verwandlung prüfen, wer deine Marker auf Plots hat']
+  karte: Du bekommst sofort 2 Kommandomarker und 2 Handelswaren. Dafür darf das Firmament einen verdeckten Plot mit deinem Marker auslegen.
+bastion:
+  flagge: ['9', 1, 3, Produktion 1]
+  einheiten:
+  - [werft, 4X41C „Helios“ V1, –, –, –, –, 'Produktion = Ressourcen +2, Planet +1 Ressource']
+  - [werft, 4X41C „Helios“ V2, –, –, –, –, 'Produktion = Ressourcen +4, Planet +2 Ressourcen']
+  ziel: ['2 Systeme besetzt, Planeten durch Liberate bereit', 'Eine zweite Helios-Werft steht oder ist geplant', '1 galvanisierte Einheit']
+  leicht:
+    monument: Helios-Werften erhöhen die Ressourcen deiner Planeten.
+    goldenage: Mit mehreren Helios-Werften sind 16 Ressourcen erreichbar.
+    expand: Liberate macht neue Planeten sofort nutzbar.
+  schwer:
+    sway: Deine Stärke sind Ressourcen, nicht Einfluss.
+    centralize: Handelswaren bekommst du nur über Abmachungen.
+  runden: ['Kommandanten freischalten: 3 galvanisierte Einheiten', 'Einen Kampfauftrag erfüllen', 'Mehrere Nicht-Heimatsysteme halten, damit das Flaggschiff besser trifft']
+  karte: Du galvanisierst nach einem Kampf eine deiner Einheiten. Sie würfelt dann 1 Würfel mehr.
+crimson:
+  flagge: ['5 (x2)', 1, 3]
+  einheiten:
+  - [zerstoerer, Exile I, 1, 8, 2, –, 'Jägerabwehr 9 (x2), legt Breaches nach Kämpfen']
+  - [zerstoerer, Exile II, 1, 7, 2, –, 'Jägerabwehr 6 (x3), legt Breaches bis 2 Systeme entfernt']
+  ziel: ['1–2 Systeme besetzt', '2 Exiles neben möglichen Kampfzonen', '1 Breach auf dem Spielplan']
+  leicht:
+    outerrim: Über Breaches springst du weit über den Spielplan.
+    deepspace: Exiles stehen gern in leeren Systemen.
+    distant: Dein Mech landet auch ohne Schiffe neben fremden Heimatsystemen.
+  schwer:
+    sway: Du hast keine besondere Quelle für Einfluss.
+    armada: Du kämpfst mit kleinen Gruppen an vielen Orten.
+  runden: ['Weitere Breaches auf den Spielplan legen', 'Das Flaggschiff Quietus bauen', 'Mechs für eine Landung ohne Schiffe bereithalten']
+  karte: Du schaltest die Wurmlöcher in einem System mit deinen Einheiten für Bewegungen ab.
+ralnel:
+  flagge: ['8 (x2)', 2, 4]
+  einheiten:
+  - [zerstoerer, Linkship I, 1, 9, 3, –, 'Jägerabwehr 9 (x2), nutzt Weltraumkanonen deiner Gebäude']
+  - [zerstoerer, Linkship II, 1, 8, 4, –, 'Jägerabwehr 6 (x3), nutzt Weltraumkanonen deiner Gebäude']
+  ziel: ['1–2 Systeme besetzt', 'Ein PVS auf einem neuen Planeten', 'Nanomachines erforscht']
+  leicht:
+    defenses: Du startest mit 3 Gebäuden, eins fehlt noch.
+    infra: Jedes deiner Schiffe kann PVS auf neue Planeten mitnehmen.
+    borderlands: Linkships mit Bewegung 3 bis 4 erreichen jeden Rand.
+  schwer:
+    conquer: Du verteidigst stärker, als du angreifst.
+    trade: Handelswaren bekommst du nur über Abmachungen.
+  runden: ['Ein PVS neben eine Engstelle setzen', 'Mit dem Agenten Aktionskarten tauschen', 'Als Letzter passen und dann den Helden nutzen']
+  karte: Du ziehst eigene Gebäude aus Nachbarsystemen auf Planeten im aktiven System nach.

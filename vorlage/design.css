@@ -2631,4 +2631,110 @@ main .page .fhead.band{padding-top:172px;background:linear-gradient(180deg,#0a0f
 @media(max-width:700px){.fhead.band+.uxprog{flex-wrap:nowrap;justify-content:space-between}.fhead.band+.uxprog .uxpb{display:none}.fhead.band+.uxprog .uxmk{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.liste .skc.uxkz>.skb{transition:none!important}}
 
+/* ---------- Fraktionsseiten (v86) ---------- */
+/* Anführer: Porträt groß über der Karte */
+.fpage .ldg{align-items:start}
+main .fpage .ldg>.card{padding:0 0 20px!important;overflow:hidden}
+.ldg>.card>:not(.lk){margin-left:20px!important;margin-right:20px!important}
+.ldg .lk{flex-direction:column;align-items:stretch;gap:0;margin:0 0 12px}
+.ldg .lp{width:100%;height:340px;border:0;border-radius:0!important;background-position:50% 12%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.ldg .lt{padding:0 20px;margin-top:-34px;position:relative}
+.ldg .lt h3{font-size:22px;line-height:1.2;margin-top:2px!important}
+.ldg .lk.mehr{flex-flow:row wrap;gap:0}
+.ldg .lk.mehr .lp{width:33.333%;max-width:none;aspect-ratio:auto;height:340px}
+.ldg .card.uxkz>.rule.fkk{-webkit-line-clamp:6}
+.frei{display:block;margin:0 0 10px;padding:8px 12px;background:color-mix(in srgb,#ffd166 13%,transparent);border-left:4px solid #ffd166;color:var(--tx)}
+.frei b{color:#ffd166;margin-right:4px}
+body.light .frei b{color:#7a5200}
+/* Einheiten mit Werten */
+.uet{font-size:20px!important;margin:22px 0 8px!important}
+.ue h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ue h3 .sy{width:46px;height:46px;flex:none;margin:0}
+.ue h3 small{display:block;font:600 14px/1.3 inherit;font-size:14px;color:var(--mu);letter-spacing:0}
+.uw{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 28px;margin:12px 0 8px}
+.uw dt{font-size:14px;color:var(--mu);font-weight:500}
+.uw dd{margin:0;font:700 24px/1.2 Oxanium,system-ui,sans-serif;color:var(--tx);white-space:nowrap}
+.uw dd:empty{display:none}
+.uf{margin:0 0 8px;color:var(--mu);font-size:15px}
+.ue>p{margin:4px 0 0}
+main .card.uxkz.ue>:is(.uw,.uf){display:revert}
+main .card.uxkz.ue>.uw{display:grid}
+/* Erste Runde: Originalkarten in Reihenfolge */
+.r1k{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:r}
+.r1k li{counter-increment:r;max-width:none;position:relative;min-width:0}
+.r1k .skb{float:none;display:block;width:min(100%,190px);margin:0 0 10px}
+.r1k .skb.gross{width:min(100%,340px)}
+.r1k b{font:700 19px/1.2 Oxanium,system-ui,sans-serif}
+.r1k b::before{content:counter(r) ". ";color:var(--mu)}
+.r1k p{margin:4px 0 0;font-size:15px;line-height:1.5}
+.r1k li:first-child b::before{color:#ffd166}
+body.light .r1k li:first-child b::before{color:#7a5200}
+.r1g>:only-child{grid-column:1/-1}
+/* Passende Aufträge */
+.aus{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.aus li{margin:0;max-width:none;display:grid;gap:2px}
+.aus li::before{content:none!important}
+.aus a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--tx);text-decoration:none;font-size:17px}
+.aus a:hover b{text-decoration:underline}
+.aus a .sy{width:24px;height:32px;margin:0;flex:none}
+.aur{color:var(--mu);font-size:15px;padding-left:32px}
+.aug{padding-left:32px}
+/* Gegner antippen */
+.mpt{color:var(--mu);margin:0 0 10px}
+.mpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;margin:0 0 14px}
+.mpg button{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;min-height:84px;padding:8px 2px;border:0;background:none;color:var(--mu);font:600 14px/1.2 inherit;font-family:inherit;font-size:14px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.mpg button:hover{color:var(--tx);background:color-mix(in srgb,var(--tx) 7%,transparent)}
+.mpg button[aria-pressed=true]{color:var(--tx);background:color-mix(in srgb,var(--c) 30%,transparent)}
+.mpg button:focus-visible{outline:2px solid var(--tx);outline-offset:-3px}
+.mpg .duell::after{content:"";position:absolute;top:9px;left:calc(50% + 17px);width:10px;height:10px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 2px var(--bg,#0b1022)}
+.fi.mpw{width:46px!important;height:46px!important;display:grid;place-items:center;font-size:13px}
+.mpo{margin:0 0 20px;scroll-margin-top:90px}
+.mpo article{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--panel);border-left:4px solid var(--fc);min-height:300px}
+.mpb{background:#0b1022 50% 12%/cover no-repeat}
+.mpx{padding:18px 24px}
+.mpx h3{font-size:26px;margin:0 0 6px}
+.mpd{font-size:18px;line-height:1.5;margin:0 0 16px;max-width:75ch}
+.mpx dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:0}
+.mpx dt{font-weight:700;color:var(--tx);font-size:15px}
+.mpx dd{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--tx)}
+.mpl{margin:14px 0 0}.mpl a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* Checkliste */
+.ckl{list-style:none;margin:0;padding:0}
+.ckl li{margin:0;max-width:none}.ckl li::before{content:none!important}
+.ckl label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;cursor:pointer;line-height:1.45}
+.ckl input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--mu);background:none;cursor:pointer;display:grid;place-items:center}
+.ckl input:checked{background:#2f9e6b;border-color:#2f9e6b}
+.ckl input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.ckl input:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.ckl input:checked+span{color:var(--mu);text-decoration:line-through}
+.ckf{display:flex;align-items:center;gap:16px;min-height:44px;color:var(--mu)}
+@media(max-width:1100px){.ldg .lp,.ldg .lk.mehr .lp{height:300px}}
+@media(max-width:900px){.r1k{grid-template-columns:repeat(2,minmax(0,1fr))}.mpo article{grid-template-columns:180px minmax(0,1fr)}.mpx dl{grid-template-columns:1fr}}
+@media(max-width:700px){
+/* Kopf: klein, sobald man nicht im Überblick ist */
+main .fpage:not([data-cur=ov]) .fhead.mitbild{min-height:0!important;padding:8px 14px!important;align-items:center}
+main .fpage:not([data-cur=ov]) .fhead.mitbild :is(.kick,.hint){display:none!important}
+main .fpage:not([data-cur=ov]) .fhead.mitbild h1{font-size:20px!important;margin:0!important;text-align:left;line-height:1.2}
+main .fpage:not([data-cur=ov]) .fhead.mitbild{display:flex!important;flex-direction:row!important;gap:12px!important;padding-right:92px!important}
+main .fpage:not([data-cur=ov]) .fhead.mitbild>*{margin:0!important;width:auto}
+main .fpage:not([data-cur=ov]) .fhead.mitbild>.hp{width:84px!important;right:0}
+main .fpage:not([data-cur=ov]) .fhead.mitbild .em.fi.wp{width:36px!important;height:36px!important}
+.ldg .lk{flex-direction:row;align-items:flex-end;margin:0 0 12px}
+.ldg .lp{width:46%;height:210px;-webkit-mask-image:none;mask-image:none}
+.ldg .lt{flex:1;margin:0;padding:12px 14px 4px}
+.ldg .lt h3{font-size:19px}
+.ldg .lk.mehr .lp{height:170px}
+.ldg .lk.mehr .lt{margin-top:0}
+.uw{display:flex!important;flex-wrap:wrap;gap:6px 22px}.uw dd{font-size:21px}
+.r1k{grid-template-columns:1fr;gap:14px}
+.r1k li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center}
+.r1k li:has(.gross){grid-template-columns:1fr}
+.r1k .skb{width:92px;margin:0}
+.mpg{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.mpg button{font-size:13px;min-height:80px}
+.mpo article{grid-template-columns:1fr;border-left:0;border-top:4px solid var(--fc)}
+.mpb{height:230px;background-position:50% 14%}
+.mpx{padding:14px 16px}.mpd{font-size:17px}}
+@media print{.mpick,.ckf{display:none!important}.ldg .lp{height:180px}}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
