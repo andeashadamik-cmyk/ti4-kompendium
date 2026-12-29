@@ -14,6 +14,7 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 | `vorlage/app.js` | Bedienung: Reiter, Suche, Tooltips, Galerie … | Nein |
 | `tools/` | Bau-Skript, Klicktests, Kontrastprüfung | Nein |
 | `bilder/` | Wappen und Porträts je Fraktion (`wappen`, `agent`, `kommandant`, `held` als `.webp`); fehlt eins, erscheint das Kürzel. © Fantasy Flight Games / Asmodee. Ordner löschen = Bilder weg | Ja |
+| `daten/quantensprung.yaml` | Texte im Feld „Quantensprung“ oben auf jeder Fraktionsseite | Ja |
 | `bilder/film/` | Bewegte Fassung eines Stimmungsbilds (KI-erzeugt, ohne Ton), z. B. `start.mp4`; Schleife mit `tools/film/schleife.py` erstellen. Datei löschen = Standbild | Ja |
 | `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp`, `fraktion.webp` (Fraktionsköpfe) und je Kapitel, z. B. `zag.webp` oder für mehrere `zex_zlp.webp`; Vorschaubilder in `klein/` | Ja |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |

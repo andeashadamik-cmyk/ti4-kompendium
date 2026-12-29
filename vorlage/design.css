@@ -1613,9 +1613,9 @@ body.light .sy-raum, body.light .sy-legend, body.light .sy-relikt, body.light .s
   #topbar { margin-inline: calc(var(--rand) * -1); padding-inline: var(--rand); }
   .tabs { margin-inline: calc(var(--rand) * -1); padding-inline: var(--rand); }
   .gallery { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-  body .fpage .stats.stats2 { grid-template-columns: 1.5fr .7fr 1fr 1.3fr !important; }
-  body .fpage .stats2 .st-tech { grid-column: auto; }
-  body .fpage .stats2 .st-start { grid-column: 2 / -1; }
+  body .fpage .stats.stats2 { grid-template-columns: 1.15fr .5fr .85fr 1.8fr !important; }
+  body .fpage .stats2 .st-bt { grid-column: 4; grid-row: 1 / span 2; }
+  body .fpage .stats2 .st-start { grid-column: 2 / 4; }
   main :where(p:not(.inreiter), li, .rule, .tip) { max-width: 115ch; }
   main :where(.tiles, .lp8, .shrun, .shrun5, .sbild, .rs, .lpath) > li { max-width: none; }
 }
@@ -1917,5 +1917,18 @@ body.light .cmp .crow { color: color-mix(in srgb, var(--kc) 42%, #0b1020); }
   .bfb { bottom: auto; top: 12px; }
 }
 @media print { .bfilm, .bfb { display: none; } }
+
+/* --- Feld Quantensprung: Wirkung, Zusammenspiel, Farbsynergie (v77) --- */
+.st-bt > small::before { content: ""; display: inline-block; width: 1.5em; height: 1.5em; margin-right: .45em; vertical-align: -.4em; border-radius: 5px; background: #b990ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230a1020'%3E%3Cpath d='M13 2L5 14h6l-1 8 8-12h-6z'/%3E%3C/svg%3E") center/76% no-repeat; }
+.st-bt p { margin: 0; line-height: 1.45; }
+.st-bt .bt-w { margin: 4px 0 10px; font-size: .95em; }
+.bt-z { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bt-z > div { padding: 8px 10px; border-radius: 10px; border-left: 3px solid var(--bc); background: color-mix(in srgb, var(--bc) 11%, transparent); font-size: .88em; }
+.bt-p { --bc: #4fd08a; } .bt-s { --bc: #b990ff; }
+.bt-z > div > i { display: block; margin-bottom: 2px; font-style: normal; font-size: .82em; font-weight: 700; color: color-mix(in srgb, var(--bc) 70%, var(--tx)); }
+body.light .bt-z > div > i { color: color-mix(in srgb, var(--bc) 38%, #0b1020); }
+.st-bt .bt-f { margin-bottom: 2px; font-weight: 700; font-size: 1.06em; }
+.st-bt .bt-t { margin-top: 5px; }
+@media (max-width: 700px) { .bt-z { grid-template-columns: 1fr; } .st-bt .bt-w { font-size: .92em; } }
 
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

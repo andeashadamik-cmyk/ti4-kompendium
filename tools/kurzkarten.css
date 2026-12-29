@@ -18,6 +18,7 @@ a{color:inherit;text-decoration:none}
 .facts{display:grid;grid-template-columns:2.1fr .8fr 2fr 1.5fr;gap:1.4mm;padding:1.4mm 5mm 0}
 .facts>div{border:.3mm solid #cfd5e4;border-radius:1.6mm;padding:.8mm 1.6mm;font-size:7pt;font-weight:600;line-height:1.35}
 .facts small{display:block;color:#525a78;font-size:5.8pt;font-weight:500}
+.syn{display:block;font-weight:500;white-space:nowrap}
 .hx{display:inline-grid;place-items:center;width:3.5mm;height:3.7mm;margin-left:.5mm;font-size:6.6pt;font-weight:800;line-height:1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .hx.r{background:#f5c542;color:#1b1400}.hx.e{background:#174f91;color:#fff}
 .pl{white-space:nowrap;margin-right:1.6mm}

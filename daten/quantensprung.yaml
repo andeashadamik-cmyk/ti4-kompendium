@@ -1,0 +1,94 @@
+# Feld „Quantensprung“ in der Kopfleiste jeder Fraktion.
+#   wirkung: was die Karte macht, in einfachen Worten (Kartentext steht im Abschnitt Quantensprung)
+#   passt:   womit sie bei dieser Fraktion zusammenspielt (Einschätzung)
+# Die Farbsynergie und die Technologien, denen sie hilft, ermittelt der Bau selbst.
+arborec:
+  wirkung: Einmal pro Runde nimmst du einen Kommandomarker aus einem System mit deiner Infanterie zurück und setzt dort 1 Infanterie dazu.
+  passt: "Letani Warrior: Deine Infanterie produziert selbst. Ohne den Marker kannst du dasselbe System in dieser Runde noch einmal aktivieren und wieder bauen."
+argent:
+  wirkung: Aktivierst du ein System, in dem nur du stehst, darfst du eigene Nachbarsysteme einbeziehen und deine Schiffe zwischen ihnen verschieben.
+  passt: "Helix Protocol: Dein Held zieht Schiffe in Systeme mit deinen Kommandomarkern. Genau solche Marker legt Wing Transfer aus."
+bastion:
+  wirkung: Frisch gebaute Schiffe erscheinen in einem System mit deinem Kommandomarker und deinen Bodentruppen, solange dort keine fremden Schiffe sind.
+  passt: "Liberate: Eroberte Planeten werden oft sofort bereit. Marker und Bodentruppen sind dort schon vorhanden, der Nachschub kommt also direkt an die Front."
+cabal:
+  wirkung: Die Zerbrochene Dimension kommt sicher ins Spiel. Du verschiebst bis zu 2 Zugänge zu Gravitationsstrudeln und fliegst von dort mit +1 Bewegung.
+  passt: "Dimensional Tear: Deine Raumwerften machen ihr System zum Gravitationsstrudel. So legst du die Zugänge dorthin, wo du baust."
+creuss:
+  wirkung: Jedes Wurmloch bei deinen Schiffen kann produzieren (PRODUKTION 1) und macht deinen Bau in diesem System um 1 billiger.
+  passt: "Hil Colish und Icarus Drive: Flaggschiff und Mech bringen eigene Wurmlöcher mit. So baust du auch weit weg von zu Hause."
+crimson:
+  wirkung: +1 Bewegung ab deiner Heimat und ab Systemen mit aktivem Breach. Außerdem legst du einmal pro Runde einen aktiven Breach oder drehst einen um.
+  passt: "Incursion und Revenant: Aktive Breaches verbinden Systeme, und dein Mech landet dort auch ohne eigene Einheiten. Du startest schon mit der Karte."
+deepwrought:
+  wirkung: Andere dürfen 3 Handelswaren ausgeben und dir eine Vertragskarte geben, um zu forschen. Du erhältst jede dieser Technologien ebenfalls.
+  passt: "Doctor Carrina: Forscht dabei ein anderer, hilft ihm dein Agent, und deine Infanterie darf auf einen seiner Planeten."
+empyrean:
+  wirkung: Du legst einen Marker auf eine Systemgrenze. Für andere sind die beiden Systeme dann nicht mehr benachbart, außer du erlaubst es.
+  passt: "Aetherpassage: Damit gewährst du Durchflug, mit Void Tether sperrst du Wege. Beides zusammen macht dich zum Zollwärter am Tisch."
+firmament:
+  wirkung: Als Firmament sparst du bis zu 3 Handelswaren je Statusphase auf der Karte. Als Obsidian bringt jeder Sieg gegen eine Puppe 1 dazu, ausgezahlt wird das Doppelte.
+  passt: "Plots Within Plots: Wer mit seinem Marker auf deinen Plots liegt, wird nach der Verwandlung zur Puppe. Viele Plots bringen also viele lohnende Gegner."
+hacan:
+  wirkung: Baust du mindestens 3 Schiffe (ohne Jäger) auf einmal, wächst dein Flottenpool um 1 Kommandomarker aus dem Nachschub.
+  passt: "Galactic Securities Net: Dein Held macht eine ganze Produktion gratis. Der große Bauzug bringt dir dann noch den Marker dazu."
+jolnar:
+  wirkung: Forschst du über die Strategiekarte Technologie, erschöpfst du einen Planeten mit Technologie-Spezialisierung, statt Ressourcen zu zahlen. Die Farbe muss passen.
+  passt: "Brilliant und Analytical: Du forschst öfter als andere und überspringst eine Voraussetzung. Jetzt sparst du dabei auch die Ressourcen."
+keleres:
+  wirkung: Du erhältst Custodia Vigilia (2/2, legendär) und bist Nachbar aller, die Einheiten oder Planeten in oder neben dem Mecatol-System haben.
+  passt: "Council Patronage: Deine Massenprodukte füllen sich jede Runde auf. Mit mehr Nachbarn findest du leichter jemanden zum Tauschen."
+l1z1x:
+  wirkung: Eroberst du einen Planeten, kommt dort sofort so viel Infanterie dazu, wie er Einfluss hat.
+  passt: "Assimilate: Du übernimmst auf eroberten Planeten auch PVS und Raumwerft. Mit der neuen Infanterie sind sie gleich verteidigt."
+letnev:
+  wirkung: Im Raumkampf bekommt ein Wurf +1 je Schiffstyp, den du dabeihast. Deine Schiffe (ohne Jäger) fliegen so weit wie das schnellste aus demselben System.
+  passt: "Armada: Du darfst 2 Schiffe mehr pro System haben. So passen viele verschiedene Typen in eine Flotte, und der Bonus wächst."
+mahact:
+  wirkung: Du entfernst eine deiner Technologien aus dem Spiel und erhältst dafür 1 Relikt.
+  passt: "Imperia: Deine Stärke kommt vor allem aus fremden Kommandanten. Auf eine überholte Technologie kannst du daher eher verzichten."
+mentak:
+  wirkung: "Mit Kreuzer II werden deine Kreuzer zu Corsairs: Kampf 6, Bewegung 3, Kapazität 2. Sie dürfen auf dem Weg zu einer fremden Flotte durch andere hindurchfliegen."
+  passt: "Ambush und S'Ula Mentarion: Beide belohnen viele Kreuzer. Corsairs bringen sie auch hinter die feindlichen Linien."
+muaat:
+  wirkung: Du erhältst den legendären Planeten Avernus (2/0). Er wandert mit deiner Kriegssonne mit und erlaubt Star Forge ohne Kommandomarker.
+  passt: "Star Forge und Ember Colossus: Du sparst den Strategiemarker, und dein Mech setzt dabei noch 1 Infanterie dazu."
+naalu:
+  wirkung: Willst du die Strategiekarte eines anderen mitnutzen, gibst du ihm eine Vertragskarte, statt einen Kommandomarker auszugeben.
+  passt: "Foresight: Ausweichen kostet Marker aus dem Strategiepool. Genau diese Marker sparst du mit Mindsieve."
+naazrokha:
+  wirkung: 4 Mechs in einem System verschmelzen zum Eidolon Maximum (4 Würfel, Treffer ab 4, Bewegung 3). Er ist Schiff und Bodentruppe zugleich und repariert sich jede Kampfrunde.
+  passt: "Eidolon und Visz el Vir: Du baust ohnehin viele Mechs, und beim Flaggschiff würfeln sie jeweils 1 zusätzlich."
+nekro:
+  wirkung: Statt eine Technologie zu nehmen, legst du einen Z-Marker auf das Fraktionsblatt des Gegners. Dein Flaggschiff erhält die Fähigkeiten seines Flaggschiffs.
+  passt: "Technological Singularity: Jeder Kampf, in dem du eine Einheit zerstörst, ist eine Gelegenheit. Mit mehreren Markern sammelt The Alastor mehrere Fähigkeiten."
+nomad:
+  wirkung: Zu Beginn eines beliebigen Zuges erschöpfst du einen deiner Agenten, um einen anderen Agenten wieder bereitzumachen.
+  passt: "The Company: Du hast 3 Agenten statt einem. So nutzt du den stärksten mehrmals pro Runde."
+ralnel:
+  wirkung: Solange du nicht gepasst hast, sammeln sich abgeworfene Aktionskarten der anderen auf dieser Karte. Beim Passen nimmst du eine davon.
+  passt: "Watchful Ojz: Dein Kommandant wird frei, wenn du als Letzter passt. Bis dahin wächst auch die Auswahl auf dem Data Skimmer."
+saar:
+  wirkung: "Du zahlst Ressourcen und beschießt einen Planeten bis zu 2 Systeme neben einem Asteroidenfeld mit deinen Schiffen: je Ressource 1 Würfel, Treffer ab 4."
+  passt: "Chaosforschung: Andere können Asteroidenfelder mit deinen Schiffen nicht aktivieren. Von dort schießt du in Sicherheit."
+sardakk:
+  wirkung: Nach jedem gewonnenen Kampf erhältst du 1 Kommandomarker oder erforschst eine Einheiten-Aufwertung.
+  passt: "Unrelenting: +1 auf jeden Kampfwurf lässt dich kleine Kämpfe öfter gewinnen. Jeder Sieg zahlt sich jetzt doppelt aus."
+sol:
+  wirkung: Baust du ein Schiff mit Kapazität, darfst du es gleich mit Bodentruppen oder Jägern füllen. Sie zählen nicht gegen dein Produktionslimit.
+  passt: "Advanced Carrier II und Genesis: Beide haben sehr viel Kapazität. Ein einziger Bau bringt so eine ganze Invasionstruppe."
+titans:
+  wirkung: Führt Coalescence zu einem Bodenkampf und du bringst nichts weiter mit, darfst du koexistieren. Dann zieht ihr beide in der Statusphase 1 Aktionskarte.
+  passt: "Awaken: Aus Schläfern werden PVS, auch neben fremden Truppen. Aus dem erzwungenen Kampf wird so eine Nachbarschaft mit Vorteil."
+winnu:
+  wirkung: +1 auf jeden Kampfwurf für jedes „Support for the Throne“ vor deinem Gegner. Aktivierst du ein System mit legendärem Planeten, fliegt 1 Schiff 1 Feld weiter.
+  passt: "Rickar Rickani: Dein Kommandant gibt +2 auf Kampfwürfe in Systemen mit legendärem Planeten. Imperator bringt dich schneller dorthin."
+xxcha:
+  wirkung: Du zahlst mit Einfluss wie mit Ressourcen und mit Ressourcen wie mit Einfluss.
+  passt: "Elder Qanoj: Für deinen Kommandanten sammelst du Planeten mit viel Einfluss. Damit bezahlst du jetzt auch Schiffe und Technologien."
+yin:
+  wirkung: Beim Erhalt und bei jedem öffentlichen Auftrag, den du wertest, bekommst du die Allianz-Fähigkeit einer zufälligen, ungenutzten Fraktion.
+  passt: "Brother Omar: Zu deinem eigenen Kommandanten kommen laufend weitere Fähigkeiten dazu. Je früher du freischaltest, desto mehr werden es."
+yssaril:
+  wirkung: Du erlaubst anderen, Stall Tactics oder Scheming zu nutzen. Dafür handelst du mit ihnen, zusätzlich zum normalen Limit.
+  passt: "Stall Tactics und Scheming: Du verkaufst einen Abwartezug oder bessere Karten und behältst beide Fähigkeiten selbst."
