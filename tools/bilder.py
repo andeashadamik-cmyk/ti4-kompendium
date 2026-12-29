@@ -78,6 +78,12 @@ def schaubilder(root):
     return {p.stem: p.read_bytes() for p in sorted((Path(root) / 'bilder' / 'schaubild').glob('*.webp'))}
 
 
+def bewegt(root):
+    """Ebenen der bewegten Schaubilder: {Szene: {Ebene: [x, y, Breite, Höhe]}} – siehe tools/schaubilder/ebenen/"""
+    f = Path(root) / 'bilder' / 'schaubild' / 'bewegt' / 'ebenen.json'
+    return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+
+
 def schaubilder_einbauen(seite, bilder, einzeldatei):
     """Prüft die Verweise; in der Einzeldatei stecken die Bilder in der HTML"""
     for k in sorted(set(re.findall(r'bilder/schaubild/([\w-]+)\.webp', seite))):
