@@ -7,7 +7,7 @@ bei Firmament die Obsidian-Seite. Keleres nutzt die Felder von Mentak, Xxcha und
 Fehlt ein Bild, bleibt an dieser Stelle die bisherige Darstellung (farbiger Kreis mit Kürzel).
 Stimmungsbilder (KI-erzeugt mit Higgsfield) liegen in bilder/stimmung/: start.webp für die
 Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.webp = Agendakarten.
-Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: za_zau.webp.
+Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: zc_ov.webp.
 fraktion.webp ist der Hintergrund aller Fraktionsköpfe (wird in der Fraktionsfarbe eingefärbt).
 In klein/ liegen dieselben Motive als Vorschau (480 × 320) für die Kacheln der Startseite.
 symbol/ enthält die Spielsymbole (Technologiefarben, Handelswaren, Einheiten …); in HTML und JavaScript

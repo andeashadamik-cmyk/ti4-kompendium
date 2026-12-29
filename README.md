@@ -18,7 +18,7 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 | `bilder/<fraktion>/heimat.webp` | Original-Systemfeld der Heimat (Quelle: TI-Wiki, © Fantasy Flight Games / Asmodee) | Ja |
 | `daten/quantensprung.yaml` | Texte im Feld „Quantensprung“ oben auf jeder Fraktionsseite | Ja |
 | `bilder/film/` | Bewegte Fassung eines Stimmungsbilds (KI-erzeugt, ohne Ton), z. B. `start.mp4`; Schleife mit `tools/film/schleife.py` erstellen. Datei löschen = Standbild | Ja |
-| `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp`, `fraktion.webp` (Fraktionsköpfe) und je Kapitel, z. B. `zag.webp` oder für mehrere `zex_zlp.webp`; Vorschaubilder in `klein/` | Ja |
+| `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp`, `fraktion.webp` (Fraktionsköpfe) und je Kapitel, z. B. `zag.webp` oder für mehrere `zc_ov.webp`; Vorschaubilder in `klein/` | Ja |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
 | `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
 
