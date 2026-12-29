@@ -2762,4 +2762,73 @@ main .fpage:not([data-cur=ov]) .fhead.mitbild .em.fi.wp{width:36px!important;hei
 
 .smark .logo { flex: none; width: 48px; height: 48px; }
 
+.tier .wechselpf { font-style: normal; font-size: .72em; }
+.tier .wechselpf.auf { color: var(--ok); }
+.tier .wechselpf.ab { color: var(--bad); }
+
+/* --- Siegquote und Stufe im Fraktionskopf ------------------------------------ */
+.st-sq { grid-column: 1 / -1; align-self: end; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 12px; }
+.st-sq a { color: var(--tx); text-decoration: none; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); }
+.st-sq a:hover { border-color: var(--c); }
+.st-sq small { display: block; color: var(--mu); font-size: 13px; }
+.sq-q { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 10px; }
+body main .fpage .stats2 .sq-q > b { font: 700 24px/1 var(--ti); }
+.sq-q .sqb { grid-column: 1 / -1; height: 16px; background: linear-gradient(var(--line), var(--line)) center / 100% 6px no-repeat; }
+.sq-q .sqb i { background: var(--c); height: 8px; }
+.sq-q .sq-m { grid-column: 1 / -1; font-size: 12px; }
+.sq-s { min-width: 92px; display: grid; align-content: center; justify-items: center; gap: 4px; }
+body main .fpage .stats2 .sq-s > b { width: 52px; height: 45px; display: grid; place-items: center; font: 800 24px/1 var(--ti); clip-path: var(--hex); background: var(--k, #97a3c9); color: #0a1020; }
+@media (max-width: 700px) {
+  body main .fpage .stats2 .stat:has(> small > .sy-mp) { grid-column: 1 / -1 !important; display: flex; align-items: center; gap: 12px; }
+  body main .fpage .stats2 .st-tech { grid-column: 1 / -1 !important; }
+  body main .fpage .stats2 .st-tech .tt { white-space: nowrap; }
+  body main .fpage .stats2 .sq-q > small:first-child { white-space: nowrap; font-size: 13px; }
+  body main .fpage .stats2 .sq-q > b { font-size: 19px; }
+}
+@media (min-width: 1000px) {
+  .st-sq.quer .sq-q { grid-template-columns: auto auto minmax(60px, 1fr); align-items: center; gap: 14px; }
+  .st-sq.quer small, .st-sq.quer b { white-space: nowrap; }
+  .st-sq.quer .sq-q .sqb { grid-column: auto; margin: 0; align-self: center; }
+  .st-sq.quer .sq-m { display: none; }
+  .st-sq.quer .sq-s { grid-template-columns: auto auto; align-items: center; gap: 12px; padding: 4px 14px; }
+}
+@media (min-width: 1000px) and (max-height: 800px) {
+  .st-sq { margin-top: 6px; }
+  .st-sq a { padding: 5px 12px; }
+  .st-sq:not(.quer) .sq-m { display: none; }
+  .st-sq.quer { margin-top: 0; }
+  body main .fpage .stats2 .st-bt:has(.quer) { padding-bottom: 5px !important; }
+  body main .fpage .stats2 .st-start { padding-left: 28px !important; padding-right: 24px !important; gap: 14px; }
+  body main .fpage .stats2 .st-start .uchips { column-gap: 12px; }
+  body main .fpage .stats2 .st-start .uchip .sy { width: 34px; height: 25px; }
+  .st-sq.quer a { padding: 0; border: 0; background: none; }
+  body main .fpage .stats2 .st-sq.quer .sq-s > b { width: 32px; height: 28px; font-size: 16px; }
+  .st-sq:not(.quer) .sq-q > small { white-space: nowrap; font-size: 12.5px !important; }
+  .st-sq .sq-s { grid-template-columns: auto auto; align-items: center; gap: 10px; }
+  body main .fpage .stats2 .sq-s > b { width: 40px; height: 35px; font-size: 19px; }
+  body main .fpage .stats2 .sq-q > b { font-size: 20px; }
+}
+/* --- Sprungknöpfe der Übersicht ---------------------------------------------- */
+.ovn { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 12px; margin: 4px 0 18px; }
+.ovn a { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 18px; color: var(--tx); text-decoration: none; background: var(--panel); border: 1px solid var(--line); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.ovn a:hover { border-color: var(--blue); }
+.ovn svg { flex: none; color: var(--blue); }
+.ovn b { display: block; font-family: var(--ti); font-size: 1.08em; }
+.ovn small { color: var(--mu); }
+@media (max-width: 640px) { .ovn { gap: 8px; } .ovn a { padding: 10px; gap: 10px; } .ovn small { display: none; } }
+/* --- Spieltisch: so geht es los ---------------------------------------------- */
+.tph:empty { display: none; }
+.tph3 { list-style: none; counter-reset: s; margin: auto 0; padding: 6px 10px; display: grid; gap: 26px; }
+.tph3 li { counter-increment: s; position: relative; margin: 0; padding: 0 0 0 66px; color: var(--mu); min-height: 44px; }
+.tph3 li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 48px; height: 42px; display: grid; place-items: center; clip-path: var(--hex); background: #ffd166; color: #10142a; font: 700 20px/1 var(--ti); }
+.tph3 li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 48px; bottom: -20px; width: 2px; background: var(--line); }
+.tph3 b { display: block; color: var(--tx); font-family: var(--ti); font-size: 1.1em; }
+/* --- Vergleich: gemeinsame, deckende Kopfleiste ------------------------------ */
+.cmp .chs { grid-column: 1 / -1; position: sticky; top: var(--tbh, 56px); z-index: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 8px 0; background: var(--chsb, var(--panel)); }
+.cmp .chs .ch { position: relative; top: 0; }
+body:not(.light) .cmp .chs { --chsb: #161e3a; }
+@media (max-width: 700px) { .cmp .chs { gap: 10px; } }
+/* --- Projekt & Quellen: Kopf wie die anderen Seiten --------------------------- */
+#about { --band: var(--st-zhl); }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

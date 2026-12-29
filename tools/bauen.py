@@ -157,7 +157,7 @@ for f in FIDS:
         ph = sec(t, f, 'ph'); i1 = ph.find('Spielmitte (Runde 2–3)'); i2 = ph.find('Dein Weg zum Sieg')
         d['mid'] = [P(x) for x in re.findall(r'<li>(.*?)</li>', ph[i1:i2])] if i1 >= 0 and i2 > i1 else []
         w = ph[i2:] if i2 >= 0 else ''
-        j = w.find('2 · So kann')
+        j = w.find('So kann dein Siegzug')
         d['pts'] = [P(x) for x in re.findall(r'<li>(.*?)</li>', w[:j])] if j > 0 else []
         d['zug'] = [P(x) for x in re.findall(r'<div class="step" data-n="\d">(.*?)</div>', w)]
         d['held'] = suche(r'Helden richtig einsetzen:</b>(.*?)</div>', w)

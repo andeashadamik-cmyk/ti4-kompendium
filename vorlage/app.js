@@ -117,7 +117,7 @@ function block(fid,k){var s=document.getElementById(fid+'-'+k);var w=document.cr
  return w;}
 function head(f){var w=document.createElement('div');var st=f.sec.querySelector('.stats'),qu=f.sec.querySelector('.quote');
  if(st){var c=st.cloneNode(true);c.style.gridTemplateColumns='1fr 1fr';w.appendChild(c);}if(qu)w.appendChild(qu.cloneNode(true));return w;}
-function rates(f){var o={};var rows=f.sec.querySelectorAll('.profile .ptab tr');rows.forEach(function(r){var td=r.querySelectorAll('td');if(td.length>=3)o[td[0].textContent.trim()]=parseFloat(td[2].textContent)||0;});return o;}
+function rates(f){var o={};var rows=f.sec.querySelectorAll('.profile .ptab tr');rows.forEach(function(r){var td=r.querySelectorAll('td');if(td.length>=3)o[td[0].textContent.trim()]=parseFloat(td[2].textContent.replace(',','.'))||0;});return o;}
 /* Diese Abschnitte sind offen, die übrigen klappen auf; der Zustand bleibt beim Fraktionswechsel erhalten */
 var AUF={ov:1,sw:1};
 var ROWS=[['ov','Überblick'],['sw','Stärken & Schwächen'],['fn','So funktioniert sie'],['bt','Quantensprung'],['ld','Agent · Kommandant · Held'],['un','Mech & Flaggschiff'],['te','Technologiebaum'],['r1','Erste Runde'],['sp','Gegner-Spickzettel']];
@@ -131,15 +131,15 @@ function kicks(f,z){var k=(f.sec.querySelector('.fhead .kick').dataset.raw||f.se
  if(n)z.innerHTML='<span class="kt '+n[0]+'">'+n[1]+'</span>';}
 function render(){var a=byId(cA.value),b=byId(cB.value);if(!a||!b){cOut.innerHTML='<p class="hint">Wähle zwei Fraktionen.</p>';return;}
  try{localStorage.setItem(CKEY,JSON.stringify({a:a.id,b:b.id}))}catch(e){}
- var g=document.createElement('div');g.className='cmp';
- [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> <span class="cp bi-'+f.id+'-held" aria-hidden="true"></span>';var hn=document.createElement('div');hn.innerHTML='<b>'+esc(f.name)+'</b><small></small>';h.appendChild(hn);kicks(f,hn.lastChild);g.appendChild(h);});
+ var g=document.createElement('div');g.className='cmp';var hs=document.createElement('div');hs.className='chs';g.appendChild(hs);
+ [a,b].forEach(function(f){var h=document.createElement('div');h.className='ch';h.style.setProperty('--cc',f.c);var e0=f.sec.querySelector('.fhead .em');h.innerHTML='<span class="'+e0.className.replace('em ','')+'" style="--fc:'+e0.style.getPropertyValue('--fc')+';--ft:'+e0.style.getPropertyValue('--ft')+'">'+e0.dataset.code+'</span> <span class="cp bi-'+f.id+'-held" aria-hidden="true"></span>';var hn=document.createElement('div');hn.innerHTML='<b>'+esc(f.name)+'</b><small></small>';h.appendChild(hn);kicks(f,hn.lastChild);hs.appendChild(h);});
  var ra=rates(a),rb=rates(b),keys=Object.keys(ra);
  var t=document.createElement('div');t.className='crow cbw';t.innerHTML='Bewertung im Vergleich<small>◆ Einschätzung</small>';g.appendChild(t);
  var bx=document.createElement('div');bx.className='card';bx.style.gridColumn='1/-1';
  bx.className='card cbx';bx.style.setProperty('--ca',a.c);bx.style.setProperty('--cb',b.c);
  function vorn(f,c,q){return '<div style="--cc:'+c+'"><small>'+esc(f.name)+' liegt vorn bei</small><b>'+(q.length?q.map(esc).join(' · '):'keinem Wert')+'</b></div>'}
  bx.innerHTML='<div class="cvor">'+vorn(a,a.c,keys.filter(function(k){return (ra[k]||0)>(rb[k]||0)}))+vorn(b,b.c,keys.filter(function(k){return (rb[k]||0)>(ra[k]||0)}))+'</div>'+keys.map(function(k){var x=ra[k]||0,y=rb[k]||0;
-  return '<div class="cbar'+(x>y?' va':y>x?' vb':'')+'"><b>'+x+'</b><div class="bar"><i style="width:'+x*10+'%"></i></div><span>'+esc(k)+'</span><div class="bar"><i style="width:'+y*10+'%"></i></div><b>'+y+'</b></div>'}).join('');
+  return '<div class="cbar'+(x>y?' va':y>x?' vb':'')+'"><b>'+String(x).replace('.',',')+'</b><div class="bar"><i style="width:'+x*10+'%"></i></div><span>'+esc(k)+'</span><div class="bar"><i style="width:'+y*10+'%"></i></div><b>'+String(y).replace('.',',')+'</b></div>'}).join('');
  g.appendChild(bx);
  ROWS.forEach(function(r){var k=r[0],t=document.createElement(k==='ov'?'div':'details');t.className='cdet';t.dataset.k=k;
   var h=document.createElement(k==='ov'?'div':'summary');h.className='crow';h.textContent=r[1];t.appendChild(h);
@@ -471,6 +471,12 @@ function renderHomeLists(){var h='',K='';
   if(e.detail&&matchMedia('(hover: none)').matches&&vor!==x){e.preventDefault();e.stopPropagation();zeig(x)}});
  zeig(M.querySelector('[data-id="'+((P.recent&&FI[P.recent[0]])?P.recent[0]:'sol')+'"]')||M.querySelector('[data-id]'))})();
 
+/* ---------- Siegquote und Stärkeliste im Fraktionskopf (Werte stehen nur in der Übersicht) ---------- */
+(function(){var L=D.querySelector('#siegquoten .sqo');if(!L)return;var m=L.style.getPropertyValue('--m');
+ [].forEach.call(L.children,function(li){var f=li.querySelector('a').getAttribute('href').slice(1),h=D.querySelector('.fpage[data-fid="'+f+'"] .st-home');if(!h)return;
+  var s=li.querySelector('small').textContent,d=D.createElement('div');d.className='st-sq';
+  d.innerHTML='<a class="sq-q" href="#siegquoten"><small>Gewinnt online</small><b>'+li.querySelector('b').textContent+'</b><span class="sqb" style="--m:'+m+'"><i style="width:'+li.querySelector('.sqb i').style.width+'"></i></span><small class="sq-m">Strich = Durchschnitt</small></a><a class="sq-s t-'+s+'" href="#staerkeliste"><small>Stärkeliste</small><b>'+s+'</b></a>';
+  var bt=h.querySelector('.n3,.obs')&&h.parentNode.querySelector('.st-bt');if(bt)d.className+=' quer';(bt||h).appendChild(d)})})();
 /* ---------- Heimatsystem groß ansehen ---------- */
 D.addEventListener('click',function(e){var b=e.target.closest('.ht');if(!b||!window.HTMLDialogElement)return;
  var d=D.createElement('dialog');d.className='htg';d.setAttribute('aria-label',b.getAttribute('aria-label').replace(' vergrößern',''));
@@ -800,7 +806,7 @@ window.TI4TECHWEG=TECHWEG;
   W.innerHTML=h}
  function wahl(){if(platz<0){var m=T.s[0].f,na=m?[1,T.n-1].filter(function(i){return T.s[i].f}):[];
    if(na.length)return '<b class="tpt">Deine Nachbarn</b>'+na.map(function(i){var id=T.s[i].f;return '<a class="tpm" href="#zd2" style="--cc:'+FI[id].c+'">'+pic(id,'tpb')+'<span><b>'+esc(kurz(id))+'</b><small>'+(i===1?'links':'rechts')+' von dir</small>'+esc(O[id].threat)+'</span></a>'}).join('')+'<p class="tph">Tippe einen Platz an, um die Fraktion zu ändern.</p>';
-   return '<p class="tph">'+(da().length?'Tippe einen Platz an, um die Fraktion zu ändern.':'Unten sitzt du. Links und rechts von dir sitzen deine Nachbarn.')+'</p>'}
+   return '<p class="tph">'+(da().length?'Tippe einen Platz an, um die Fraktion zu ändern.':'')+'</p>'+(da().length?'':'<ol class="tph3"><li><b>Setz dich</b>Tippe den Platz ganz unten an und wähle deine Fraktion.</li><li><b>Setz deine Nachbarn</b>Sie sitzen links und rechts von dir. Hier steht dann, was dir von ihnen droht.</li><li><b>Startet die Partie</b>Der Rundenbegleiter führt euch durch jede Phase und zählt die Siegpunkte.</li></ol>')}
   var x=T.s[platz],q=norm(filter.trim()),L=F.slice().sort(function(a,b){return kurz(a.id).localeCompare(kurz(b.id),'de')}).filter(function(f){return !q||norm(f.name+' '+f.id+' '+kurz(f.id)+' '+f.tags.join(' ')).indexOf(q)>-1});
   return '<div class="tpk"><b>'+(platz===0?'Deine Fraktion':'Platz '+(platz+1)+(platz===1?' · links von dir':platz===T.n-1?' · rechts von dir':''))+'</b>'+(x.f?'<button type="button" data-t="raus">Platz leeren</button>':'')+'<button type="button" data-t="fertig">Fertig</button></div>'+
    '<input type="search" class="tpq" placeholder="Fraktion suchen" aria-label="Fraktion suchen" value="'+esc(filter)+'"><div class="tpl">'+(L.length?L.map(function(f){var i=T.s.map(function(y){return y.f}).indexOf(f.id);
