@@ -2852,4 +2852,31 @@ body:not(.light) .cmp .chs { --chsb: #161e3a; }
 /* --- Vergleich: Tabellenköpfe wie im Rest der Seite ---------------------------- */
 .cmp .hsys th { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
 
+/* --- Barrierefreiheit --------------------------------------------------------- */
+.sprung { position: fixed; left: 12px; top: -80px; z-index: 200; padding: 12px 20px; background: #ffd166; color: #10142a; font-weight: 700; }
+.sprung:focus { top: 10px; }
+h1[tabindex="-1"]:is(:focus, :focus-visible) { outline: none !important; box-shadow: none !important; }
+/* Schwierigkeit: ein, zwei oder drei Balken – auch ohne Farbe zu erkennen */
+aside .fl .dd, aside .dlg .dd { --b: currentColor; --o: color-mix(in srgb, var(--tx) 22%, transparent); --2: var(--o); --3: var(--o); flex: none; width: 15px; height: 13px; border-radius: 0; color: var(--b);
+  background: linear-gradient(var(--b), var(--b)) 0 100% / 4px 5px no-repeat, linear-gradient(var(--2), var(--2)) 50% 100% / 4px 9px no-repeat, linear-gradient(var(--3), var(--3)) 100% 100% / 4px 13px no-repeat; }
+aside .dd.niedrig { --b: #2fbf80 !important; }
+aside .dd.mittel { --b: #e0a92a !important; --2: var(--b) !important; }
+aside .dd.hoch { --b: #ff6f86 !important; --2: var(--b) !important; --3: var(--b) !important; }
+body.light aside .dd.niedrig { --b: #15875a !important; }
+body.light aside .dd.mittel { --b: #a87400 !important; }
+body.light aside .dd.hoch { --b: #cf2f4d !important; }
+/* Dunkle Fraktionsfarben als Schrift aufhellen */
+body:not(.light) .fpage :is(.inreiter a, .spr a, h4[style*="--c"], .hsum td) { color: color-mix(in srgb, var(--c) 62%, #fff) !important; }
+/* Tastatur: Markiertes bleibt über der unteren Leiste und unter der Kopfleiste sichtbar */
+:where(main) :where(a, button, input, select, summary, [tabindex]):where(:not(.tabbtn)) { scroll-margin-block: 130px 100px; }
+@media (max-width: 1100px) {
+  aside { visibility: hidden; transition: transform .25s ease, visibility 0s .25s; }
+  body.nav-open aside { visibility: visible; transition: transform .25s ease; }
+  .inreiter a { display: inline-block; padding: 6px 0; }
+  .ptab summary { padding: 9px 0; }
+  :where(main) :where(a, button, input, select, summary, [tabindex]):where(:not(.tabbtn)) { scroll-margin-block: 130px 140px; }
+  main :is(.gl, .tt, .qs) { scroll-margin-block: 130px 330px; }
+}
+#hLists:not(:empty) { margin-bottom: 30px; }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
