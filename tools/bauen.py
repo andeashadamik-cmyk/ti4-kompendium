@@ -20,6 +20,7 @@ from zusammensetzen import zusammensetzen
 from umbau_fraktionen import umbauen
 import bilder as BI
 import technik
+import fraktion_extra as extra
 
 SITE = ROOT / 'site'
 CHROME = os.environ.get('CHROME') or None
@@ -69,7 +70,7 @@ SYMBOLE = BI.symbole(ROOT)
 S, WEB = technik.einbauen(S, ROOT), technik.einbauen(WEB, ROOT)  # Daten für den Technologieplaner
 WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False, film=BI.filme(ROOT))
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)
-WEB = technik.schreibweise(BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False))  # „STUFE I · PLANETEN“ → „Stufe I · Planeten“
+WEB = extra.einbauen(technik.schreibweise(BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False)), ROOT)  # „STUFE I · PLANETEN“ → „Stufe I · Planeten“
 BEWEGT = BI.bewegt(ROOT)
 if BEWEGT: WEB = WEB.replace('</head>', f'<script>window.TI4BEWEGT={json.dumps(BEWEGT, separators=(",", ":"))}</script></head>', 1)
 (SITE / 'index.html').write_text(WEB.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
@@ -81,7 +82,7 @@ for w in (600, 700):
     name = f'oxanium-latin-{w}-normal.woff2'
     shutil.copy(ROOT / 'tools' / 'schrift' / name, SITE / 'schrift' / name)
     S = S.replace(f'url("schrift/{name}")', 'url("data:font/woff2;base64,%s")' % base64.b64encode((ROOT / 'tools' / 'schrift' / name).read_bytes()).decode())
-(SITE / 'TI4_Strategie_Kompendium.html').write_text(technik.schreibweise(BI.symbole_einbauen(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), SYMBOLE, einzeldatei=True)), encoding='utf-8')
+(SITE / 'TI4_Strategie_Kompendium.html').write_text(extra.einbauen(technik.schreibweise(BI.symbole_einbauen(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), SYMBOLE, einzeldatei=True)), ROOT), encoding='utf-8')
 for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
 pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./schrift/oxanium-latin-{w}-normal.woff2' for w in (600, 700)] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE]
 for p in pfade:

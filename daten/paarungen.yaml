@@ -1,0 +1,73 @@
+# Was zwischen zwei Fraktionen besonders ist. Reihenfolge der Namen egal, jeder Text gilt für beide Seiten.
+# Grundlage: Kartentexte der Fraktionen. Bewertung = Einschätzung. Ergänzt window.TI4PAIR in vorlage/index.html.
+arborec|l1z1x: Harrow bombardiert nach jeder Bodenkampfrunde und zerlegt die Infanterie von Arborec. Arborec baut nach, sobald L1Z1X ein System mit seinen Bauplätzen aktiviert (Kommandant).
+arborec|muaat: Die Kriegssonne bombardiert mit 3 Würfeln und schaltet den Planetaren Schild ab. Arborec sollte Infanterie auf viele Planeten verteilen.
+arborec|yin: Indoctrination dreht pro Bodenkampf 1 Infanterie um, und Arborec hat viel davon. Yin bezahlt dafür jedes Mal 2 Einfluss.
+arborec|cabal: Jede im Kampf zerstörte Infanterie von Arborec wird zur Gefangenen der Kabale. Arborec sollte dort nicht mit Masse kämpfen.
+letnev|xxcha: Mit L4-Disruptoren darf Xxcha während einer Invasion keine Weltraumkanone gegen Letnevs Truppen einsetzen. Gegen die Schiffe schießen Flaggschiff und Mechs vorher trotzdem.
+letnev|titans: Arc Secundus schaltet den Planetaren Schild ab und bombardiert dann mit 3 Würfeln. L4-Disruptoren stoppen die Weltraumkanone beim Landen.
+letnev|naalu: Naalus Jägerschwarm bringt viele Würfel gegen Letnevs wenige große Schiffe. Letnev braucht hier Zerstörer.
+letnev|sardakk: Sardakk trifft mit +1 leichter, Letnev hält länger durch. Ein langer Kampf nützt eher Letnev, besonders mit Nichteuklidischem Schutzschild.
+hacan|nekro: Fertigungsbiome sind ein beliebtes Ziel für Nekros Marker. Hacan sollte Antivirus früh kaufen.
+hacan|argent: Argent stimmt immer zuerst ab. Hacan kann danach mit seinem Kommandanten Stimmen nachkaufen.
+hacan|yssaril: Hacan darf Aktionskarten handeln, Yssaril hat mehr davon als alle anderen. Das passt gut zusammen.
+hacan|keleres: Beide leben vom Handel und haben jede Runde etwas zu tauschen.
+sol|yin: Indoctrination dreht pro Bodenkampf 1 Infanterie von Sol um. Sol kommt mit Masse und Mechs besser durch als mit einzelnen Garnisonen.
+sol|cabal: Zerstörte Infanterie von Sol wird gefangen und kehrt nicht über Spec Ops II zurück.
+sol|muaat: Die Kriegssonne bombardiert Sols Infanterie mit 3 Würfeln. Sol sollte seine Truppen nicht in ihrer Reichweite sammeln.
+sol|winnu: Beide wollen Mecatol Rex. Winnu ist billiger dort, Sol bringt mehr Truppen. Eine frühe Absprache spart beiden Verluste.
+creuss|empyrean: Void Tether kann Creuss Wege versperren. Creuss sollte Durchflug früh absprechen.
+creuss|naalu: Naalu weicht mit Foresight aus, wenn Creuss überraschend auftaucht. Ein zweiter Angriff trifft besser, wenn Naalu keinen Strategiemarker mehr hat.
+muaat|mentak: Fourth Moon schaltet die Schadensresistenz ab. Dann genügt 1 Treffer gegen die teure Kriegssonne.
+muaat|titans: Die Kriegssonne schaltet den Planetaren Schild ab und bombardiert auch Hel-Titanen.
+muaat|bastion: Mit Proxima Targeting VI hebt die Bastion Bombardement-Treffer auf, 1 je galvanisierter Einheit.
+muaat|letnev: Letnevs robuste Flotte ist einer der wenigen Gegner, die eine Kriegssonne im langen Kampf besiegen.
+l1z1x|titans: Mit dem Kommandanten 2RAM bombardiert L1Z1X trotz Planetarem Schild. Die Titanen verlieren dadurch ihren wichtigsten Schutz.
+l1z1x|mentak: Fourth Moon nimmt den Schlachtschiffen von L1Z1X die Schadensresistenz. L1Z1X sollte dieses Schiff zuerst ausschalten.
+l1z1x|naalu: Ist das L1Z1X-Flaggschiff dabei, müssen Treffer der großen Schiffe auf Nicht-Jäger gehen. Naalus Jägerschirm hilft dann nicht.
+l1z1x|bastion: Mit Proxima Targeting VI hebt die Bastion Bombardement-Treffer auf. Das bremst Harrow.
+l1z1x|ralnel: Schlachtschiffe mit Bombardement räumen Ral Nels Planeten frei. Ral Nel sollte Schiffe in Nachbarsystemen bereithalten.
+mentak|keleres: Keleres bekommt in jeder Strategiephase Geld, und Pillage greift ab 3 Handelswaren. Spielt Mentak mit, kann Keleres dessen Heimat und Helden nicht wählen.
+mentak|saar: Scavenge bringt Saar bei jedem Planeten Handelswaren. Ab 3 greift Pillage, also besser gleich ausgeben.
+mentak|jolnar: Der E-Res-Extraktor bringt Jol-Nar 4 Handelswaren auf einmal, genau dann greift Pillage.
+mentak|nomad: Fourth Moon schaltet die Schadensresistenz von Memoria ab. Der Nomade sollte Mentaks Flaggschiff meiden.
+mentak|naazrokha: Moll Terminus nimmt fremden Bodentruppen die Schadensresistenz, die teuren Mechs von Naaz-Rokha fallen dann schneller.
+mentak|sardakk: Ambush trifft schon vor dem Kampf und verkleinert Sardakks Flotte, bevor der +1-Bonus zählt.
+naalu|saar: Das Saar-Flaggschiff würfelt 4 Würfel Jägerabwehr und räumt Naalus Jäger ab.
+naalu|nomad: Memoria hat 3 Würfel Jägerabwehr. Naalu sollte nicht nur mit Jägern gegen sie antreten.
+naalu|cabal: Zerstörte Jäger werden gefangen, und die Kabale baut daraus eigene Jäger.
+naalu|jolnar: Beide vermeiden große Kämpfe. Ein Nichtangriffspakt nützt beiden.
+nekro|mentak: Datenduplikation ist eine der besten Technologien zum Kopieren. Mentak sollte Antivirus einfordern, bevor es sie erforscht.
+nekro|bastion: Ist der Bastion-Kommandant frei, kann Nekro keine Marker mehr auf ihre Technologien legen.
+nekro|empyrean: Nekro kann nicht abstimmen und hat deshalb nichts von Blood Pact. Dark Pact funktioniert.
+nekro|xxcha: Nekro will Dämpfungsfeld und Instinktschärfung stehlen, braucht dafür aber einen Kampf. Das Dämpfungsfeld kann genau diesen Zug beenden.
+nekro|deepwrought: Das Scholarat besitzt viele Technologien und ist damit ein lohnendes Ziel. Es sollte früh nach Antivirus fragen.
+saar|xxcha: Eine Saar-Werft in Reichweite des Xxcha-Flaggschiffs verliert ihre Begleitschiffe an die Weltraumkanone.
+saar|cabal: Saar baut viele kleine Schiffe, und jedes zerstörte landet bei der Kabale. Saar sollte ausweichen.
+sardakk|jolnar: Sardakk hat +1, Jol-Nar −1 auf Kampfwürfe. Jol-Nar sollte diesen Kampf mit einer Abmachung verhindern.
+sardakk|titans: Der Planetare Schild der Hel-Titanen verhindert das starke Bombardement der Exotriremen.
+sardakk|yin: Yin gleicht den Kampfbonus mit Indoctrination und Devotion aus. Beide verlieren dabei viele Einheiten.
+jolnar|deepwrought: Jol-Nar forscht am meisten, daran verdient das Scholarat mit Agent und Kommandant mit. Beide profitieren davon.
+jolnar|mahact: Jol-Nar verliert Kämpfe eher und schenkt Mahact damit leicht den ersten Marker.
+winnu|xxcha: Steht das Xxcha-Flaggschiff neben Mecatol Rex, schießt es mit 3 Würfeln in das System. Winnu sollte früh ein Abkommen schließen.
+winnu|keleres: Beide wollen Mecatol Rex. Steht dort das Keleres-Flaggschiff, kostet das Aktivieren 2 Einfluss.
+xxcha|argent: Quetzecoatl schaltet in seinem System fremde Weltraumkanonen gegen Argent ab. Xxchas Abwehrwall hilft dort nicht.
+xxcha|yssaril: Instinktschärfung hebt Yssarils Aktionskarten auf, kostet Xxcha aber jedes Mal einen Strategiemarker.
+xxcha|crimson: Steht Quietus in einem aktiven Breach, verlieren Xxchas Einheiten in Breach-Systemen auch ihre Weltraumkanone.
+xxcha|keleres: Spielt Xxcha mit, kann Keleres dessen Heimat und Helden nicht wählen. Bei Abstimmungen sind beide stark, Absprachen lohnen sich.
+yin|naazrokha: Indoctrination wirkt nur auf Infanterie. Die Mechs von Naaz-Rokha sind davor sicher.
+yin|titans: Hel-Titanen sind keine Infanterie, Indoctrination hilft gegen sie nicht.
+yssaril|ralnel: Beide wollen als Letzte handeln. Der Held von Ral Nel spielt noch weiter, wenn alle gepasst haben, auch Yssaril.
+yssaril|bastion: Ist der Bastion-Kommandant frei, hilft Sabotage nicht gegen ihre Aktionskarten.
+argent|titans: Quetzecoatl verhindert in seinem System, dass Hel-Titanen auf Argents Schiffe schießen.
+argent|l1z1x: Überzählige Treffer der Jägerabwehr beschädigen Schlachtschiffe. L1Z1X sollte deshalb Jäger mitnehmen.
+argent|letnev: Überzählige Treffer der Jägerabwehr beschädigen Letnevs große Schiffe schon vor dem Kampf.
+argent|keleres: Spielt Argent mit, kann Keleres dessen Heimat und Helden nicht wählen.
+empyrean|mahact: Mahact hat keine Allianz-Karte zum Tauschen und lebt von Kämpfen. Durchflugrechte sind hier die bessere Abmachung.
+naazrokha|cabal: Zerstörte Mechs bleiben als Gefangene bei der Kabale und fehlen Naaz-Rokha dauerhaft.
+titans|crimson: Quietus kann den Hel-Titanen in Breach-Systemen Weltraumkanone, Schadensresistenz und Produktion nehmen.
+titans|cabal: PVS sind Gebäude und können nicht gefangen werden. Mechs, Infanterie und Schiffe der Titanen dagegen schon.
+bastion|mahact: Beide wachsen durch Kämpfe. Jeder Sieg von Mahact bringt ihm einen Marker, jeder Kampf der Bastion eine galvanisierte Einheit.
+bastion|sardakk: Galvanisierte Einheiten würfeln mehr Würfel, Sardakk trifft öfter. Wer zuerst angreift, hat meist den Vorteil.
+crimson|ralnel: Breaches erlauben Angriffe aus dem Nichts, doch Ral Nel zieht bis zu 2 Schiffe aus Nachbarsystemen nach.
+firmament|nekro: Nekro kann nicht abstimmen, das Firmament lebt von Geheimaufträgen. Beide kommen sich erst im Kampf in die Quere.

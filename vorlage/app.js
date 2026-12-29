@@ -735,6 +735,36 @@ window.TI4TECHWEG=TECHWEG;
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){D.body.classList.toggle('planda',e[e.length-1].isIntersecting)}).observe(W);
  zeig()})();
 
+/* ---------- Fraktionsseiten: Gegner antippen, Checkliste abhaken ---------- */
+(function(){var O=window.TI4OPP,PA=window.TI4PAIR,AD=window.TI4ADV,VK=window.TI4VK||{},LS='ti4haken',H={};
+ try{H=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}
+ function paar(a,b){return PA[a+'|'+b]||PA[b+'|'+a]}
+ function partie(f){try{var d=JSON.parse(localStorage.getItem('ti4partie')||'null'),s=(d&&d.s||[]).map(function(x){return x.f});return s.indexOf(f)>-1?s.filter(function(x){return x&&x!==f}):[]}catch(e){return[]}}
+ function wappen(id){return '<span class="fi mpw'+(hatBild(id,'wappen')?' wp bi-'+id+'-wappen':'')+'" style="--fc:'+FI[id].c+'" aria-hidden="true">'+(hatBild(id,'wappen')?'':FI[id].code)+'</span>'}
+ function knopf(f,id){return '<button type="button" data-id="'+id+'" aria-pressed="false"'+(paar(f,id)?' class="duell"':'')+'>'+wappen(id)+'<span>'+esc(O[id].n)+'</span></button>'}
+ function fuellen(W){var f=W.dataset.fid,alle=Object.keys(O).filter(function(x){return x!==f&&FI[x]}).sort(function(a,b){return O[a].n.localeCompare(O[b].n,'de')}),am=partie(f),rest=alle.filter(function(x){return am.indexOf(x)<0});
+  W.innerHTML='<p class="mpt">Tippe auf deinen Gegner. Ein goldener Punkt heißt: Hier gibt es einen Hinweis genau für euer Duell.</p>'+
+   (am.length?'<h3 class="uet">In deiner Partie</h3><div class="mpg">'+am.map(function(x){return knopf(f,x)}).join('')+'</div><h3 class="uet">Alle anderen</h3>':'')+
+   '<div class="mpg">'+rest.map(function(x){return knopf(f,x)}).join('')+'</div><div class="mpo" aria-live="polite"></div>';
+  zeig(W,am[0]||alle.filter(function(x){return paar(f,x)})[0]||alle[0]);
+  W.addEventListener('click',function(e){var b=e.target.closest('.mpg button');if(!b)return;zeig(W,b.dataset.id);var o=W.querySelector('.mpo'),r=o.getBoundingClientRect();
+   if(r.top+140>innerHeight||r.top<0)o.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+ function zeig(W,id){var f=W.dataset.fid,o=O[id],p=paar(f,id);
+  [].forEach.call(W.querySelectorAll('.mpg button'),function(b){b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false')});
+  W.querySelector('.mpo').innerHTML='<article style="--fc:'+FI[id].c+'"><div class="mpb'+(hatBild(id,'held')?' bi-'+id+'-held':'')+'" aria-hidden="true"></div><div class="mpx"><h3>'+esc(FI[id].name)+'</h3>'+
+   '<p class="mpd">'+esc(p||AD[o.typ])+'</p><dl><div><dt>Das kann dir passieren</dt><dd>'+esc(o.threat)+'.</dd></div><div><dt>So schützt du dich</dt><dd>'+esc(o.counter)+'.</dd></div>'+
+   '<div><dt>Darüber könnt ihr verhandeln</dt><dd>'+esc(o.wants)+'.</dd></div>'+(VK[id]?'<div><dt>Das bringt dir die Vertragskarte</dt><dd>'+esc(VK[id])+'</dd></div>':'')+'</dl><p class="mpl"><a href="#'+id+'">Zur Fraktionsseite</a></p></div></article>'}
+ /* Erst füllen, wenn die Seite offen ist: 30 Seiten mit je 29 Wappen wären sonst sofort im Speicher */
+ function offen(){setTimeout(function(){var s=D.querySelector('.page.on.fpage'),w=s&&s.querySelector('.mpick');if(w&&!w.firstChild)fuellen(w)},0)}
+ addEventListener('hashchange',offen);offen();
+ /* Checkliste */
+ function speichern(){try{localStorage.setItem(LS,JSON.stringify(H))}catch(e){}}
+ [].forEach.call(D.querySelectorAll('.ckg'),function(g){var f=g.dataset.fid,I=[].slice.call(g.querySelectorAll('input')),fuss=D.createElement('p');fuss.className='ckf';fuss.innerHTML='<span></span><button type="button" class="btn">Haken entfernen</button>';
+  function stand(){var n=I.filter(function(x){return x.checked}).length;fuss.firstChild.textContent=n?n+' von '+I.length+' erledigt':'Haken bleiben auf diesem Gerät gespeichert.';fuss.lastChild.hidden=!n}
+  I.forEach(function(x){x.checked=(H[f]||[]).indexOf(+x.dataset.n)>-1});stand();g.parentNode.insertBefore(fuss,g.nextSibling);
+  function merken(){var a=I.filter(function(x){return x.checked}).map(function(x){return +x.dataset.n});if(a.length)H[f]=a;else delete H[f];speichern();stand()}
+  g.addEventListener('change',merken);fuss.lastChild.addEventListener('click',function(){I.forEach(function(x){x.checked=false});merken();I[0].focus({preventScroll:true})})})})();
+
 /* ---------- Spieltisch: Sitzordnung, Rundenbegleiter, Nachbarn ---------- */
 (function(){var W=D.getElementById('tisch'),R=D.getElementById('runde'),N=D.getElementById('nOut'),SW=D.getElementById('spWahl');if(!W||!R||!N)return;
  var LS='ti4partie',O=window.TI4OPP,PA=window.TI4PAIR,AD=window.TI4ADV,SE=window.TI4SELF,TY=window.TI4TYP;
