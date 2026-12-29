@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from zusammensetzen import zusammensetzen
 from umbau_fraktionen import umbauen
 import bilder as BI
+import technik
 
 SITE = ROOT / 'site'
 CHROME = os.environ.get('CHROME') or None
@@ -65,6 +66,7 @@ SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
 BILDER, STIMMUNG, SCHAU = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT)
 SYMBOLE = BI.symbole(ROOT)
+S, WEB = technik.einbauen(S, ROOT), technik.einbauen(WEB, ROOT)  # Daten für den Technologieplaner
 WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False, film=BI.filme(ROOT))
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)
 WEB = BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False)

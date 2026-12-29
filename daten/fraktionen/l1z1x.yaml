@@ -54,7 +54,7 @@ fraktionstechnologien:
 - name: Erbgedächtnis-Systeme
   englisch: Inheritance Systems
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: 1× Gelb
+  voraussetzung: 2× Gelb
   kartentext: >-
     Beim Forschen darfst du diese Karte erschöpfen und 2 Ressourcen zahlen, um alle Voraussetzungen zu
     ignorieren.

@@ -54,7 +54,7 @@ fraktionstechnologien:
 - name: Bergungstechnik
   englisch: Salvage Operations
   art: FRAKTIONSTECHNOLOGIE
-  voraussetzung: 2× Rot
+  voraussetzung: 2× Gelb
   kartentext: >-
     Nach jedem Raumkampf: +1 Handelsware; gewinnst du, darfst du dort 1 Schiff eines Typs produzieren, der im Kampf zerstört wurde.
   bedeutung: Kämpfe lohnen sich immer ein bisschen.

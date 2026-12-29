@@ -651,6 +651,90 @@ window.TI4KAMPF=KAMPF;
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){D.body.classList.toggle('kampfda',e[e.length-1].isIntersecting)}).observe(W);
  male2()})();
 
+/* ---------- Technologieplaner: kürzester Weg zu den gewählten Zielen ----------
+   Farben b g y r. Eine Technologie mit Farbe zählt für ihre Farbe, Einheiten-Aufwertungen zählen für keine.
+   C: {f Fraktion, hat[], ziel[], pl{b,g,y,r} Technologieplaneten, syn, vor[] bevorzugte Zwischenschritte} */
+var TECHWEG=(function(){var Q=window.TI4TECH;if(!Q)return null;
+ function alle(f){var e=f&&Q.f[f]?Q.f[f].t:[],weg={};e.forEach(function(t){if(t[4])weg[t[4]]=1});
+  return Q.a.filter(function(t){return !weg[t[0]]}).map(function(t){return {k:t[0],n:t[1],c:t[2],v:t[3],w:t[4]}}).concat(e.map(function(t){return {k:t[0],n:t[1],c:t[2],v:t[3],w:1,eigen:true}}))}
+ /* Geht t mit den vorhandenen Farben? Gibt zurück, was dafür genutzt wird, sonst null */
+ function geht(t,z,C,syn,frei){var F4='bgyr'.split(''),b={},best=null;F4.forEach(function(c){b[c]=t.v.split(c).length-1});
+  /* alle Verteilungen der Technologieplaneten probieren: möglichst wenige erschöpfen, dann möglichst wenig Fähigkeiten nutzen */
+  (function probe(i,pl,n){if(i<4){for(var x=0;x<=Math.min(b[F4[i]],C.pl[F4[i]]||0);x++){pl[F4[i]]=x;probe(i+1,pl,n+x)}pl[F4[i]]=0;return}
+   var fehlt={},rest={},offen=0,s=0;F4.forEach(function(c){var m=b[c]-pl[c];fehlt[c]=Math.max(0,m-z[c]);rest[c]=Math.max(0,z[c]-m)});
+   if(syn)[[syn[0],syn[1]],[syn[1],syn[0]]].forEach(function(p){var x=Math.min(fehlt[p[0]],rest[p[1]]);fehlt[p[0]]-=x;s+=x});
+   F4.forEach(function(c){offen+=fehlt[c]});if(offen>frei)return;
+   if(!best||n<best.n||(n===best.n&&offen<best.frei)){best={n:n,pl:{},syn:s,frei:offen};F4.forEach(function(c){if(pl[c])best.pl[c]=pl[c]})}})(0,{},0);
+  return best}
+ function plane(C){var T=alle(C.f),M={},hat={},z0={b:0,g:0,y:0,r:0},F=C.f&&Q.f[C.f],syn=C.syn&&F?F.y||'':'',pfad=F?F.p:[];T.forEach(function(t){M[t.k]=t});
+  C.hat.forEach(function(k){var t=M[k];if(t&&!hat[k]){hat[k]=1;if(t.c)z0[t.c]++}});
+  var ziel=C.ziel.filter(function(k){return M[k]&&!hat[k]});if(!ziel.length)return {s:[]};
+  function rang(t){var i=(C.vor||[]).indexOf(t.k),p=pfad.indexOf(t.k);return (i>-1?1000-i:0)+(p>-1?100-p:0)+t.w*10-t.v.length}
+  var fuell={};'bgyr'.split('').forEach(function(c){fuell[c]=T.filter(function(t){return t.c===c&&ziel.indexOf(t.k)<0&&!hat[t.k]}).sort(function(a,b){return rang(b)-rang(a)})});
+  function lauf(x,ki){var z={},h={},o=[],q={b:x[0],g:x[1],y:x[2],r:x[3]},off=ziel.slice(),wert=0;for(var c in z0)z[c]=z0[c];for(var k in hat)h[k]=1;
+   function frei(t){return C.f==='jolnar'&&t.c?1:!t.c&&h.aidev?1:0}
+   function nimm(t,wie,art,andere){h[t.k]=1;if(t.c)z[t.c]++;o.push({t:t,wie:wie,ziel:art,andere:andere||[],womit:wie.frei?(t.c?'analytical':'aidev'):''})}
+   while(off.length){var i,w=null;for(i=0;i<off.length;i++){w=geht(M[off[i]],z,C,syn,frei(M[off[i]]));if(w)break}
+    if(w){nimm(M[off[i]],w,true);off.splice(i,1);continue}
+    var beste=null;'bgyr'.split('').forEach(function(c){if(!q[c])return;var L=fuell[c].filter(function(t){return !h[t.k]&&geht(t,z,C,syn,frei(t))});if(!L.length)return;if(ki&&c==='r'&&!h.aidev&&fuell.r.some(function(t){return t.k==='aidev'})){L=L.filter(function(t){return t.k==='aidev'}).concat(L.filter(function(t){return t.k!=='aidev'}))}
+     if(!beste||(ki&&L[0].k==='aidev')||(!(ki&&beste[0].k==='aidev')&&rang(L[0])>rang(beste[0])))beste=L});
+    if(!beste)return null;var t=beste[0];q[t.c]--;wert+=rang(t);nimm(t,geht(t,z,C,syn,frei(t)),false,ki&&t.k==='aidev'?[]:beste.slice(1).filter(function(a){return a.c===t.c}))}
+   if(q.b+q.g+q.y+q.r)return null;return {s:o,wert:wert}}
+  for(var n=0;n<=12;n++){var best=null;for(var b=0;b<=n;b++)for(var g=0;b+g<=n;g++)for(var y=0;b+g+y<=n;y++)[false,true].forEach(function(ki){var r=n-b-g-y;if(ki&&!r)return;var e=lauf([b,g,y,r],ki);if(e&&(!best||e.wert>best.wert))best=e});if(best)return best}
+  return null}
+ return {plane:plane,alle:alle,geht:geht}})();
+window.TI4TECHWEG=TECHWEG;
+(function(){var W=D.getElementById('techplan');if(!W||!TECHWEG)return;
+ var LS='ti4techplan',Q=window.TI4TECH,FN={b:'Blau',g:'Grün',y:'Gelb',r:'Rot'},FA={b:'blauer',g:'grüner',y:'gelber',r:'roter'},P=null,art='ziel';
+ function start(f){return f&&Q.f[f]?Q.f[f].s.slice():[]}
+ function neu(f){return {f:f,hat:start(f),ziel:[],pl:{b:0,g:0,y:0,r:0},syn:false,vor:[]}}
+ try{P=JSON.parse(localStorage.getItem(LS)||'null');if(!P||!Array.isArray(P.hat)||!Array.isArray(P.ziel)||!Array.isArray(P.vor)||!P.pl||(P.f&&!Q.f[P.f]))P=null}catch(e){}
+ if(!P){var f0='';try{var T0=JSON.parse(localStorage.getItem('ti4partie')||'null');if(T0&&T0.s&&Q.f[T0.s[0].f])f0=T0.s[0].f}catch(e){}P=neu(f0)}
+ function sichern(){try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}}
+ function sym(v){return v.split('').map(function(c){return '<i class="sy sy-'+'t'+c+'" aria-hidden="true"></i>'}).join('')}
+ function vorText(v){if(!v)return 'keine Voraussetzung';var o=[];'bgyr'.split('').forEach(function(c){var n=v.split(c).length-1;if(n)o.push(n+'× '+FN[c])});return 'braucht '+o.join(', ')}
+ function link(t){return t.eigen?'#'+P.f+'-ft':'#tech-'+t.k}
+ function kachel(t,nr){var hat=P.hat.indexOf(t.k)>-1,z=P.ziel.indexOf(t.k)>-1&&!hat,n=nr[t.k];
+  return '<button type="button" class="wgk'+(hat?' hat':'')+(z?' ziel':'')+(n?' weg':'')+'" data-k="'+t.k+'" style="--fc:var(--f'+(t.c||'x')+')" aria-pressed="'+(art==='ziel'?z:hat)+'" aria-label="'+esc(t.n)+', '+vorText(t.v)+(hat?', schon erforscht':'')+(z?', Ziel':'')+(n?', Schritt '+n:'')+'"><b>'+esc(t.n)+'</b><span>'+sym(t.v)+'</span>'+(n?'<em>'+n+'</em>':hat?'<em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em>':'')+'</button>'}
+ function wie(s){var w=s.wie,o=[];if(s.t.v)'bgyr'.split('').forEach(function(c){if(w.pl[c])o.push(w.pl[c]>1?w.pl[c]+' Technologieplaneten ('+FN[c]+') erschöpfen':FA[c]+' Technologieplanet erschöpfen')});
+  if(w.syn)o.push('Quantensprung: '+FN[Q.f[P.f].y[0]]+' und '+FN[Q.f[P.f].y[1]]+' zählen füreinander');
+  if(s.womit==='aidev')o.push('AI Development Algorithm erschöpfen, ersetzt 1 Voraussetzung');
+  if(s.womit==='analytical')o.push('Analytical ersetzt 1 Voraussetzung');
+  return o.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join('. ')}
+ function name(k){var t=TECHWEG.alle(P.f).filter(function(t){return t.k===k})[0];return t?t.n:''}
+ function plan(E){if(P.f==='nekro')return '<p class="wgt">Das Nekro-Virus forscht nicht</p><p>Du bekommst Technologien nur über deine Fähigkeiten von anderen. Voraussetzungen spielen für dich keine Rolle.</p>';
+  var pf=P.f?Q.f[P.f].p:[],off=P.ziel.filter(function(k){return P.hat.indexOf(k)<0}),hin='';
+  if(P.f&&Q.f[P.f].w&&P.hat.length<(/^2 /.test(Q.f[P.f].w)||/2×/.test(Q.f[P.f].w)?2:1))hin='<p class="wgh"><b>Start nach Wahl:</b> '+esc(Q.f[P.f].w)+'. '+(art==='hat'?'Tippe sie jetzt an.':'<button type="button" class="wgl" data-t="start">Jetzt eintragen</button>')+'</p>';
+  if(!off.length)return hin+'<p class="wgt">'+(P.ziel.length?'Alle Ziele erreicht':'Wähle ein Ziel')+'</p><p>Tippe auf eine Technologie, die du haben willst. Du kannst auch mehrere wählen.</p>'+(pf.length?'<button type="button" class="btn" data-t="pfad">Empfohlenen Weg laden</button>':'');
+  if(!E)return hin+'<p class="wgt">Dafür finde ich keinen Weg</p>';
+  var n=E.s.length;return hin+'<p class="wgt" role="status">'+(n===1?'1 Forschung':n+' Forschungen')+' bis '+(off.length===1?esc(name(off[0])):off.length+' Ziele')+'</p><ol class="wgs">'+E.s.map(function(s,i){var w=wie(s);
+   return '<li style="--fc:var(--f'+(s.t.c||'x')+')"'+(s.ziel?' class="ziel"':'')+'><em>'+(i+1)+'</em><div><a href="'+link(s.t)+'">'+esc(s.t.n)+'</a><span class="wgv">'+(s.t.v?sym(s.t.v):'')+'</span>'+(w?'<small>'+w+'</small>':'')+
+    (s.andere.length?'<small class="wga"><span>oder</span>'+s.andere.slice(0,3).map(function(a){return '<button type="button" class="wgl" data-a="'+a.k+'">'+esc(a.n)+'</button>'}).join('')+'</small>':'')+'</div><button type="button" class="wgx" data-h="'+s.t.k+'" aria-label="'+esc(s.t.n)+' ist erforscht">Erforscht</button></li>'}).join('')+'</ol>'}
+ function zeig(){var a=D.activeElement,m=a&&W.contains(a)?['data-k','data-c','data-d','data-m','data-t','data-f','data-s'].filter(function(n){return a.hasAttribute(n)}).map(function(n){return '['+n+'="'+a.getAttribute(n)+'"]'}).join(''):'';
+  var L=TECHWEG.alle(P.f),E=P.f==='nekro'?null:TECHWEG.plane(P),nr={},x=P.f&&FI[P.f],F0=P.f&&Q.f[P.f];if(E)E.s.forEach(function(s,i){nr[s.t.k]=i+1});
+  function gr(t,A,c){return A.length?'<div class="wgg'+(c?' f'+c:'')+'"'+(c?' style="--fc:var(--f'+c+')"':'')+'><h3>'+t+'</h3><div>'+A.map(function(q){return kachel(q,nr)}).join('')+'</div></div>':''}
+  W.innerHTML='<div class="wgo"><label class="wgf"><span class="kfb'+(x&&hatBild(P.f,'held')?' bi-'+P.f+'-held':'')+'" aria-hidden="true">'+(x&&!hatBild(P.f,'held')?x.code:'')+'</span><span><b>Fraktion</b><select data-f="1"><option value="">Ohne Fraktion</option>'+F.slice().sort(function(a,b){return a.name.localeCompare(b.name,'de')}).map(function(f){return '<option value="'+f.id+'"'+(f.id===P.f?' selected':'')+'>'+esc(f.name)+'</option>'}).join('')+'</select></span></label>'+
+   '<fieldset class="wgp"><legend>Deine Technologieplaneten</legend><div>'+'bgyr'.split('').map(function(c){var n=P.pl[c]||0;return '<span><button type="button" data-c="'+c+'" data-d="-1" aria-label="'+FN[c]+': 1 weniger"'+(n?'':' disabled')+'>−</button><i class="sy sy-'+'t'+c+'" aria-hidden="true"></i><output aria-label="'+FN[c]+'">'+n+'</output><button type="button" data-c="'+c+'" data-d="1" aria-label="'+FN[c]+': 1 mehr"'+(n>2?' disabled':'')+'>+</button></span>'}).join('')+'</div></fieldset></div>'+
+   (F0&&F0.y?'<label class="wgq"><input type="checkbox" data-s="1"'+(P.syn?' checked':'')+'><span>Quantensprung freigeschaltet: '+FN[F0.y[0]]+' und '+FN[F0.y[1]]+' zählen füreinander</span></label>':'')+
+   '<div class="wgr"><div class="wgb"><div class="wgm"><div class="tz" role="group" aria-label="Was bedeutet ein Tipp auf eine Technologie?"><button type="button" data-m="ziel" aria-pressed="'+(art==='ziel')+'">Ziele wählen</button><button type="button" data-m="hat" aria-pressed="'+(art==='hat')+'">Schon erforscht</button></div><button type="button" class="btn" data-t="leer">Zurücksetzen</button></div>'+
+   '<div class="wgc">'+'bgyr'.split('').map(function(c){return gr('<i class="sy sy-'+'t'+c+'" aria-hidden="true"></i>'+FN[c],L.filter(function(t){return t.c===c&&!t.eigen}).sort(function(a,b){return a.v.length-b.v.length}),c)}).join('')+'</div>'+gr('Einheiten-Aufwertungen',L.filter(function(t){return !t.c}))+gr('Eigene Technologien',L.filter(function(t){return t.eigen&&t.c}))+'</div>'+
+   '<div class="wge">'+plan(E)+'</div></div>';
+  if(m){var n=W.querySelector(m);if(n&&n.disabled)n=n.parentNode.querySelector('button:not(:disabled)');if(n)n.focus({preventScroll:true})}}
+ function fertig(){sichern();zeig()}
+ function um(A,k){var i=A.indexOf(k);if(i<0)A.push(k);else A.splice(i,1)}
+ function pfad(){P.ziel=Q.f[P.f].p.filter(function(k){return P.hat.indexOf(k)<0})}
+ W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+  if(d.k){if(art==='ziel'){if(P.hat.indexOf(d.k)>-1)return;um(P.ziel,d.k)}else{um(P.hat,d.k);P.ziel=P.ziel.filter(function(k){return P.hat.indexOf(k)<0})}}
+  else if(d.c)P.pl[d.c]=Math.max(0,Math.min(3,(P.pl[d.c]||0)+ +d.d));
+  else if(d.m)art=d.m;else if(d.a){P.vor=P.vor.filter(function(k){return k!==d.a});P.vor.unshift(d.a)}
+  else if(d.h){if(P.hat.indexOf(d.h)<0)P.hat.push(d.h);P.ziel=P.ziel.filter(function(k){return k!==d.h})}
+  else if(d.t==='pfad')pfad();else if(d.t==='start')art='hat';else if(d.t==='leer'){P=neu(P.f);art='ziel'}else return;fertig()});
+ W.addEventListener('change',function(e){var d=e.target.dataset;if(d.f){var pl=P.pl;P=neu(e.target.value);P.pl=pl;art='ziel'}else if(d.s)P.syn=e.target.checked;else return;fertig()});
+ D.addEventListener('click',function(e){var a=e.target.closest('a[data-plan]');if(!a)return;if(P.f!==a.dataset.plan){P=neu(a.dataset.plan);if(P.f!=='nekro')pfad()}art='ziel';fertig()});
+ [].forEach.call(D.querySelectorAll('.fpage'),function(s){var w=s.querySelector('.path'),f=s.dataset.fid;if(!w||f==='nekro')return;var p=D.createElement('p');p.className='klk';p.innerHTML='<a class="btn" href="#ztp" data-plan="'+f+'">Im Technologieplaner öffnen</a>';w.parentNode.appendChild(p)});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){D.body.classList.toggle('planda',e[e.length-1].isIntersecting)}).observe(W);
+ zeig()})();
+
 /* ---------- Spieltisch: Sitzordnung, Rundenbegleiter, Nachbarn ---------- */
 (function(){var W=D.getElementById('tisch'),R=D.getElementById('runde'),N=D.getElementById('nOut'),SW=D.getElementById('spWahl');if(!W||!R||!N)return;
  var LS='ti4partie',O=window.TI4OPP,PA=window.TI4PAIR,AD=window.TI4ADV,SE=window.TI4SELF,TY=window.TI4TYP;
