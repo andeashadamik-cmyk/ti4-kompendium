@@ -2831,4 +2831,25 @@ body:not(.light) .cmp .chs { --chsb: #161e3a; }
 /* --- Projekt & Quellen: Kopf wie die anderen Seiten --------------------------- */
 #about { --band: var(--st-zhl); }
 
+/* --- Übersicht auf dem Handy: kompakte Zeilen --------------------------------- */
+.ovk { display: none; }
+@media screen and (max-width: 980px) {
+  .ovt tbody { align-items: start; }
+  .ovt tr { position: relative; margin-bottom: 8px; cursor: pointer; align-content: start; }
+  .ovt td:first-child { padding: 13px 8px 0 64px; line-height: 1.25; }
+  .ovt td:first-child .fi.sm { position: absolute; left: 12px; top: 16px; }
+  .ovt td:last-child { grid-row: 1 / 3; display: flex; align-items: center; gap: 2px; padding: 0 2px 0 0; align-self: start; min-height: 74px; }
+  .ovt td:last-child .chk { display: none; }
+  .ovt td:nth-child(3) { grid-row: 2; grid-column: 1; padding: 3px 6px 12px 64px !important; line-height: 1.35; color: var(--mu); font-size: .88em; }
+  .ovt td:nth-child(3)::before { display: none; }
+  .ovt tr:not(.auf) td:is(:nth-child(2), :nth-child(4), :nth-child(5)) { display: none; }
+  .ovt tr.auf td:nth-child(2) { border-top: 1px solid var(--line); padding-top: 10px; }
+  .ovk { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--tx); cursor: pointer; }
+  .ovk::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .18s; }
+  .ovk[aria-expanded="true"]::before { transform: translateY(2px) rotate(225deg); }
+}
+@media (prefers-reduced-motion: reduce) { .ovk::before { transition: none; } }
+/* --- Vergleich: Tabellenköpfe wie im Rest der Seite ---------------------------- */
+.cmp .hsys th { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

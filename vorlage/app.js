@@ -13,7 +13,9 @@ sc.addEventListener('click',function(){nav(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')nav(false)});
 aside.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a&&window.matchMedia('(max-width:1100px)').matches)nav(false)});
 tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-window.addEventListener('scroll',function(){tb.classList.toggle('on',window.scrollY>900)},{passive:true});
+/* Der Pfeil erscheint nur beim Hochscrollen: Beim Lesen nach unten verdeckt er nichts */
+var tbY=0,tbH=0;window.addEventListener('scroll',function(){var y=window.scrollY,d=y-tbY;tbY=y;if(y<900){tbH=0;tb.classList.remove('on');return}
+ if(d>0){tbH=0;if(document.activeElement!==tb)tb.classList.remove('on')}else{tbH-=d;if(tbH>60)tb.classList.add('on')}},{passive:true});
 
 /* ---------- Suche: eigenes Fenster mit Fraktionen, Karten und Kapiteln ---------- */
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');}
@@ -471,6 +473,9 @@ function renderHomeLists(){var h='',K='';
   if(e.detail&&matchMedia('(hover: none)').matches&&vor!==x){e.preventDefault();e.stopPropagation();zeig(x)}});
  zeig(M.querySelector('[data-id="'+((P.recent&&FI[P.recent[0]])?P.recent[0]:'sol')+'"]')||M.querySelector('[data-id]'))})();
 
+/* ---------- Übersicht auf dem Handy: kompakte Zeilen, Details zum Aufklappen ---------- */
+(function(){[].forEach.call(D.querySelectorAll('.ovt tr[style]'),function(r,i){var b=D.createElement('button'),n=r.querySelector('a').lastChild.textContent;b.type='button';b.className='ovk';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Details zu '+n);
+  r.lastElementChild.appendChild(b);r.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs')||!b.offsetParent)return;b.setAttribute('aria-expanded',r.classList.toggle('auf'))})})})();
 /* ---------- Siegquote und Stärkeliste im Fraktionskopf (Werte stehen nur in der Übersicht) ---------- */
 (function(){var L=D.querySelector('#siegquoten .sqo');if(!L)return;var m=L.style.getPropertyValue('--m');
  [].forEach.call(L.children,function(li){var f=li.querySelector('a').getAttribute('href').slice(1),h=D.querySelector('.fpage[data-fid="'+f+'"] .st-home');if(!h)return;
