@@ -2331,4 +2331,16 @@ main .pager a{border-radius:0;border:0;border-top:2px solid var(--line);backgrou
 main .page:not(.fpage) table{border-radius:0}
 main .warn{border-radius:0}
 
+/* ---------- Bewegte Schaubilder (v81) ---------- */
+.sbw{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}
+.sbs{position:absolute}
+.sbild .sbs img,.sbs i{position:absolute;max-width:none;opacity:1;transform:none;transition:none;object-fit:fill;aspect-ratio:auto;will-change:transform}
+.sbs i{border-radius:50%;background:radial-gradient(closest-side,#7fd4ff00 72%,#9fe2ff88 90%,#e6f8ff 97%,#9fe2ff00);box-shadow:0 0 30px #7fd4ff99}
+.sbk{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:12px 0 2px;padding:0 18px 0 13px;border:0;background:#26304f;color:#fff;font:600 16px/1 var(--ti);cursor:pointer;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.sbk svg{width:20px;height:20px;fill:#ffd166}
+.sbk:hover{background:#34416b}
+.sbk:focus-visible{outline:3px solid #ffd166;outline-offset:-4px}
+@media(max-width:900px){.sbild li{position:relative}.sbk{display:flex;margin:8px auto 4px}}
+@media print{.sbw,.sbk{display:none!important}}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

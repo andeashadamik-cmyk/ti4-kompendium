@@ -19,6 +19,7 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 | `daten/quantensprung.yaml` | Texte im Feld „Quantensprung“ oben auf jeder Fraktionsseite | Ja |
 | `bilder/film/` | Bewegte Fassung eines Stimmungsbilds (KI-erzeugt, ohne Ton), z. B. `start.mp4`; Schleife mit `tools/film/schleife.py` erstellen. Datei löschen = Standbild | Ja |
 | `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp`, `fraktion.webp` (Fraktionsköpfe) und je Kapitel, z. B. `zag.webp` oder für mehrere `zc_ov.webp`; Vorschaubilder in `klein/` | Ja |
+| `bilder/schaubild/bewegt/` | Ebenen der bewegten Schaubilder (Taktikaktion, Raumkampf, Invasion), erzeugt mit `tools/schaubilder/ebenen/` | Nein |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
 | `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
 

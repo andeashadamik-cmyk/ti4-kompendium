@@ -68,6 +68,8 @@ SYMBOLE = BI.symbole(ROOT)
 WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False, film=BI.filme(ROOT))
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)
 WEB = BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False)
+BEWEGT = BI.bewegt(ROOT)
+if BEWEGT: WEB = WEB.replace('</head>', f'<script>window.TI4BEWEGT={json.dumps(BEWEGT, separators=(",", ":"))}</script></head>', 1)
 (SITE / 'index.html').write_text(WEB.replace('</head>', KOPF + '</head>', 1).replace('</body>', SW + '</body>', 1), encoding='utf-8')
 (SITE / 'app.js').write_text(APP, encoding='utf-8')
 shutil.copy(ROOT / 'vorlage' / 'design.css', SITE / 'design.css')
@@ -86,6 +88,9 @@ for p in pfade:
 # Bewegte Bilder: nur online, deshalb nicht in der Offline-Liste
 for k in BI.filme(ROOT):
     (SITE / 'bilder' / 'film').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'bilder' / 'film' / f'{k}.mp4', SITE / 'bilder' / 'film' / f'{k}.mp4')
+for n, e in BEWEGT.items():
+    (SITE / 'bilder' / 'schaubild' / 'bewegt').mkdir(parents=True, exist_ok=True)
+    for k in ['0', *e]: shutil.copy(ROOT / 'bilder' / 'schaubild' / 'bewegt' / f'{n}_{k}.webp', SITE / 'bilder' / 'schaubild' / 'bewegt' / f'{n}_{k}.webp')
 sw = (SITE / 'sw.js').read_text(encoding='utf-8')
 (SITE / 'sw.js').write_text(sw.replace("/*@bilder*/", ''.join(f", '{p}'" for p in pfade)), encoding='utf-8')
 for f in FIDS if BILDER else []:
