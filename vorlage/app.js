@@ -438,7 +438,7 @@ function renderHomeLists(){var h='',K='';
  function volk(f,p){return '<a href="#'+f.id+'" data-id="'+f.id+'" aria-label="'+esc(f.name)+'"'+feld(p,'',f.c,(hatBild(f.id,'wappen')?'<i class="w bi-'+f.id+'-wappen"></i>':'<i class="w">'+f.code+'</i>')+'<b>'+(K[f.id]||esc(f.name.replace(/^(Das|Die|Der) /,'')))+'</b>')+'</a>'}
  var h='',R=[ring(1),ring(2),ring(3)];
  h+=WZ.map(function(w,i){return '<a href="'+w[0]+'" data-w="'+i+'" aria-label="'+w[2]+'"'+(i?'':' data-scroll="1"')+feld(R[0][i],' t','#8290bb',wzIc(w[1])+'<b>'+w[4]+'</b>')+'</a>'}).join('');
- h+='<button type="button" data-m="1" aria-label="Zufällige Fraktion wählen"'+feld([0,0],' mr sy-mecatol','#ffd166','<b>Zufall</b>')+'</button>';
+ h+='<button type="button" data-m="1" aria-label="Zufällige Fraktion wählen"'+feld([0,0],' mr sy-mecatolfeld','#ffd166','<b>Zufall</b>')+'</button>';
  h+=innen.map(function(f,i){return R[1][i]?volk(f,R[1][i]):''}).join('')+aussen.map(function(f,i){return R[2][i]?volk(f,R[2][i]):''}).join('');
  M.innerHTML=h;
  function zeig(x){var a=M.querySelector('.an');if(a===x)return;if(a)a.classList.remove('an');x.classList.add('an');var f=FI[x.dataset.id],w=WZ[x.dataset.w];
