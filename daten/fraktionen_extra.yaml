@@ -373,7 +373,7 @@ firmament:
   schwer:
     expand: Du startest mit nur einem Träger.
     fleet: Vor der Verwandlung bist du im Kampf durchschnittlich.
-  runden: ['Black Ops verkaufen', 'Einen Geheimauftrag über einen Plot werten', 'Vor der Verwandlung prüfen, wer deine Marker auf Plots hat']
+  runden: ['Black Ops verkaufen', 'Einen fremden Geheimauftrag kopieren und damit einen Plot auslegen', 'Vor der Verwandlung prüfen, wer deine Marker auf Plots hat']
   karte: Du bekommst sofort 2 Kommandomarker und 2 Handelswaren. Dafür darf das Firmament einen verdeckten Plot mit deinem Marker auslegen.
 bastion:
   flagge: ['9', 1, 3, Produktion 1]
