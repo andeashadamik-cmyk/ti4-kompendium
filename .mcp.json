@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nanobanana": {
+      "command": "python3",
+      "args": ["tools/nanobanana/server.py"],
+      "env": { "GEMINI_API_KEY": "${GEMINI_API_KEY:-}" }
+    }
+  }
+}
