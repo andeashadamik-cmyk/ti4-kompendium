@@ -98,7 +98,7 @@ aside {
   overflow: auto;
 }
 
-aside .logo { font-weight: 700; letter-spacing: .14em; font-size: .7em; color: var(--blue); text-transform: uppercase; }
+aside .logo { font-weight: 700; font-size: .7em; color: var(--blue); }
 aside .fac { font-size: 1.08em; font-weight: 800; letter-spacing: .04em; margin-bottom: 12px; color: #fff; }
 aside a { display: flex; gap: 9px; align-items: center; color: var(--mu); text-decoration: none; padding: 7px 10px; border-radius: 9px; font-size: .88em; transition: background .15s, color .15s; }
 aside a:hover { background: #ffffff0e; color: #fff; }
@@ -124,7 +124,7 @@ aside details[open] summary { background: #ffffff0a; }
 aside details a { padding: 3px 10px 3px 40px; font-size: .8em; }
 
 aside details.ag { margin: 3px 0; border-radius: 10px; }
-aside details.ag > summary { padding: 8px 10px; font-size: .73em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mu); background: transparent !important; }
+aside details.ag > summary { padding: 8px 10px; font-size: .73em; font-weight: 800; color: var(--mu); background: transparent !important; }
 aside details.ag > summary:hover { color: var(--tx); }
 aside .agt { flex: 1; }
 aside .agn { font-size: .92em; letter-spacing: 0; padding: 1px 8px; border-radius: 999px; background: #ffffff10; color: #c7d2f5; }
@@ -166,7 +166,7 @@ aside #asMe .fi { width: 20px; height: 20px; font-size: 8px; }
 #qres a small { display: block; color: var(--mu); font-size: .85em; margin-top: 2px; }
 #qres mark { background: #ffcf6b55; color: #fff; border-radius: 3px; padding: 0 2px; }
 #qres .qh { padding: 6px 10px; color: var(--mu); font-size: .75em; }
-#qres .qtop { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tx); border-top: 1px solid #ffffff14; }
+#qres .qtop { font-weight: 700; color: var(--tx); border-top: 1px solid #ffffff14; }
 #qres .uxcards .qtop:first-child { border-top: 0; }
 #qres .qg { color: var(--blue); font-weight: 700; padding-top: 8px; }
 
@@ -280,7 +280,7 @@ aside #asMe .fi { width: 20px; height: 20px; font-size: 8px; }
 
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 34px 0 10px; }
 .pager a { display: block; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; color: var(--tx); }
-.pager a small { display: block; color: var(--mu); font-size: .75em; letter-spacing: .08em; text-transform: uppercase; }
+.pager a small { display: block; color: var(--mu); font-size: .75em; }
 .pager a:hover { border-color: var(--c); }
 .pager .nx { text-align: right; }
 .gpager { margin-top: 40px; }
@@ -295,7 +295,7 @@ aside #asMe .fi { width: 20px; height: 20px; font-size: 8px; }
 
 /* --- 5. STARTSEITE, SCHNELLZUGRIFF & GALERIE ------------------------------- */
 .home-hero { padding: 36px 0 10px; }
-.home-hero .kick { letter-spacing: .16em; font-size: .74em; color: var(--blue); text-transform: uppercase; }
+.home-hero .kick { font-size: .74em; color: var(--blue); }
 .home-hero h1 {
   font-size: 3em;
   font-weight: 800;
@@ -433,7 +433,7 @@ aside #asMe .fi { width: 20px; height: 20px; font-size: 8px; }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 12px 14px; }
-.stat small { color: var(--mu); display: block; font-size: .72em; text-transform: uppercase; letter-spacing: .1em; }
+.stat small { color: var(--mu); display: block; font-size: .72em; }
 .stat b { font-size: 1em; }
 
 .profile { margin: 6px 0 8px; }
@@ -477,7 +477,7 @@ h3.ich .ic { color: var(--c, var(--blue)); }
 .rule:before { display: none !important; }
 
 .tip { background: transparent; border: 0; border-left: 3px solid var(--ok); border-radius: 0; padding: 2px 0 2px 14px; margin: 12px 0; }
-.tip:before { display: block; content: "Praxis-Tipp"; font-size: .72em; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--ok); }
+.tip:before { display: block; content: "Praxis-Tipp"; font-size: .72em; font-weight: 700; color: var(--ok); }
 .tip a, .hint a, footer a { color: var(--blue); }
 
 .warn { background: #ff6f8612; border: 1px solid #ff6f8640; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
@@ -501,7 +501,7 @@ li { margin: 3px 0; }
 
 /* --- 8. TABELLEN, BADGES, PFADE & TIMELINES -------------------------------- */
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .92em; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-th { background: #1b2347; color: var(--blue); text-align: left; padding: 9px 12px; font-size: .78em; text-transform: uppercase; letter-spacing: .08em; }
+th { background: #1b2347; color: var(--blue); text-align: left; padding: 9px 12px; font-size: .78em; }
 td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
 td a, .card a { color: #fff; }
 .tabp table { border: 0; border-radius: 0; }
@@ -653,7 +653,7 @@ footer { color: var(--mu); font-size: .8em; border-top: 1px solid var(--line); p
 .tch { font-weight: 800; color: var(--tc); margin-bottom: 6px; }
 .tch small { display: block; font-weight: 600; color: var(--mu); font-size: .75em; }
 .tlv { border-top: 1px dashed var(--line); padding: 6px 0; display: flex; flex-direction: column; gap: 5px; }
-.tlvn { font-size: .68em; letter-spacing: .08em; color: var(--mu); text-transform: uppercase; }
+.tlvn { font-size: .68em; color: var(--mu); }
 .tnode { display: block; padding: 6px 9px; border-radius: 9px; background: color-mix(in srgb, var(--tc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 40%, transparent); color: var(--tx); text-decoration: none; font-size: .86em; font-weight: 600; }
 .tnode:hover { background: color-mix(in srgb, var(--tc) 24%, transparent); }
 .ttree a.tnode.uxdim { opacity: .32; }
@@ -673,7 +673,7 @@ footer { color: var(--mu); font-size: .8em; border-top: 1px solid var(--line); p
 .sinfo:hover, .sinfo:focus { color: var(--blue); outline: none; }
 
 .sknr { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #06101f; font-weight: 800; font-size: .8em; margin-right: 4px; vertical-align: 2px; }
-.sklab { margin: 10px 0 2px; font-size: .74em; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mu); }
+.sklab { margin: 10px 0 2px; font-size: .74em; font-weight: 700; color: var(--mu); }
 .skc .rule + .sklab { margin-top: 8px; }
 .skalt { margin-top: 10px; font-size: .86em; }
 .skalt summary { cursor: pointer; color: var(--mu); font-weight: 600; }
@@ -729,7 +729,7 @@ body.easy .qcwrap { display: none }
 .uxbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel) }
 .uxg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
 .uxr { margin-left: auto }
-.uxl,.uxn { font-size: .74em; color: var(--mu); text-transform: uppercase; letter-spacing: .08em; margin-right: 2px }
+.uxl,.uxn { font-size: .74em; color: var(--mu); margin-right: 2px }
 .uxn { text-transform: none; letter-spacing: 0; font-size: .8em }
 .uxc,.uxt { border: 1px solid var(--line); background: transparent; color: var(--tx); font: inherit; font-size: .8em; padding: 4px 10px; border-radius: 999px; cursor: pointer; min-height: 30px }
 .uxc:hover,.uxt:hover { border-color: var(--c,var(--blue)) }
@@ -2562,5 +2562,73 @@ body.light :is(.wgk,.wgs) em{color:#fff}
 @media(max-width:480px){.rqk{gap:12px 6px}.rqk button{font-size:13px}.rqk em .fi{width:40px;height:40px;font-size:15px}.rqk em.hw{bottom:auto;top:52%;font-size:15px;padding:2px 5px 2px 3px}.rqk em.hw .sy{width:18px;height:18px}.rqv li{grid-template-columns:28px minmax(0,1fr) 46px 128px;gap:7px}#runde .rm{min-height:80px}#runde .rm img{height:80px}#runde .rmt{padding:10px 14px}#runde .rmt span{display:none}}
 @media(prefers-reduced-motion:reduce){.rqk button>.sy{transition:none}}
 @media print{#runde{display:none}}
+
+/* ---------- Bilder größer, Zeichen leiser (v85) ---------- */
+/* Hintergrund: ruhiges Nachtblau statt violettem Schleier */
+body:not(.light):before{background-image:radial-gradient(1px 1px at 18% 22%,#ffffff66,transparent),radial-gradient(1.5px 1.5px at 72% 14%,#8fd8ff66,transparent),radial-gradient(1px 1px at 84% 48%,#ffffff55,transparent),radial-gradient(1px 1px at 63% 76%,#ffffff44,transparent),radial-gradient(1px 1px at 34% 88%,#ffffff33,transparent),linear-gradient(180deg,#0c1530 0,#080d1e 55%,#070b19 100%)}
+/* Kapitelkopf: das Bild füllt die ganze Breite */
+.fhead.band .kick{display:none}
+@media(min-width:701px){main .page .fhead.band{min-height:clamp(240px,37vh,350px);padding:28px 40px 30px;align-items:flex-end;background:linear-gradient(0deg,#070b19e6 0,#070b1966 34%,transparent 62%),linear-gradient(90deg,#070b1999 0,transparent 46%),var(--band) 60% 50%/cover no-repeat,#0b1022;margin-bottom:12px}
+main .page .fhead.band h1{font-size:46px;line-height:1.05;max-width:none;text-shadow:0 2px 18px #070b19}
+main .page .fhead.band:has(+.uxprog){margin-bottom:0}
+.fhead.band+.uxprog{position:relative;z-index:1;justify-content:flex-end;margin:-68px 40px 52px auto;width:max-content}
+.fhead.band+.uxprog :is(.uxpb,.uxpt){display:none}
+.fhead.band+.uxprog .uxmk{min-height:40px;padding:0 16px;font-size:15px!important;background:#070b19cc;color:#fff;border:1px solid #ffffff55}
+.fhead.band+.uxprog .uxmk:hover{border-color:#ffd166}}
+/* Fraktionskopf auf dem Überblick: mehr Bild */
+@media screen and (min-width:1000px) and (min-height:801px){main .fpage[data-cur="ov"] .fhead.mitbild{min-height:216px;padding-top:20px;padding-bottom:20px}
+main .fpage[data-cur="ov"] .fhead.mitbild>.hp{width:310px;background-position:50% 12%}
+main .fpage[data-cur="ov"] .fhead.mitbild h1{font-size:44px!important}}
+/* Strategiekarten: die Originalkarten liegen aus */
+main .page.liste:not(.fpage) .ftgrid:has(>.skc.uxkz){grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+main .page.liste:not(.fpage) .ftgrid>.card.skc.uxkz{border:0;background:none;padding:0;display:flex;flex-direction:column}
+main .page.liste:not(.fpage) .ftgrid>.card.skc.uxkz:hover{background:none}
+.liste .ftgrid>.card.skc.uxkz>.skb{display:block;order:-1;float:none;width:min(100%,196px);margin:0 0 10px;transition:transform .16s}
+.liste .ftgrid>.card.skc.uxkz:hover>.skb{transform:translateY(-4px)}
+.liste .ftgrid>.card.skc.uxkz .ftc-h{flex-wrap:wrap!important;gap:2px 10px}
+.liste .ftgrid>.card.skc.uxkz .ftc-h>div:first-child{flex:1 1 100%}
+.liste .ftgrid>.card.skc.uxkz h3{font-size:20px}
+.liste .ftgrid>.card.skc.uxkz h3 .sknr{display:none}
+.liste .ftgrid>.card.skc.uxkz>.rule{-webkit-line-clamp:2;font-size:15px}
+.liste .ftgrid>.card.skc.uxkz::after{content:none}
+main .page.liste:not(.fpage) .ftgrid:has(>.skc.uxkz){grid-auto-flow:row dense}
+main .page.liste:not(.fpage) .ftgrid:has(>.skc.uxkz)>.skc:not(.uxkz){grid-column:1/-1}
+.liste .skc:not(.uxkz)>.skb:not(.gross){width:clamp(120px,24vw,230px);margin-left:24px}
+/* Legendäre Planeten: der Planet ist das Bild */
+.liste .ftgrid>.card.lpc.uxkz .ftc-h>div:has(>.syp){display:block;padding-left:98px;min-height:84px;position:relative}
+.liste .ftgrid>.card.lpc.uxkz .syp{display:block;width:84px;height:84px}
+.liste .ftgrid>.card.lpc.uxkz .ftc-h{flex-wrap:wrap!important;align-items:flex-start}
+.liste .ftgrid>.card.lpc.uxkz h3{font-size:18px}
+.liste .ftgrid>.card.lpc.uxkz .lpv{display:block!important}
+.liste .ftgrid>.card.lpc.uxkz .ftc-h:has(.syp)>.vd{position:absolute;left:112px;top:72px}
+.liste .ftgrid>.card.lpc.uxkz .ftc-h:not(:has(.syp))>div:first-child{flex:1 1 100%}
+.liste .ftgrid>.card.lpc.uxkz{position:relative}
+.liste .ftgrid>.card.lpc.uxkz>.rule{margin-top:8px;-webkit-line-clamp:2}
+/* Bewertung: Wort und Zeichen statt leuchtendem Schild */
+main .vd{border-color:transparent!important;background:none!important;padding:0!important;font-weight:600}
+body main .vd.t-y,body.light main .vd.t-y{color:var(--mu)}
+main .tag{background:none!important;padding:0!important;border:0!important;font-size:14px;font-weight:600;letter-spacing:0}
+/* Suche und Filter ohne Kasten */
+main .uxbar:not(.fkbar){background:none;border:0;padding:0;gap:6px 18px}
+main .uxbar:not(.fkbar) .uxc{border-color:transparent;color:var(--mu);font-size:15px;min-height:36px;padding:4px 9px}
+main .uxbar:not(.fkbar) .uxc:hover{color:var(--tx)}
+main .uxbar:not(.fkbar) .uxc.on{color:var(--tx);border-color:transparent;box-shadow:inset 0 -3px 0 var(--k,var(--c,var(--blue)));background:color-mix(in srgb,var(--k,var(--c,var(--blue))) 16%,transparent)}
+main .uxbar .uxl{font-size:14px;font-weight:600;color:var(--mu)}
+/* Eine Form für alle Kästen */
+main :is(.lxe,.lxbar,.tcol,.filters,.note,.tier,.quote,.tpm,.tp,.rac,.tnode,.node,.lp,.bt-p,.bt-s,.gp,.hsys,.nk,.nkb,.rpk,.rps,.uxs,.sbt,.tpl button,.tpq,.tpk button),main .tz,main .tz button{border-radius:3px}
+main :is(.rat,.sbild,.tt0){border-radius:0}
+main .rat,main .tt0,#hLists .hka{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+#hLists .hka{border-radius:0;border:0;background:var(--panel)}
+#hLists .hka:hover{background:var(--panel2)}
+main .rat{border:0;background:var(--panel)}
+.rat .rac{overflow:hidden}
+aside :is(a,button,input,summary,.seg),#qBtn,.tbtn,#tbar button{border-radius:3px!important}
+.pager a small{font-size:14px!important}
+@media(max-width:1100px){main .page.liste:not(.fpage) .ftgrid:has(>.skc.uxkz){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){main .page.liste:not(.fpage) .ftgrid:has(>.skc.uxkz){grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.liste .ftgrid>.card.skc.uxkz h3{font-size:17px}
+main .page .fhead.band{padding-top:172px;background:linear-gradient(180deg,#0a0f2200 110px,#0b1022 222px),var(--band) 82% top/auto 232px no-repeat,#0b1022}}
+@media(max-width:700px){.fhead.band+.uxprog{flex-wrap:nowrap;justify-content:space-between}.fhead.band+.uxprog .uxpb{display:none}.fhead.band+.uxprog .uxmk{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.liste .skc.uxkz>.skb{transition:none!important}}
 
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
