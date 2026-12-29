@@ -570,7 +570,7 @@ D.addEventListener('click',function(e){var b=e.target.closest('.ht');if(!b||!win
 
  /* --- Spickzettel und Menü folgen dem Tisch --- */
  function spick(){var L=da().map(function(x){return x.f}),nur=L.length&&!alle;
-  D.querySelectorAll('#spick tr[data-id]').forEach(function(r){r.style.display=!nur||L.indexOf(r.dataset.id)>-1?'':'none'});
+  D.querySelectorAll('#spick [data-id]').forEach(function(r){r.style.display=!nur||L.indexOf(r.dataset.id)>-1?'':'none'});if(window.TI4SPICK)window.TI4SPICK();
   SW.hidden=!L.length;SW.innerHTML='<div class="tz" role="group" aria-label="Fraktionen im Spickzettel"><button type="button" data-w="0" aria-pressed="'+!alle+'">Unser Tisch</button><button type="button" data-w="1" aria-pressed="'+alle+'">Alle 30</button></div>'}
  function menue(){var L=da().map(function(x){return x.f}),nur=T.an&&L.length>0;D.querySelectorAll('aside .fx[data-id]').forEach(function(d){d.style.display=nur&&L.indexOf(d.dataset.id)<0?'none':''})}
  function alles(){sichern();tisch();runde();nachbarn();spick();menue()}
@@ -707,6 +707,50 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 D.getElementById('tbmini').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
 /* ---------- Start ---------- */
 applyPrefs();renderGal();route();
+
+/* ---------- Wappen an Fraktionslinks, Suche im Gegner-Spickzettel (v80) ---------- */
+(function(){
+ D.querySelectorAll('.fchs a').forEach(function(a){var f=FI[a.getAttribute('href').slice(1)];if(f)a.insertAdjacentHTML('afterbegin',badge(f))});
+ var S=D.getElementById('spick');if(!S)return;
+ var K=[].slice.call(S.querySelectorAll('.spk')),ty=[];
+ K.forEach(function(k){k.querySelector('summary').insertAdjacentHTML('afterbegin',badge(FI[k.dataset.id],'big'));if(ty.indexOf(k.dataset.t)<0)ty.push(k.dataset.t);k.dataset.q=(k.textContent+' '+FI[k.dataset.id].name).toLowerCase()});
+ var b=D.createElement('div');b.className='spf';
+ b.innerHTML='<input type="search" class="uxs" placeholder="Fraktion oder Stichwort suchen" aria-label="Gegner-Spickzettel durchsuchen"><select aria-label="Spieltyp"><option value="">Alle Spieltypen</option>'+ty.sort().map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select>';
+ S.parentNode.insertBefore(b,S);
+ var l=D.createElement('p');l.className='uxleer';l.hidden=true;l.textContent='Keine Fraktion passt. Suche kürzen oder „Alle Spieltypen“ wählen.';S.parentNode.insertBefore(l,S.nextSibling);
+ var q=b.firstChild,t=b.lastChild;
+ function f(){var w=q.value.trim().toLowerCase(),n=0;K.forEach(function(k){var ok=(!w||k.dataset.q.indexOf(w)>-1)&&(!t.value||k.dataset.t===t.value);k.classList.toggle('uxhide',!ok);if(ok&&k.style.display!=='none')n++});l.hidden=n>0}
+ q.addEventListener('input',f);t.addEventListener('change',f);window.TI4SPICK=f;
+})();
+
+/* ---------- Spielhilfe: ein Abschnitt nach dem anderen (v80) ---------- */
+(function(){
+ var pg=D.getElementById('pg-zst'),nav=pg&&pg.querySelector('.shnav');if(!nav)return;
+ var A=[].slice.call(nav.querySelectorAll('a')),B=[],knopf=nav.querySelector('button');
+ A.forEach(function(a){var s=D.getElementById(a.getAttribute('href').slice(1)),w=D.createElement('div');w.className='sha';s.parentNode.insertBefore(w,s);
+  var n=s;while(n&&!(n!==s&&n.nodeType===1&&(n.matches('.sub[id^="zst"],.pager,.qcwrap,footer,.sha')||n.querySelector(':scope>.pager')))){var x=n.nextSibling;w.appendChild(n);n=x}B.push(w)});
+ B.forEach(function(w,i){var h='';if(i)h+='<a href="'+A[i-1].getAttribute('href')+'">← '+esc(A[i-1].textContent)+'</a>';if(A[i+1])h+='<a class="w" href="'+A[i+1].getAttribute('href')+'">'+esc(A[i+1].textContent)+' →</a>';w.insertAdjacentHTML('beforeend','<nav class="shw" aria-label="Weiterblättern">'+h+'</nav>')});
+ var alle=false;
+ function zeig(){var el=D.getElementById(decodeURIComponent(location.hash.slice(1))),w=el&&el.closest('.sha');if(!w)w=B.filter(function(x){return x.classList.contains('an')})[0]||B[0];
+  var i=B.indexOf(w);pg.classList.toggle('alles',alle);knopf.setAttribute('aria-pressed',alle?'true':'false');
+  B.forEach(function(x,j){x.classList.toggle('an',j===i)});A.forEach(function(a,j){if(j===i&&!alle)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  if(nav.offsetHeight)pg.style.setProperty('--shh',nav.offsetHeight+'px');var a=A[i];if(nav.scrollWidth>nav.clientWidth+4&&!alle)nav.scrollLeft=a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2}
+ knopf.addEventListener('click',function(){alle=!alle;zeig();if(!alle)nav.scrollLeft=0});
+ pg.classList.add('einzeln');addEventListener('hashchange',zeig);zeig();
+})();
+
+/* ---------- Lange Hinweise: erster Satz sichtbar, der Rest auf Knopfdruck (v80) ---------- */
+(function(){
+ D.querySelectorAll('.page .hinfo').forEach(function(p){
+  if(p.textContent.length<105)return;var c=p.firstChild,len=0,m=null,bis=0;
+  while(c){if(c.nodeType===3&&len+c.data.length>25){var re=/[^ .(][^ .(][.?!] (?=[A-ZÄÖÜ„])/g,x;while((x=re.exec(c.data)))if(len+x.index>22){m=c;bis=x.index+x[0].length;break}if(m)break}
+   len+=c.textContent.length;c=c.nextSibling}
+  if(!m)return;var r=m.splitText(bis),s=D.createElement('span');s.className='hmr';p.insertBefore(s,r);while(s.nextSibling)s.appendChild(s.nextSibling);
+  if(s.textContent.trim().length<25){while(s.firstChild)p.insertBefore(s.firstChild,s);s.remove();return}
+  var b=D.createElement('button');b.type='button';b.className='hmb';b.textContent='Mehr';b.setAttribute('aria-expanded','false');p.insertBefore(b,s);
+  b.addEventListener('click',function(){var o=p.classList.toggle('auf');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Weniger':'Mehr';if(o)p.appendChild(b);else p.insertBefore(b,s)})});
+})();
+
 })();
 ;
 (function(){var TT=/*@tooltips*/,D=document,pop=D.getElementById('glpop');
