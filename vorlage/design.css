@@ -2884,4 +2884,44 @@ body:not(.light) .fpage :is(.inreiter a, .spr a, h4[style*="--c"], .hsum td) { c
   main .fpage.on .tabs { margin: 0 !important; padding: 4px 6px env(safe-area-inset-bottom) !important; border-bottom: 0 !important; }
 }
 
+/* --- Spielplan: Stärke über die Runden --------------------------------------- */
+.splan { --hc: color-mix(in srgb, var(--c) 70%, #fff); margin: 22px 0 26px; }
+body.light .splan { --hc: color-mix(in srgb, var(--c) 48%, #000); }
+.splan .spl-h { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+.splan .spl-h h3 { margin: 0; font-size: 20px; }
+.spl-k { position: relative; padding-left: 62px; }
+.spl-y { position: absolute; left: 0; top: 0; height: 170px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; color: var(--mu); }
+.spl-y i { font-style: normal; }
+.spl-f { position: relative; height: 170px; border-bottom: 2px solid var(--line); background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--line) calc(20% - 1px) 20%); }
+.spl-f svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.spl-f .fl { fill: color-mix(in srgb, var(--c) 18%, transparent); }
+.spl-f .li { fill: none; stroke: var(--hc); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.spl-f b, .spl-l i { display: grid; place-items: center; width: 34px; height: 30px; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: var(--hc); color: #0b1020; font: 700 16px/1 var(--ti); font-style: normal; }
+body.light :is(.spl-f b, .spl-l i) { color: #fff; }
+.spl-f b { position: absolute; transform: translate(-50%, -50%); }
+.spl-f b.sw, .spl-l .sw i { background: #ff8a96; color: #2a0710; }
+body.light :is(.spl-f b.sw, .spl-l .sw i) { background: #b3263c; color: #fff; }
+.spl-r { display: grid; grid-template-columns: repeat(5, 1fr); padding-top: 6px; font-size: 13px; color: var(--mu); text-align: center; }
+.spl-l { list-style: none; margin: 20px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 26px; }
+.spl-l li { position: relative; padding: 12px 0 0; margin: 0; border-top: 2px solid color-mix(in srgb, var(--hc) 45%, transparent); }
+.spl-l li.sw { border-color: color-mix(in srgb, #d9364f 55%, transparent); }
+.spl-l li > i { float: left; margin: 2px 10px 0 0; }
+.spl-l small { display: block; font-size: 13px; color: var(--mu); }
+.spl-l h4 { margin: 0 0 8px; font-size: 17px; line-height: 1.25; color: var(--tx); }
+.spl-l p { clear: both; margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+.splan > .hint { margin: 0; }
+@media (max-width: 1240px) {
+  .spl-l { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .spl-k { padding-left: 0; }
+  .spl-y { position: static; height: auto; flex-direction: row; }
+  .spl-y i + i { display: none; }
+  .spl-f, .spl-f svg { height: 130px; }
+  .spl-l { grid-template-columns: 1fr; gap: 16px; }
+  .spl-l li { padding-left: 46px; }
+  .spl-l li > i { position: absolute; left: 0; float: none; margin: 4px 0 0; }
+  .spl-r { font-size: 12px; }
+}
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

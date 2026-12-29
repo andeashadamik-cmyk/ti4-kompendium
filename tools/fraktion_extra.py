@@ -2,7 +2,7 @@
 Gegner zum Antippen, große Anführer und Checkliste zum Abhaken.
 
 Läuft nur über die Webseite und die Einzeldatei, nicht über die Vorlage der Kurzkarten.
-Daten: daten/fraktionen_extra.yaml und daten/paarungen.yaml
+Daten: daten/fraktionen_extra.yaml, daten/paarungen.yaml und daten/spielplan.yaml
 """
 import html
 import json
@@ -67,7 +67,40 @@ def auftraege(d, pa, wo):
             '</ul></div><div class="card"><h3>Fallen dir schwer</h3><ul class="aus">' + ''.join(zeile(*x) for x in d['schwer'].items()) + '</ul></div></div>')
 
 
-def seite(t, f, d, pa):
+def kurve(p):
+    """Weiche Linie durch die Punkte, ohne über Hoch- und Tiefpunkte hinauszuschießen."""
+    n = len(p); s = [(p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]) for i in range(n - 1)]
+    m = [0] + [0 if s[i - 1] * s[i] <= 0 else 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]) for i in range(1, n - 1)] + [0]
+    aus = f'M{p[0][0]:.1f} {p[0][1]:.1f}'
+    for i in range(n - 1):
+        (x, y), (u, v) = p[i], p[i + 1]; h = (u - x) / 3
+        aus += f'C{x + h:.1f} {y + m[i] * h:.1f} {u - h:.1f} {v - m[i + 1] * h:.1f} {u:.1f} {v:.1f}'
+    return aus
+
+
+def spielplan(f, d):
+    P = d['punkte']; r = [x['runde'] for x in P]
+    if not 3 <= len(P) <= 5 or r != sorted(set(r)) or r[0] <= 1 or r[-1] >= 6 or any(x['art'] not in ('stark', 'schwach') or not 0 <= x['staerke'] <= 10 for x in P):
+        raise SystemExit(f'FEHLER: daten/spielplan.yaml – {f}: Punkte prüfen')
+    X = lambda v: (v - 1) * 20; Y = lambda v: 100 - v * 9
+    w = kurve([(0, Y(d['start']))] + [(X(x['runde']), Y(x['staerke'])) for x in P] + [(100, Y(d['ende']))])
+    nr = 0; knopf = liste = ''
+    for x in P:
+        stark = x['art'] == 'stark'; nr += stark; z = nr if stark else '!'; k = '' if stark else ' class="sw"'
+        knopf += f'<b{k} style="left:{X(x["runde"]):.1f}%;top:{Y(x["staerke"]):.1f}%">{z}</b>'
+        liste += (f'<li{k}><i aria-hidden="true">{z}</i><small>{esc(x["wann"])}</small><h4>{esc(x["name"])}</h4>'
+                  f'<p>{esc(x["was"])}</p><p class="spl-t"><b>{"Jetzt" if stark else "So kommst du durch"}:</b> {esc(x["tun"])}</p></li>')
+    q = ', '.join(f'<a href="{html.escape(u)}">{esc(n)}</a>' for n, u in d['quellen'])
+    return (f'<div class="splan"><div class="spl-h"><h3>Wann du stark bist</h3>{mark}</div>'
+            f'<div class="spl-k" aria-hidden="true"><span class="spl-y"><i>stark</i><i>schwach</i></span><div class="spl-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fl" d="{w}L100 100L0 100Z"/><path class="li" d="{w}"/></svg>{knopf}</div>'
+            f'<div class="spl-r">{"".join(f"<span>Runde {i}</span>" for i in range(1, 5))}<span>Runde 5+</span></div></div>'
+            f'<ol class="spl-l" style="--n:{len(P)}">{liste}</ol><p class="hint">Quelle: {q}. Mit den Kartentexten abgeglichen. Der Verlauf der Kurve ist geschätzt.</p></div>')
+
+
+def seite(t, f, d, pa, sp=None):
+    if sp:
+        t, n = re.subn(r'(<h3 class="nurvor">Kurz erklärt für Einsteiger</h3><p>).*?</p></div>', lambda m: m[1] + esc(sp['idee']) + '</p></div>' + spielplan(f, sp), t, count=1, flags=re.S)
+        if n != 1: raise SystemExit(f'FEHLER: fraktion_extra – {f}: Kurztext nicht gefunden')
     # Kopf: der Hinweis auf die Namensquelle wandert in den Quellencheck
     m = re.search(r' <span class="hint">DE-Name lt\. deutschem TI-Wiki</span>', t)
     if m:
@@ -142,13 +175,15 @@ def seite(t, f, d, pa):
 
 def einbauen(s, root):
     daten, paare = lesen(root)
+    plan = yaml.safe_load((Path(root) / 'daten' / 'spielplan.yaml').read_text(encoding='utf-8'))
+    if set(plan) - set(daten): raise SystemExit(f'FEHLER: daten/spielplan.yaml – unbekannt: {set(plan) - set(daten)}')
     pa = {}
     for k, stufe, name, regel in re.findall(r'<div class="card[^>]*id="pa-(\w+)"[^>]*>.*?<span class="tag"[^>]*>Stufe (I{1,2})\b.*?<h3[^>]*>(?:<i[^>]*></i>)*(.*?)</h3>.*?<div class="rule">(.*?)</div>', s, flags=re.S):
         pa[k] = (name, len(stufe), regel)
     for f in re.findall(r'<section class="page fpage" data-fid="(\w+)"', s):
         if f not in daten: raise SystemExit(f'FEHLER: daten/fraktionen_extra.yaml – {f} fehlt')
         a = s.index(f'<section class="page fpage" data-fid="{f}"'); z = s.index('</section>', a)
-        s = s[:a] + seite(s[a:z], f, daten[f], pa) + s[z:]
+        s = s[:a] + seite(s[a:z], f, daten[f], pa, plan.get(f)) + s[z:]
     for p in paare:
         if any(x not in daten for x in p.split('|')): raise SystemExit(f'FEHLER: daten/paarungen.yaml – {p}')
     zusatz = json.dumps(paare, ensure_ascii=False).replace('</', '<\\/')
