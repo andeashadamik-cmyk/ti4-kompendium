@@ -2737,4 +2737,27 @@ main .fpage:not([data-cur=ov]) .fhead.mitbild .em.fi.wp{width:36px!important;hei
 .mpx{padding:14px 16px}.mpd{font-size:17px}}
 @media print{.mpick,.ckf{display:none!important}.ldg .lp{height:180px}}
 
+/* --- Siegquoten und Video-Links --------------------------------------------- */
+.sqo { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 4px 36px; }
+.sqo li { display: grid; grid-template-columns: 200px 1fr 58px 24px; align-items: center; gap: 10px; margin: 0; padding: 0; min-height: 40px; }
+.sqo li::before { content: none; }
+.sqo a { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--tx); text-decoration: none; font-size: .95em; }
+.sqo a:hover { text-decoration: underline; }
+.sqo .fi.sm { flex: none; width: 32px; height: 32px; margin: 0; }
+.sqb { position: relative; align-self: stretch; display: flex; align-items: center; }
+.sqb i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--blue); }
+.sqb::after { content: ""; position: absolute; left: var(--m); top: -2px; bottom: -2px; width: 2px; background: var(--tx); opacity: .55; }
+.sqo li > b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sqo small { text-align: center; color: var(--mu); font-size: .9em; }
+@media (min-width: 1200px) { .sqo { grid-template-rows: repeat(15, auto); grid-auto-flow: column; grid-auto-columns: 1fr; } }
+@media (max-width: 640px) { .sqo li { grid-template-columns: 132px 1fr 52px 16px; gap: 8px; } .sqo a { font-size: .86em; gap: 7px; } .sqo .fi.sm { width: 26px; height: 26px; } }
+.vidl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.vidk { margin-top: 18px; }
+.vidl li { margin: 0; padding: 0; }
+.vidl li::before { content: none; }
+.vidl a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--c) 9%, transparent); color: var(--tx); text-decoration: none; }
+.vidl a:hover { border-color: var(--c); }
+.vidl svg { flex: none; color: var(--c); }
+.vidl small { display: block; color: var(--mu); }
+
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
