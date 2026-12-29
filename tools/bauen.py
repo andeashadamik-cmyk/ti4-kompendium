@@ -118,6 +118,7 @@ for f in FIDS:
         d['tags'] = [P(x) for x in re.findall(r'<span class="kt[^"]*">(.*?)</span>', k.group(0))] if k else []
         d['en'] = suche(r'<b>EN:</b>(.*?)<span', t).split(' · ')[0].strip(' ·')
         d['stat'] = dict((P(x), P(y)) for x, y in re.findall(r'<div class="stat[^"]*"><small>(.*?)</small><b>(.*?)</b>', t))
+        d['syn'] = re.findall(r'(Blau|Grün|Gelb|Rot)', suche(r'class="bt-f">(.*?)</p>', t))
         d['intro'] = suche(r'Kurz erklärt für Einsteiger</h3><p[^>]*>(.*?)</p>', t)
         hb = re.search(r'<table class="hsys">(.*?)</table>', t, re.S) or re.search(r'class="card homebox">(.*?)</div><div class="card profile"', t, re.S)
         d['home'] = [(P(n), P(r), P(i)) for n, r, i in re.findall(r'<tr><td><b>(.*?)</b>.*?</td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td></tr>', hb.group(1))] if hb else []
@@ -177,6 +178,7 @@ TT_DATEN = json.JSONDecoder().raw_decode(APP, APP.index('var TT=') + 7)[0]
 TFARBE = {n: next((s for w, s in (('blau', 'tb'), ('grün', 'tg'), ('gelb', 'ty'), ('rot', 'tr')) if w in str(v[0]).lower()), None) for n, v in TT_DATEN.items()}
 TRE = re.compile(r'(?<![\w-])(' + '|'.join(re.escape(e(n)) for n in sorted((n for n, s in TFARBE.items() if s), key=len, reverse=True)) + r')(?!\w)')
 TSYM = {e(n): f'<i class="tsy" data-t="{s}"></i>' for n, s in TFARBE.items() if s}
+SYF = {'Blau': 'tb', 'Grün': 'tg', 'Gelb': 'ty', 'Rot': 'tr'}
 def tech(x): return TRE.sub(lambda m: f'<span class="tn">{TSYM[m[1]]}{m[1]}</span>', e(x))
 SKN = {'Führungsstärke': (1, '#b3243c'), 'Diplomatie': (2, '#b35a00'), 'Politik': (3, '#8f6200'), 'Infrastruktur': (4, '#0f7546'),
        'Handel': (5, '#0b6f69'), 'Kriegsführung': (6, '#17609f'), 'Technologie': (7, '#3a49b8'), 'Imperium': (8, '#6a3fbf')}
@@ -199,6 +201,7 @@ seiten.append(f"""<div class="pg" id="k-start" style="--c:#5b3fb0"><div class="b
 STUFE = {'Leicht': 'd1', 'Mittel': 'd2', 'Schwer': 'd3'}
 for i, d in enumerate(C):
     st = d['stat']
+    syn = '<span class="syn">' + ' ⇄ '.join(f'<i class="tsy" data-t="{SYF[x]}"></i>{x}' for x in d['syn']) + '</span>' if d['syn'] else ''
     home = ' '.join(f'<span class="pl">{e(n)}<span class="hx r">{r}</span><span class="hx e">{x}</span></span>' for n, r, x in d['home'])
     abil = ''.join(li(f'<b>{e(n)}:</b> {sh(m)}', j, 2, 2) for j, (n, m) in enumerate(d['abil']))
     lead = ''.join(f'<li>{bild(d, k.lower()) or "<span></span>"}<div><b>{e(k.capitalize())} · {e(n)}:</b> {sh(x)}</div></li>' for k, n, x in d['lead'])
@@ -213,7 +216,7 @@ for i, d in enumerate(C):
     bars = ''.join(f'<div class="{"gut" if v >= 7.5 else "schwach" if v <= 5 else "mittel"}"><span>{e(a)}</span><i><em style="width:{v * 10}%"></em></i><b>{("%g" % v).replace(".", ",")}</b></div>' for a, v in d['rt'])
     tags = ''.join(f'<span class="{STUFE.get(x, "")}">{e(x)}</span>' for x in d['tags'])
     seiten.append(f"""<div class="pg" id="k-{d['id']}" style="--c:{d['col']};--fcol:{d['fcol']}"><div class="band"><div class="held-bild">{bild(d, 'held')}</div><a href="#k-start">{wappen(d)}</a><div style="position:relative"><div class="tags">{tags}</div><h1>{e(d['name'])}</h1><div class="en">Englisch: {e(d['en'])}</div></div></div>
-<div class="facts"><div><small>Heimatsystem</small>{home}</div><div><small>Massenprodukte</small>{e(st.get('Massenprodukte', ''))}</div><div><small>Start-Technologie</small>{tech(st.get('Start-Technologie', ''))}</div><div><small>Quantensprung</small>{e(d['bt'])}</div></div>
+<div class="facts"><div><small>Heimatsystem</small>{home}</div><div><small>Massenprodukte</small>{e(st.get('Massenprodukte', ''))}</div><div><small>Start-Technologie</small>{tech(st.get('Start-Technologie', ''))}</div><div><small>Quantensprung</small>{e(d['bt'])}{syn}</div></div>
 <div class="fit"><div class="intro">{e(d['intro'])}</div><div class="bars">{bars}</div>
 <div class="g"><div>{h2('fn', 'Fähigkeiten')}<ul>{abil}</ul>{h2('bt', 'Quantensprung: ' + d['bt'])}<p>{sh(cl(d['bttip']))}{Q if 'QUELLE' in d['bttip'] else ''}</p>{h2('ld', 'Anführer')}<ul class="ld">{lead}</ul></div>
 <div>{h2('r1', 'Erste Runde: Strategiekarte')}<ol class="sk">{cards}</ol>{h2('r1', 'Ablauf Runde 1')}<ol>{steps}</ol><div class="mib">{h2('mi', 'Spielmitte')}<ul>{mid}</ul></div>

@@ -16,13 +16,15 @@ Fraktionsseiten nur neu an:
 
 Bereits umgebaute Fraktionen werden erkannt und übersprungen.
 """
-import re, json, html as H
+import re, json, yaml, html as H
+from pathlib import Path
 
 CSS = '''<style id="fraktion-v40">
-.fpage .stats.stats2{display:grid!important;grid-template-columns:1.5fr 1fr 1fr!important;gap:10px!important;overflow:visible;margin:12px 0 0!important;padding:0!important}
+.fpage .stats.stats2{display:grid!important;grid-template-columns:1.25fr .7fr 1.3fr!important;gap:10px!important;overflow:visible;margin:12px 0 0!important;padding:0!important}
 .fpage .stats2 .stat{max-width:none!important;flex:initial;min-width:0}
 .stats2 .st-home{grid-row:span 2}
-.stats2 .st-tech{grid-column:span 2}
+
+.stats2 .st-bt{grid-column:span 2}
 .stats2 .st-start{grid-column:1/-1}
 .st-h{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .st-h .mk{font-size:.62em;margin:0}
@@ -37,8 +39,8 @@ CSS = '''<style id="fraktion-v40">
 .uchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .uchip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.86em;font-weight:600;background:color-mix(in srgb,var(--c) 12%,transparent);line-height:1.35}
 .cc .stats2{grid-template-columns:1fr 1fr!important}
-.cc .stats2 .st-home,.cc .stats2 .st-tech{grid-column:1/-1;grid-row:auto}
-@media(max-width:700px){.fpage .stats.stats2{grid-template-columns:1fr 1fr!important;gap:8px!important}.stats2 .st-home,.stats2 .st-tech{grid-column:1/-1;grid-row:auto}.fpage .stats2 .stat small{font-size:.66em}}
+.cc .stats2 .st-home,.cc .stats2 .st-tech,.cc .stats2 .st-bt{grid-column:1/-1;grid-row:auto}
+@media(max-width:700px){.fpage .stats.stats2{grid-template-columns:1fr 1fr!important;gap:8px!important}.stats2 .st-home,.stats2 .st-bt{grid-column:1/-1;grid-row:auto}.fpage .stats2 .stat small{font-size:.66em}}
 .tpc{border-top:3px solid var(--tc)}
 .tpc .ftc-h{align-items:flex-start}
 .tp-when{font-size:.72em;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap;color:var(--mu)}
@@ -63,6 +65,9 @@ UPG = {'INFANTERIE': 'infanterie ii', 'TRÄGER': 'träger ii', 'SCHLACHTSCHIFF':
 
 def strip(t): return re.sub(r'<[^>]+>', '', t)
 def nk(n): return re.sub(r'\s*Ω+', '', strip(H.unescape(n))).strip().lower()
+
+
+QS = yaml.safe_load((Path(__file__).resolve().parent.parent / 'daten' / 'quantensprung.yaml').read_text(encoding='utf-8'))
 
 
 class Umbau:
@@ -104,7 +109,31 @@ class Umbau:
         return '<p class="inreiter"><b>In diesem Reiter:</b> %s <span>%s</span></p>' % (text, ' · '.join('<a href="#%s">%s</a>' % l for l in links))
 
     # ---------- Kopfleiste ----------
-    def kopf(self, x):
+    def quantensprung(self, x, fid, name):
+        """Feld mit Wirkung, Zusammenspiel und Farbsynergie (Texte: daten/quantensprung.yaml)"""
+        q = QS[fid]; te = lambda t: H.escape(t, quote=False)
+        i = x.index('id="%s-bt"' % fid)
+        syn = re.search(r'<b>Synergie:</b>\s*(?:(Blau|Grün|Gelb|Rot) ⇄ (Blau|Grün|Gelb|Rot)|keine)', x[i:])
+        if not syn: raise ValueError('Synergie im Abschnitt Quantensprung nicht gefunden')
+        wer, _, womit = q['passt'].partition(': ')
+        o = ('<div class="stat st-bt"><small>Quantensprung</small><b>%s</b><p class="bt-w">%s</p>'
+             '<div class="bt-z"><div class="bt-p"><i>Spielt zusammen mit</i><p><strong>%s:</strong> %s</p></div><div class="bt-s"><i>Farbsynergie</i>') % (name, te(q['wirkung']), te(wer), te(womit))
+        a, b = syn.group(1), syn.group(2)
+        if not a: return o + '<p>Keine. Nekro forscht nicht, Voraussetzungen spielen für dich daher keine Rolle.</p></div></div></div>'
+        # Technologien, bei denen eine der beiden Farben verlangt wird: erst die eigenen, dann die aus dem empfohlenen Weg
+        eigene = [(d['name'], d['pre']) for d in {id(d): d for d in self.ftechs(x[x.index('id="%s-ft"' % fid):]).values()}.values()]
+        weg = [strip(n) for n, w in re.findall(r'<span class="node">(.*?)<small>(.*?)</small>', x) if not w.startswith('Start')]
+        namen = [n for n, pre in eigene if a in pre or b in pre]
+        for t in weg:
+            for n in re.split(r'\s*(?:,|/| oder | \+ | → )\s*', H.unescape(t)):
+                v = self.TT.get(n.strip())
+                if v and (a in v[1] or b in v[1]) and n.strip() not in namen: namen.append(n.strip())
+        o += '<p class="bt-f">%s ⇄ %s</p><p>Beim Forschen zählen deine Technologien dieser beiden Farben wahlweise als die andere.</p>' % (a, b)
+        if namen: o += '<p class="bt-t">Hilft dir bei: %s.</p>' % te(' und '.join([', '.join(namen[:4][:-1]), namen[:4][-1]]) if len(namen) > 1 else namen[0])
+        else: o += '<p class="bt-t">Deine Fraktionstechnologien und der empfohlene Weg brauchen andere Farben, der Nutzen ist hier also klein.</p>'
+        return o + '</div></div></div>'
+
+    def kopf(self, x, fid):
         st = re.search(r'<div class="stats">(.*?)</div></div>(?=<div class="tabs")', x)
         tiles = dict(re.findall(r'<div class="stat"><small>(.*?)</small><b>(.*?)</b></div>', st.group(0)))
         hb = re.search(r'<div class="card homebox">.*?</table>.*?</p>.*?</p></div>(?=<div class="card profile")', x).group(0)
@@ -121,8 +150,8 @@ class Umbau:
         chips = ''.join('<span class="uchip">%s</span>' % u.strip() for u in re.split(r'\s·\s', sa.group(1)))
         neu = ('<div class="stats stats2">' + home +
                '<div class="stat"><small>Massenprodukte</small><b>%s</b></div>' % tiles['Massenprodukte'] +
-               '<div class="stat"><small>Quantensprung</small><b>%s</b></div>' % tiles['Quantensprung'] +
                '<div class="stat st-tech"><small>Start-Technologie</small><b>%s</b></div>' % tiles['Start-Technologie'] +
+               self.quantensprung(x, fid, tiles['Quantensprung']) +
                '<div class="stat st-start"><small>Startaufstellung</small><div class="uchips">%s</div></div></div>' % chips)
         x = x[:st.start()] + neu + x[st.end():]
         return x.replace(hb, '', 1).replace(sa.group(0), '', 1)
@@ -200,7 +229,7 @@ class Umbau:
 
     # ---------- eine Fraktion ----------
     def fraktion(self, x, fid):
-        x = self.kopf(x)
+        x = self.kopf(x, fid)
         t0 = x.index('<div class="tabs" role="tablist">'); t1 = x.index('<div class="tabp" data-tab="ov" role="tabpanel">')
         qcbtn = re.search(r'<button type="button" role="tab" class="tabbtn" data-tab="qc">.*?</button>', x[t0:t1]).group(0)
         tabs = ('<div class="tabs" role="tablist">' + ''.join(
