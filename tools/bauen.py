@@ -60,11 +60,18 @@ print(f'Prüfung: {len(FIDS)} Fraktionen, {len(ids)} IDs, {len(links)} Sprungmar
 # ---------- 3./4. Webseite ----------
 if SITE.exists(): shutil.rmtree(SITE)
 (SITE / 'daten').mkdir(parents=True)
+ADRESSE = 'https://andeashadamik-cmyk.github.io/ti4-kompendium/'
+TEXT = 'Alle 30 Fraktionen aus Twilight Imperium 4 auf Deutsch: Stärken, erste Runde, Technologien und Gegner. Dazu Spielhilfe, Kampfrechner und Kurzkarten.'
 KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1428">'
         '<link rel="icon" sizes="48x48" href="symbol-48.png"><link rel="icon" sizes="192x192" href="symbol-192.png"><link rel="apple-touch-icon" href="symbol-apple-180.png">'
-        '<meta name="apple-mobile-web-app-capable" content="yes">')
+        '<meta name="apple-mobile-web-app-capable" content="yes">'
+        + ''.join(f'<meta {a}="{n}" content="{t}">' for a, n, t in (  # Vorschau beim Teilen in WhatsApp, Discord und Co.
+            ('name', 'description', TEXT), ('property', 'og:type', 'website'), ('property', 'og:locale', 'de_DE'), ('property', 'og:site_name', 'TI4 Strategie-Kompendium'),
+            ('property', 'og:title', 'TI4 Strategie-Kompendium'), ('property', 'og:description', TEXT), ('property', 'og:url', ADRESSE),
+            ('property', 'og:image', ADRESSE + 'vorschau.jpg'), ('property', 'og:image:width', '1200'), ('property', 'og:image:height', '630'), ('name', 'twitter:card', 'summary_large_image'))))
 SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
-      "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
+      "addEventListener('load',function(){navigator.serviceWorker.register('sw.js');"
+      "if(!(navigator.connection&&navigator.connection.saveData))navigator.serviceWorker.ready.then(function(r){setTimeout(function(){r.active.postMessage('bilder')},3000)})});</script>")
 BILDER, STIMMUNG, SCHAU, WELT = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT), BI.welten(ROOT)
 SYMBOLE = BI.symbole(ROOT)
 # App-Symbol oben links: klein genug, um es in beide Fassungen direkt einzubetten

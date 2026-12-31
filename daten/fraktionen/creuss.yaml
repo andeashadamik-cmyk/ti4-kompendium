@@ -34,7 +34,7 @@ heimat:
     ressourcen: 4
     einfluss: 2
   hinweis: >-
-    Liegt außerhalb des Spielplans und ist nur über das Creuss-Tor erreichbar – praktisch unangreifbar,
+    Liegt außerhalb des Spielplans und ist nur über das Creuss Gate erreichbar – praktisch unangreifbar,
     aber auch weit weg.
 staerkeprofil:
   Mobilität: 10
@@ -48,7 +48,7 @@ staerkeprofil:
 geschichte:
   text: >-
     Die Creuss sind Wesen aus Licht und Gas, gefangen zwischen Materie und Leere. Ihre Heimat liegt in
-    einer eigenen Dimension, nur über das Creuss-Tor erreichbar. Auf der Suche nach dem verschollenen
+    einer eigenen Dimension, nur über das Creuss Gate erreichbar. Auf der Suche nach dem verschollenen
     Planeten Ixth öffneten sie den Weg dorthin – und befreiten damit unwissentlich die alten Tyrannen
     der Galaxis, die Mahact.
   sicher: true
