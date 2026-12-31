@@ -2925,7 +2925,7 @@ body.light :is(.spl-f b.sw, .spl-l .sw i) { background: #b3263c; color: #fff; }
 @media (min-width: 641px) { .fpage .tabp .sub[id] { scroll-margin-top: calc(var(--tbh) + 72px); } }
 
 /* ---------- Heimatwelten (v96): Fraktionskopf, Startseite, Spielplan, Heldenauftritt ---------- */
-main .fpage .fhead.mitbild.welt { background: linear-gradient(90deg, #070b19f5 0, #070b19c4 26%, #070b1938 52%, transparent 70%), var(--w, none) 50% 42%/cover no-repeat, var(--wk) 50% 42%/cover no-repeat, #0b1022; background-blend-mode: normal; }
+main .fpage .fhead.mitbild.welt { background: linear-gradient(90deg, #070b19f5 0, #070b19c4 26%, #070b1938 52%, transparent 70%), var(--w, none) 50% var(--wy, 42%)/cover no-repeat, var(--wk) 50% var(--wy, 42%)/cover no-repeat, #0b1022; background-blend-mode: normal; }
 main .fpage .fhead.mitbild.welt h1 { text-shadow: 0 2px 16px #070b19, 0 0 3px #070b19; }
 .fhead.welt .ktags, .fhead.welt .hint { text-shadow: 0 1px 8px #070b19, 0 0 2px #070b19; }
 @media screen and (min-width: 1000px) and (min-height: 801px) {
@@ -2936,6 +2936,31 @@ main .fpage .fhead.mitbild.welt h1 { text-shadow: 0 2px 16px #070b19, 0 0 3px #0
   main .fpage .fhead.mitbild.welt { background: linear-gradient(180deg, #070b1980, #070b19c9 70%), var(--wk) 68% 40%/cover no-repeat, #0b1022; }
   main .fpage[data-cur="ov"] .fhead.mitbild.welt { min-height: 250px; justify-content: flex-end; background: linear-gradient(180deg, #070b1900 18%, #070b19d9 66%, #070b19f5 100%), var(--w, none) 92% 0/auto 100% no-repeat, var(--wk) 92% 0/auto 100% no-repeat, #0b1022; }
 }
+/* Ausschnitt: was im Film zählt, liegt hier weiter oben */
+:is(.welt-muaat, .welt-titans, .welt-cabal) { --wy: 6%; }
+.welt-xxcha { --wy: 24%; }
+/* Film des Helden (oder ruhige Kamerafahrt) im Kopf des Überblicks */
+.fhead.welt { isolation: isolate; }
+.wfilm { position: absolute !important; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.wfilm i { position: absolute; inset: 0; background: var(--w, none) 50% var(--wy, 42%)/cover no-repeat, var(--wk) 50% var(--wy, 42%)/cover no-repeat; }
+.wfilm.gleit i { animation: wgleit 7s cubic-bezier(.2, .6, .3, 1) both; }
+.wfilm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--wy, 42%); opacity: 0; transition: opacity .4s; }
+.wfilm video.da { opacity: 1; }
+.wfilm::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #070b19f5 0, #070b19d4 28%, #070b1980 50%, transparent 70%); }
+.fpage:not([data-cur="ov"]) .fhead.welt > :is(.wfilm, .wfb) { display: none !important; }
+.fhead.welt > .bfb.wfb { left: auto; top: auto; right: 268px; bottom: 14px; z-index: 3; }
+@media (min-width: 701px) and (max-width: 999px) { .fhead.welt > .bfb.wfb { right: 44px; } }
+/* Handy: Seiten nur einblenden – eine Verschiebung würde die feste Leiste unten kurz mitreißen */
+@keyframes pgblende { from { opacity: 0; } }
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) { .page.on { animation: pgblende .25s ease; } }
+@keyframes wgleit { from { transform: scale(1.18); } to { transform: none; } }
+@media (max-width: 700px) {
+  .wfilm i { background: var(--w, none) 92% 0/auto 100% no-repeat, var(--wk) 92% 0/auto 100% no-repeat; }
+  .wfilm video { object-position: 92% 0; }
+  .wfilm::after { background: linear-gradient(180deg, #070b1900 18%, #070b19d9 66%, #070b19f5 100%); }
+  .fhead.welt > .bfb.wfb { left: auto; right: 14px; top: auto; bottom: 14px; }
+}
+@media print { .wfilm, .wfb { display: none !important; } }
 /* Startseite: die Bühne wird zur Welt des gewählten Volks */
 .gx-welt { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .gx-welt i { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; background: var(--w, none) 50% 50%/cover no-repeat, var(--wk) 50% 50%/cover no-repeat; }

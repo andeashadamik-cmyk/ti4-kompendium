@@ -497,6 +497,24 @@ function renderHomeLists(){var h='',K='';
   var s=li.querySelector('small').textContent,d=D.createElement('div');d.className='st-sq';
   d.innerHTML='<a class="sq-q" href="#siegquoten"><small>Gewinnt online</small><b>'+li.querySelector('b').textContent+'</b><span class="sqb" style="--m:'+m+'"><i style="width:'+li.querySelector('.sqb i').style.width+'"></i></span><small class="sq-m">Strich = Durchschnitt</small></a><a class="sq-s t-'+s+'" href="#staerkeliste"><small>Stärkeliste</small><b>'+s+'</b></a>';
   var bt=h.querySelector('.n3,.obs')&&h.parentNode.querySelector('.st-bt');if(bt)d.className+=' quer';(bt||h).appendChild(d)})})();
+/* ---------- Überblick: beim Öffnen eines Volks läuft der Film seines Helden im Kopf, sonst gleitet die Heimatwelt ins Bild ---------- */
+(function(){if(!window.TI4WELT||!window.MutationObserver)return;var ruhig=matchMedia('(prefers-reduced-motion: reduce)'),spar=navigator.connection&&navigator.connection.saveData;
+ TI4WELT.forEach(function(id){var pg=D.querySelector('.fpage[data-fid="'+id+'"]'),H=pg&&pg.querySelector('.fhead.welt');if(!H)return;
+  var film=(window.TI4FILM||[]).indexOf('held-'+id)>-1,box=null,v=null,b=null,offen=false;
+  function will(){return P.film===undefined?!(ruhig.matches||spar):P.film}
+  function knopf(){var l=v&&!v.paused&&!v.ended,t=l?'Film anhalten':'Film abspielen';b.title=t;b.setAttribute('aria-label',t);b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(l?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2l10 6-10 6z')+'"/></svg>'}
+  function zu(){if(v){v.pause();v.removeAttribute('src');v.load()}if(box)box.remove();if(b)b.remove();box=v=b=null}
+  function los(){if(!v.src)v.src='bilder/film/held-'+id+'.mp4';if(v.ended)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){if(b)knopf()})}
+  function auf(){box=D.createElement('div');box.className='wfilm';box.setAttribute('aria-hidden','true');box.innerHTML='<i></i>';if(!ruhig.matches)box.classList.add('gleit');
+   if(film){v=D.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.tabIndex=-1;v.disablePictureInPicture=true;box.appendChild(v);
+    b=D.createElement('button');b.type='button';b.className='bfb wfb';H.appendChild(b);var V=v;
+    v.addEventListener('playing',function(){V.classList.add('da');if(v===V)knopf()});v.addEventListener('pause',function(){if(v===V)knopf()});v.addEventListener('ended',function(){if(v===V)knopf()});
+    v.addEventListener('error',function(){if(v!==V||!V.getAttribute('src'))return;V.remove();b.remove();v=b=null});
+    b.addEventListener('click',function(){if(!v.paused&&!v.ended){P.film=false;save();v.pause()}else{P.film=true;save();los()}});knopf()}
+   H.insertBefore(box,H.firstChild);if(v&&will())los()}
+  function stand(){var an=pg.classList.contains('on'),ov=(pg.dataset.cur||'ov')==='ov';if(!an){if(offen){offen=false;zu()}return}
+   if(!offen&&ov){offen=true;auf()}else if(offen&&!ov&&v&&!v.paused)v.pause()}
+  new MutationObserver(stand).observe(pg,{attributes:true,attributeFilter:['class','data-cur']});stand()})})();
 /* ---------- Spielplan: die Punkte der Kurve wechseln die Lage der Heimatwelt ---------- */
 D.addEventListener('click',function(e){var b=e.target.closest('.spl-f button');if(!b)return;var s=b.closest('.splan'),B=[].slice.call(s.querySelectorAll('.spl-f button')),L=s.querySelectorAll('.spl-l li'),i=B.indexOf(b);
  B.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});[].forEach.call(L,function(l,j){l.classList.toggle('an',i===j)});
