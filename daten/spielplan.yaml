@@ -9,6 +9,7 @@
 #     staerke: 0 bis 10
 #     art:     stark | schwach
 #     wann, name, was, tun: Text
+#     lage:    Bild der Heimatwelt dazu, aus bilder/welt/lage/<fraktion>-<lage>.webp (bei allen Punkten oder weglassen)
 #   quellen: Titel und Adresse
 # Die Stärke ist unsere Einschätzung, keine gemessene Zahl.
 xxcha:
@@ -24,6 +25,7 @@ xxcha:
     art: stark
     wann: Runde 1
     name: Peace Accords
+    lage: aufbau
     was: Nach Diplomatie bekommst du einen leeren Nachbarplaneten ohne Kampf – auch wenn du nur folgst.
     tun: Zweiten Träger bauen und Planeten mit einem hohen Einzelwert holen.
   - runde: 2.1
@@ -31,6 +33,7 @@ xxcha:
     art: stark
     wann: Runde 1–2
     name: Archon's Gift
+    lage: aufbau
     was: Jeder Planet zahlt mit seinem höheren Wert, egal ob du Ressourcen oder Einfluss brauchst. Beim Abstimmen gilt das nicht.
     tun: Erst Schiffe bauen, danach Strategiemarker sammeln.
   - runde: 2.9
@@ -38,6 +41,7 @@ xxcha:
     art: schwach
     wann: Runde 2–3
     name: Schwache Phase
+    lage: belagerung
     was: Die anderen haben jetzt Flotten, und das Dämpfungsfeld fehlt dir noch. Dich schützen nur deine Weltraumkanonen.
     tun: Flaggschiff und Mechs so stellen, dass sie beide Heimatplaneten decken.
   - runde: 3.7
@@ -45,6 +49,7 @@ xxcha:
     art: stark
     wann: ab Runde 3
     name: Dämpfungsfeld
+    lage: belagerung
     was: Greift dich jemand an, beendest du seinen Zug. Um dich zu treffen, müssen sich zwei Gegner absprechen.
     tun: Nach Mecatol Rex oder zu einem wichtigen System ziehen. Immer 1 Strategiemarker übrig lassen.
   - runde: 4.4
@@ -52,6 +57,7 @@ xxcha:
     art: stark
     wann: nach 3 Aufträgen
     name: Der Held
+    lage: triumph
     was: Du setzt bis zu 4 PVS oder Mechs, und jeder dieser Planeten wird wieder bereit.
     tun: Früh einsetzen und auf erschöpfte, wertvolle Planeten verteilen. Am besten PVS, denn die bekommst du sonst schwer.
   quellen:

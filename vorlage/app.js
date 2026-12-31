@@ -467,7 +467,12 @@ function renderHomeLists(){var h='',K='';
  h+='<button type="button" data-m="1" aria-label="Zufall: eine Fraktion auslosen"'+feld([0,0],' mr sy-mecatolfeld','#ffd166','<b>Zufall</b>')+'</button>';
  h+=innen.map(function(f,i){return R[1][i]?volk(f,R[1][i]):''}).join('')+aussen.map(function(f,i){return R[2][i]?volk(f,R[2][i]):''}).join('');
  M.innerHTML=h;
- function zeig(x){var a=M.querySelector('.an');if(a===x)return;if(a)a.classList.remove('an');x.classList.add('an');var f=FI[x.dataset.id],w=WZ[x.dataset.w];
+ /* Die Bühne wird zur Heimatwelt des gewählten Volks – erst, wenn jemand die Karte benutzt */
+ var wach=false,WB=null,wt=0;
+ if(window.TI4WELT){WB=D.createElement('div');WB.className='gx-welt';WB.setAttribute('aria-hidden','true');WB.innerHTML='<i></i><i></i>';G.insertBefore(WB,G.firstChild)}
+ function welt(f){if(!WB||!wach)return;clearTimeout(wt);wt=setTimeout(function(){var da=f&&TI4WELT.indexOf(f.id)>-1,a=WB.querySelector('.an'),k=da?'welt-'+f.id:'';if(a&&da&&a.classList.contains(k))return;
+  var n=WB.children[a===WB.children[0]?1:0];if(a)a.classList.remove('an');if(da)n.className=k+' an';WB.classList.toggle('da',!!da)},130)}
+ function zeig(x){var a=M.querySelector('.an');if(a===x)return;if(a)a.classList.remove('an');x.classList.add('an');var f=FI[x.dataset.id],w=WZ[x.dataset.w];welt(f);
   I.className='gx-d'+(f&&hatBild(f.id,'held')?'':' ohne');I.style.setProperty('--cc',f?f.c:w?'#8290bb':'#ffd166');
   I.innerHTML=f?(hatBild(f.id,'held')?'<div class="p bi-'+f.id+'-held" aria-hidden="true"></div>':'')+'<h2>'+esc(f.name)+'</h2><p class="s">'+esc(/CODEX/i.test(f.origin)?'Codex':ONAME[oKey(f.origin)])+', '+esc((DIFFN[f.diff]||f.diff).toLowerCase())+'</p><p>'+esc(f.quote)+'</p><a href="#'+f.id+'">Fraktion öffnen</a>':
    w?'<h2>'+w[2]+'</h2><p>'+w[3]+'</p><a href="'+w[0]+'"'+(x.dataset.scroll?' data-scroll="1"':'')+'>Öffnen</a>':'<h2>Mecatol Rex entscheidet</h2><p>Klicke auf die Mitte, und der Zufall wählt ein Volk für dich.</p>'}
@@ -481,7 +486,7 @@ function renderHomeLists(){var h='',K='';
  M.addEventListener('click',function(e){var x=e.target.closest('.hx');if(!x)return;
   if(x.dataset.m){var L=M.querySelectorAll('[data-id]:not(.an):not(.aus)');if(L.length)zeig(L[Math.floor(Math.random()*L.length)]);return}
   if(e.detail&&matchMedia('(hover: none)').matches&&vor!==x){e.preventDefault();e.stopPropagation();zeig(x)}});
- zeig(M.querySelector('[data-id="'+((P.recent&&FI[P.recent[0]])?P.recent[0]:'sol')+'"]')||M.querySelector('[data-id]'))})();
+ zeig(M.querySelector('[data-id="'+((P.recent&&FI[P.recent[0]])?P.recent[0]:'sol')+'"]')||M.querySelector('[data-id]'));wach=true})();
 
 /* ---------- Übersicht auf dem Handy: kompakte Zeilen, Details zum Aufklappen ---------- */
 (function(){[].forEach.call(D.querySelectorAll('.ovt tr[style]'),function(r,i){var b=D.createElement('button'),n=r.querySelector('a').lastChild.textContent;b.type='button';b.className='ovk';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Details zu '+n);
@@ -492,6 +497,32 @@ function renderHomeLists(){var h='',K='';
   var s=li.querySelector('small').textContent,d=D.createElement('div');d.className='st-sq';
   d.innerHTML='<a class="sq-q" href="#siegquoten"><small>Gewinnt online</small><b>'+li.querySelector('b').textContent+'</b><span class="sqb" style="--m:'+m+'"><i style="width:'+li.querySelector('.sqb i').style.width+'"></i></span><small class="sq-m">Strich = Durchschnitt</small></a><a class="sq-s t-'+s+'" href="#staerkeliste"><small>Stärkeliste</small><b>'+s+'</b></a>';
   var bt=h.querySelector('.n3,.obs')&&h.parentNode.querySelector('.st-bt');if(bt)d.className+=' quer';(bt||h).appendChild(d)})})();
+/* ---------- Spielplan: die Punkte der Kurve wechseln die Lage der Heimatwelt ---------- */
+D.addEventListener('click',function(e){var b=e.target.closest('.spl-f button');if(!b)return;var s=b.closest('.splan'),B=[].slice.call(s.querySelectorAll('.spl-f button')),L=s.querySelectorAll('.spl-l li'),i=B.indexOf(b);
+ B.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});[].forEach.call(L,function(l,j){l.classList.toggle('an',i===j)});
+ [].forEach.call(s.querySelectorAll('.spl-b'),function(x){x.classList.toggle('an',x.dataset.lage===b.dataset.lage)});
+ s.querySelector('.spl-s small').textContent=L[i].querySelector('small').textContent;s.querySelector('.spl-s strong').textContent=L[i].querySelector('h4').textContent});
+[].forEach.call(D.querySelectorAll('.mitwelt .spl-l li:first-child'),function(l){l.classList.add('an')});
+/* ---------- Heldenauftritt: die Heldin oder der Held füllt den Bildschirm ---------- */
+(function(){if(!window.TI4WELT||!window.HTMLDialogElement)return;var SP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
+ TI4WELT.forEach(function(id){var pg=D.querySelector('.fpage[data-fid="'+id+'"]');if(!pg)return;
+  [].forEach.call(pg.querySelectorAll('.lk'),function(k){var t=k.querySelector('.tag');if(!t||t.textContent.trim().toLowerCase()!=='held'||!k.querySelector('.lp'))return;
+   var b=D.createElement('button');b.type='button';b.className='hauf';b.innerHTML=SP+'Auftritt';b.setAttribute('aria-label','Heldenauftritt ansehen: '+FI[id].name);k.insertBefore(b,k.firstChild);
+   b.addEventListener('click',function(e){e.stopPropagation();auf(id,k,b)})})});
+ function auf(id,k,b){var h=k.querySelector('h3').textContent.split(' – '),r=k.parentNode.querySelector('.rule'),c=r?r.cloneNode(true):null;
+  if(c)[].forEach.call(c.querySelectorAll('.frei,button,.mk'),function(x){x.remove()});
+  var film=(window.TI4FILM||[]).indexOf('held-'+id)>-1&&navigator.onLine!==false,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var d=D.createElement('dialog');d.className='held welt-'+id;d.style.setProperty('--c',FI[id].c);d.setAttribute('aria-label','Heldenauftritt: '+FI[id].name);
+  d.innerHTML='<div class="hw" aria-hidden="true"></div><div class="hl" aria-hidden="true"></div><div class="ht2"><div class="hbi" aria-hidden="true"></div><div class="htx"><h2></h2><p class="hfa"></p><p class="hre"></p><div class="hkn"><button type="button">Schließen</button><small>Szene mit KI erstellt</small></div></div></div>';
+  [].forEach.call(k.querySelectorAll('.lp'),function(p){var x=D.createElement('div');x.className=p.className.replace(/\blp\b/,'').trim();d.querySelector('.hbi').appendChild(x)});
+  d.querySelector('h2').textContent=(h.length>1?h[0]:FI[id].name).replace(/\s*Ω+$/,'');d.querySelector('.hfa').textContent=h.length>1?h.slice(1).join(' – '):h[0];d.querySelector('.hre').textContent=c?c.textContent.trim():'';
+  if(film){var v=D.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.tabIndex=-1;v.disablePictureInPicture=true;v.preload=ruhig?'none':'auto';
+   var n=D.createElement('button');n.type='button';n.textContent=ruhig?'Film abspielen':'Nochmal ansehen';
+   v.addEventListener('playing',function(){v.classList.add('da');n.textContent='Nochmal ansehen'});v.addEventListener('error',function(){v.remove();n.remove()});
+   n.addEventListener('click',function(){v.currentTime=0;v.play()});v.src='bilder/film/held-'+id+'.mp4';d.querySelector('.hw').appendChild(v);d.querySelector('.hkn button').after(n);
+   if(!ruhig){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+  D.body.appendChild(d);d.querySelector('.hkn button').addEventListener('click',function(){d.close()});
+  d.addEventListener('close',function(){d.remove();b.focus()});d.showModal()}})();
 /* ---------- Heimatsystem groß ansehen ---------- */
 D.addEventListener('click',function(e){var b=e.target.closest('.ht');if(!b||!window.HTMLDialogElement)return;
  var d=D.createElement('dialog');d.className='htg';d.setAttribute('aria-label',b.getAttribute('aria-label').replace(' vergrößern',''));

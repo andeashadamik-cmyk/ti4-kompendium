@@ -10,6 +10,8 @@ Startseite, sonst <kapitel>.webp mit der Sprungmarke des Kapitels, z. B. zag.web
 Teilen sich Kapitel ein Bild, stehen die Sprungmarken im Namen: zc_ov.webp.
 fraktion.webp ist der Hintergrund aller Fraktionsköpfe (wird in der Fraktionsfarbe eingefärbt).
 In klein/ liegen dieselben Motive als Vorschau (480 × 320) für die Kacheln der Startseite.
+welt/ enthält die Heimatwelten (KI-erzeugt): <fraktion>.webp (1800 × 771) für Fraktionskopf, Startseite und
+Heldenauftritt, klein/ dieselben als Vorschau (900 × 386) und lage/ die Lagen im Spielplan (<fraktion>-<lage>.webp).
 symbol/ enthält die Spielsymbole (Technologiefarben, Handelswaren, Einheiten …); in HTML und JavaScript
 stehen sie als <i class="sy sy-<name>"></i> bereit.
 Alle Bilder wieder entfernen: den Ordner bilder/ löschen und neu bauen.
@@ -19,7 +21,7 @@ from pathlib import Path
 
 ARTEN = ('wappen', 'agent', 'agent2', 'agent3', 'kommandant', 'held', 'held2', 'held3', 'heimat', 'heimat2')
 NAMEN = {'AGENT': 'agent', 'KOMMANDANT': 'kommandant', 'HELD': 'held'}
-HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen, Porträts, Systemfelder und Spielsymbole © Fantasy Flight Games / Asmodee.</p>'
+HINWEIS = '<p class="bildrecht">Inoffizielles Fan-Projekt. Wappen, Porträts, Systemfelder und Spielsymbole © Fantasy Flight Games / Asmodee. Bilder und Filme der Heimatwelten mit KI erstellt.</p>'
 HINWEIS_START = HINWEIS.replace('</p>', ' Stimmungs- und Schaubilder mit KI erstellt.</p>')
 
 
@@ -43,6 +45,31 @@ def stimmung(root):
     """{name: Bytes} für die Stimmungsbilder; Vorschaubilder heißen klein/<name>"""
     d = Path(root) / 'bilder' / 'stimmung'
     return {p.relative_to(d).with_suffix('').as_posix(): p.read_bytes() for p in sorted(d.rglob('*.webp'))}
+
+
+def welten(root):
+    """{name: Bytes} der Heimatwelten; Vorschau heißt klein/<fraktion>, Lagen im Spielplan lage/<fraktion>-<lage>"""
+    d = Path(root) / 'bilder' / 'welt'
+    return {p.relative_to(d).with_suffix('').as_posix(): p.read_bytes() for p in sorted(d.rglob('*.webp'))}
+
+
+def welten_einbauen(seite, bilder, einzeldatei):
+    """CSS-Variablen --w-<fraktion> (groß), --wk-<fraktion> (Vorschau), --wl-<fraktion>-<lage>; die Einzeldatei enthält nur die Vorschau"""
+    fids = [k[6:] for k in bilder if k.startswith('klein/')]
+    if not fids: return seite
+    wurzel, css = [], []
+    for k, b in bilder.items():
+        if einzeldatei and '/' not in k: continue
+        url = data_uri(b) if einzeldatei else f'bilder/welt/{k}.webp'
+        art = 'wk' if k.startswith('klein/') else 'wl' if '/' in k else 'w'
+        wurzel.append(f'--{art}-{k.split("/")[-1]}:url("{url}")')
+    for f in fids:
+        if f'<section class="page fpage" data-fid="{f}"' not in seite: raise SystemExit(f'FEHLER: bilder/welt/klein/{f}.webp – Fraktion gibt es nicht')
+        if f in bilder and not einzeldatei: css.append(f'.welt-{f}{{--w:var(--w-{f});--wk:var(--wk-{f})}}')
+        else: css.append(f'.welt-{f}{{--w:none;--wk:var(--wk-{f})}}')
+        a = seite.index(f'<section class="page fpage" data-fid="{f}"')
+        seite = seite[:a] + seite[a:].replace('<div class="fhead mitbild"', f'<div class="fhead mitbild welt welt-{f}"', 1)
+    return seite.replace('</head>', '<style id="welten">:root{' + ';'.join(wurzel) + '}' + ''.join(css) + f'</style><script>window.TI4WELT={json.dumps(fids)}</script></head>', 1)
 
 
 def filme(root):

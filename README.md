@@ -22,6 +22,7 @@ Kein offizielles Produkt. Twilight Imperium © Fantasy Flight Games / Asmodee.
 | `daten/paarungen.yaml` | Hinweise für einzelne Duelle (Fraktionsseiten und Spieltisch) | Ja |
 | `bilder/film/` | Bewegte Fassung eines Stimmungsbilds (KI-erzeugt, ohne Ton), z. B. `start.mp4`; Schleife mit `tools/film/schleife.py` erstellen. Datei löschen = Standbild | Ja |
 | `bilder/stimmung/` | Stimmungsbilder (KI-erzeugt): `start.webp`, `fraktion.webp` (Fraktionsköpfe) und je Kapitel, z. B. `zag.webp` oder für mehrere `zc_ov.webp`; Vorschaubilder in `klein/` | Ja |
+| `bilder/welt/` | Heimatwelten (KI-erzeugt): `<fraktion>.webp` groß, `klein/` Vorschau, `lage/` Lagen im Spielplan, z. B. `xxcha-aufbau.webp`. Filme zum Heldenauftritt: `bilder/film/held-<fraktion>.mp4` | Ja |
 | `bilder/schaubild/bewegt/` | Ebenen der bewegten Schaubilder (Taktikaktion, Raumkampf, Invasion), erzeugt mit `tools/schaubilder/ebenen/` | Nein |
 | `web/` | App-Symbol, Manifest, Offline-Speicher | Nein |
 | `.github/workflows/bauen.yml` | Startet das Bauen bei jeder Änderung | Nein |
