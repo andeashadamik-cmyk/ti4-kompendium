@@ -123,17 +123,20 @@ function block(fid,k){var s=document.getElementById(fid+'-'+k);var w=document.cr
   n=n.nextElementSibling;}
  if(k==='ck'){var t=w.querySelectorAll('.card');var keep=t[t.length-1];w.innerHTML='';if(keep)w.appendChild(keep);}
  return w;}
-function head(f){var w=document.createElement('div');var st=f.sec.querySelector('.stats'),qu=f.sec.querySelector('.quote');
- if(st){var c=st.cloneNode(true);c.style.gridTemplateColumns='1fr 1fr';w.appendChild(c);}if(qu)w.appendChild(qu.cloneNode(true));return w;}
 function rates(f){var o={};var rows=f.sec.querySelectorAll('.profile .ptab tr');rows.forEach(function(r){var td=r.querySelectorAll('td');if(td.length>=3)o[td[0].textContent.trim()]=parseFloat(td[2].textContent.replace(',','.'))||0;});return o;}
 /* Diese Abschnitte sind offen, die übrigen klappen auf; der Zustand bleibt beim Fraktionswechsel erhalten */
 var AUF={ov:1,sw:1};
 var ROWS=[['ov','Überblick'],['sw','Stärken & Schwächen'],['fn','So funktioniert sie'],['bt','Quantensprung'],['ld','Agent · Kommandant · Held'],['un','Mech & Flaggschiff'],['te','Technologiebaum'],['r1','Erste Runde'],['sp','Gegner-Spickzettel']];
 function cell(f,k){var d=document.createElement('div');d.className='cc';d.dataset.n=f.name;d.style.setProperty('--cc',f.c);d.style.setProperty('--c',f.c);
- if(k==='ov')d.appendChild(head(f));
- else if(k==='sp'){var o=(window.TI4OPP||{})[f.id];d.innerHTML=o?'<ul><li><b>Gefahr:</b> '+esc(o.threat)+'</li><li><b>Will von dir:</b> '+esc(o.wants)+'</li><li><b>Wie begegnen:</b> '+esc(o.counter)+'</li></ul>':'<p class="hint">Kein Eintrag.</p>';}
+ if(k==='sp'){var o=(window.TI4OPP||{})[f.id];d.innerHTML=o?'<ul><li><b>Gefahr:</b> '+esc(o.threat)+'</li><li><b>Will von dir:</b> '+esc(o.wants)+'</li><li><b>Wie begegnen:</b> '+esc(o.counter)+'</li></ul>':'<p class="hint">Kein Eintrag.</p>';}
  else d.appendChild(block(f.id,k));
  d.insertAdjacentHTML('beforeend','<p class="hint"><a href="#'+f.id+(k==='ov'||k==='sp'?'':'-'+k)+'">→ im Kompendium</a></p>');return d;}
+/* Überblick: eine gemeinsame Zeile je Thema, damit gleiche Angaben auf gleicher Höhe stehen */
+function zeilen(t,a,b){[['Kurz gesagt','.quote'],['Heimatsystem','.st-home'],['Massenprodukte','.stat:not([class*=st-])'],['Start-Technologie','.st-tech'],['Quantensprung','.st-bt'],['Startaufstellung','.st-start']].forEach(function(z){
+ var r=document.createElement('section');r.className='cr';r.innerHTML='<h4>'+z[0]+'</h4>';
+ [a,b].forEach(function(f){var q=f.sec.querySelector(z[1]==='.quote'?z[1]:'.stats2 '+z[1]),d=document.createElement('div');d.style.setProperty('--cc',f.c);d.style.setProperty('--c',f.c);
+  if(q){d.innerHTML=z[1]==='.quote'?'<p class="crq">'+q.innerHTML+'</p>':q.innerHTML;var s=d.querySelector(':scope>small');if(s)s.remove();d.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')})}else d.textContent='–';r.appendChild(d)});
+ t.appendChild(r)})}
 /* Herkunft und Schwierigkeit unter dem Namen */
 function kicks(f,z){var k=(f.sec.querySelector('.fhead .kick').dataset.raw||f.sec.querySelector('.fhead .kick').textContent),d=(k.match(/SCHWIERIGKEIT (\w+)/)||[])[1],n={NIEDRIG:['d1','Leicht'],MITTEL:['d2','Mittel'],HOCH:['d3','Schwer']}[d];
  if(n)z.innerHTML='<span class="kt '+n[0]+'">'+n[1]+'</span>';}
@@ -151,7 +154,7 @@ function render(){var a=byId(cA.value),b=byId(cB.value);if(!a||!b){cOut.innerHTM
  g.appendChild(bx);
  ROWS.forEach(function(r){var k=r[0],t=document.createElement(k==='ov'?'div':'details');t.className='cdet';t.dataset.k=k;
   var h=document.createElement(k==='ov'?'div':'summary');h.className='crow';h.textContent=r[1];t.appendChild(h);
-  var w=document.createElement('div');w.className='cpair';w.appendChild(cell(a,k));w.appendChild(cell(b,k));t.appendChild(w);
+  if(k==='ov')zeilen(t,a,b);else{var w=document.createElement('div');w.className='cpair';w.appendChild(cell(a,k));w.appendChild(cell(b,k));t.appendChild(w)}
   if(k!=='ov'){t.open=!!AUF[k];t.addEventListener('toggle',function(){AUF[k]=t.open?1:0});}
   g.appendChild(t);});
  if(a.id===b.id)cOut.innerHTML='<p class="hint" style="color:#ff8fa1">Bitte zwei verschiedene Fraktionen wählen.</p>';else{cOut.innerHTML='';cOut.appendChild(g);}
@@ -165,8 +168,9 @@ render();
 "use strict";
 var D=document,B=D.body,main=D.querySelector('main');
 /* ---------- Einstellungen ---------- */
-var KEY='ti4ui',P={mode:'easy',theme:'',fs:15.5,fav:[],recent:[],last:'',tabs:{}};
+var KEY='ti4ui',P={mode:'easy',theme:'',fs:16,fav:[],recent:[],last:'',tabs:{}};
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in sv)P[k]=sv[k];}catch(e){}
+if(P.fs===15.5)P.fs=16;/* alter Grundwert bis v100 */
 if(!P.theme)P.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -213,8 +217,8 @@ tb.querySelector('.seg').addEventListener('click',function(e){var b=e.target.clo
  toast(P.mode==='easy'?'Einsteiger-Ansicht: Quellen-Details ausgeblendet':'Profi-Ansicht: alle Quellen und Markierungen sichtbar');
  var t=cur.f&&cur.f.sec.querySelector('.tabbtn[aria-selected="true"]');if(P.mode==='easy'&&t&&t.dataset.tab==='qc')setTab(cur.f,'ov',true);});
 D.getElementById('thBtn').addEventListener('click',function(){P.theme=P.theme==='light'?'dark':'light';save();applyPrefs()});
-D.getElementById('fsUp').addEventListener('click',function(){P.fs=Math.min(20,Math.round((P.fs+1)*2)/2);save();applyPrefs();toast('Schriftgröße '+Math.round(P.fs/15.5*100)+' %')});
-D.getElementById('fsDown').addEventListener('click',function(){P.fs=Math.max(13,Math.round((P.fs-1)*2)/2);save();applyPrefs();toast('Schriftgröße '+Math.round(P.fs/15.5*100)+' %')});
+D.getElementById('fsUp').addEventListener('click',function(){P.fs=Math.min(20,Math.round((P.fs+1)*2)/2);save();applyPrefs();toast('Schriftgröße '+Math.round(P.fs/16*100)+' %')});
+D.getElementById('fsDown').addEventListener('click',function(){P.fs=Math.max(13,Math.round((P.fs-1)*2)/2);save();applyPrefs();toast('Schriftgröße '+Math.round(P.fs/16*100)+' %')});
 function isFav(id){return P.fav.indexOf(id)>-1}
 function toggleFav(id){var i=P.fav.indexOf(id);if(i>-1)P.fav.splice(i,1);else P.fav.push(id);save();applyPrefs();updFav();renderHomeLists();
  [].forEach.call(D.querySelectorAll('.gstar[data-id="'+id+'"]'),function(b){b.setAttribute('aria-pressed',isFav(id)?'true':'false');b.textContent=isFav(id)?'★':'☆'});
