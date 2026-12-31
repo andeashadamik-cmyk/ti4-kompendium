@@ -117,6 +117,14 @@ for f in FIDS if BILDER else []:
 print(f'Bilder: {len(pfade)} für {len(BILDER)} Fraktionen')
 print(f'Webseite: index.html {len(WEB) // 1024} KB + design.css + app.js')
 
+# Startseite fest ins HTML, damit sie vor app.js zu sehen ist
+try:
+    import startseite
+    f_ = startseite.einbauen(SITE / 'index.html', CHROME)
+    if f_: FEHLER.append(f_)
+except Exception as ex:
+    WARN.append(f'Startseite nicht vorab eingebaut: {ex}')
+
 # ---------- 5. Klicktests & Kontrast ----------
 try:
     from browsertests import pruefen
