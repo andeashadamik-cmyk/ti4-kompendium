@@ -13,6 +13,8 @@ import yaml
 
 from bilder import KARTE
 
+ROOT = Path(__file__).resolve().parents[1]
+
 KARTEN = dict(zip(('Führungsstärke', 'Diplomatie', 'Politik', 'Infrastruktur', 'Handel', 'Kriegsführung', 'Technologie', 'Imperium'), KARTE.values()))
 FELDER = ('Kosten', 'Kampf', 'Bewegung', 'Kapazität')
 IMMER = {'Runde 1': [], 'Runde 2': ['Mindestens einen Auftrag gewertet'], 'Runde 3': ['Einen Geheimauftrag gewertet oder fest geplant'],
@@ -85,12 +87,25 @@ def spielplan(f, d):
     X = lambda v: (v - 1) * 20; Y = lambda v: 100 - v * 9
     w = kurve([(0, Y(d['start']))] + [(X(x['runde']), Y(x['staerke'])) for x in P] + [(100, Y(d['ende']))])
     nr = 0; knopf = liste = ''
+    lagen = list(dict.fromkeys(x['lage'] for x in P if x.get('lage')))
+    for l in lagen:
+        if not (ROOT / 'bilder' / 'welt' / 'lage' / f'{f}-{l}.webp').exists(): raise SystemExit(f'FEHLER: daten/spielplan.yaml – {f}: bilder/welt/lage/{f}-{l}.webp fehlt')
+    if lagen and not all(x.get('lage') for x in P): raise SystemExit(f'FEHLER: daten/spielplan.yaml – {f}: „lage“ bei allen Punkten oder bei keinem')
     for x in P:
         stark = x['art'] == 'stark'; nr += stark; z = nr if stark else '!'; k = '' if stark else ' class="sw"'
-        knopf += f'<b{k} style="left:{X(x["runde"]):.1f}%;top:{Y(x["staerke"]):.1f}%">{z}</b>'
+        ort = f'style="left:{X(x["runde"]):.1f}%;top:{Y(x["staerke"]):.1f}%"'
+        knopf += (f'<button type="button"{k} {ort} data-lage="{x["lage"]}" aria-pressed="{"false" if liste else "true"}" aria-label="{html.escape(x["wann"] + ": " + x["name"])}"><b aria-hidden="true">{z}</b></button>'
+                  if lagen else f'<b{k} {ort}>{z}</b>')
         liste += (f'<li{k}><i aria-hidden="true">{z}</i><small>{esc(x["wann"])}</small><h4>{esc(x["name"])}</h4>'
                   f'<p>{esc(x["was"])}</p><p class="spl-t"><b>{"Jetzt" if stark else "So kommst du durch"}:</b> {esc(x["tun"])}</p></li>')
     q = ', '.join(f'<a href="{html.escape(u)}">{esc(n)}</a>' for n, u in d['quellen'])
+    welt = ''.join(f'<div class="spl-b{"" if i else " an"}" data-lage="{l}" style="background-image:var(--wl-{f}-{l})"></div>' for i, l in enumerate(lagen))
+    if lagen: # Kurve über dem Bild der Heimatwelt; die Punkte wechseln die Lage
+        return (f'<div class="sub" id="{f}-sp">Spielplan: wann du stark bist{mark}</div><div class="splan mitwelt">'
+                f'<div class="spl-k" role="group" aria-label="Verlauf der Stärke von Runde 1 bis 5"><div class="spl-w" aria-hidden="true">{welt}</div><div class="spl-s" aria-live="polite"><small>{esc(P[0]["wann"])}</small><strong>{esc(P[0]["name"])}</strong></div>'
+                f'<span class="spl-y" aria-hidden="true"><i>stark</i><i>schwach</i></span><div class="spl-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fl" d="{w}L100 100L0 100Z"/><path class="li" d="{w}"/></svg>{knopf}</div>'
+                f'<div class="spl-r" aria-hidden="true">{"".join(f"<span>Runde {i}</span>" for i in range(1, 5))}<span>Runde 5+</span></div></div>'
+                f'<ol class="spl-l" style="--n:{len(P)}">{liste}</ol><p class="hint">Quelle: {q}. Mit den Kartentexten abgeglichen. Der Verlauf der Kurve ist geschätzt. Bilder mit KI erstellt.</p></div>')
     return (f'<div class="sub" id="{f}-sp">Spielplan: wann du stark bist{mark}</div><div class="splan">'
             f'<div class="spl-k" aria-hidden="true"><span class="spl-y"><i>stark</i><i>schwach</i></span><div class="spl-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="fl" d="{w}L100 100L0 100Z"/><path class="li" d="{w}"/></svg>{knopf}</div>'
             f'<div class="spl-r">{"".join(f"<span>Runde {i}</span>" for i in range(1, 5))}<span>Runde 5+</span></div></div>'

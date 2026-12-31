@@ -65,7 +65,7 @@ KOPF = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-colo
         '<meta name="apple-mobile-web-app-capable" content="yes">')
 SW = ("<script>if('serviceWorker' in navigator&&location.protocol==='https:')"
       "addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});</script>")
-BILDER, STIMMUNG, SCHAU = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT)
+BILDER, STIMMUNG, SCHAU, WELT = BI.lesen(ROOT), BI.stimmung(ROOT), BI.schaubilder(ROOT), BI.welten(ROOT)
 SYMBOLE = BI.symbole(ROOT)
 # App-Symbol oben links: klein genug, um es in beide Fassungen direkt einzubetten
 LOGO = '<img class="logo" src="data:image/webp;base64,%s" width="48" height="48" alt="">' % base64.b64encode((ROOT / 'bilder' / 'app-symbol.webp').read_bytes()).decode()
@@ -74,6 +74,7 @@ S, WEB = S.replace('<!--@logo-->', LOGO), WEB.replace('<!--@logo-->', LOGO)
 S, WEB = technik.einbauen(S, ROOT), technik.einbauen(WEB, ROOT)  # Daten für den Technologieplaner
 WEB = BI.stimmung_einbauen(WEB, STIMMUNG, einzeldatei=False, film=BI.filme(ROOT))
 WEB = BI.schaubilder_einbauen(BI.einbauen(WEB, BILDER, einzeldatei=False), SCHAU, einzeldatei=False)
+WEB = BI.welten_einbauen(WEB, WELT, einzeldatei=False)
 WEB = extra.einbauen(technik.schreibweise(BI.symbole_einbauen(WEB, SYMBOLE, einzeldatei=False)), ROOT)  # „STUFE I · PLANETEN“ → „Stufe I · Planeten“
 BEWEGT = BI.bewegt(ROOT)
 if BEWEGT: WEB = WEB.replace('</head>', f'<script>window.TI4BEWEGT={json.dumps(BEWEGT, separators=(",", ":"))}</script></head>', 1)
@@ -86,12 +87,15 @@ for w in (600, 700):
     name = f'oxanium-latin-{w}-normal.woff2'
     shutil.copy(ROOT / 'tools' / 'schrift' / name, SITE / 'schrift' / name)
     S = S.replace(f'url("schrift/{name}")', 'url("data:font/woff2;base64,%s")' % base64.b64encode((ROOT / 'tools' / 'schrift' / name).read_bytes()).decode())
-(SITE / 'TI4_Strategie_Kompendium.html').write_text(extra.einbauen(technik.schreibweise(BI.symbole_einbauen(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), SYMBOLE, einzeldatei=True)), ROOT), encoding='utf-8')
+(SITE / 'TI4_Strategie_Kompendium.html').write_text(extra.einbauen(technik.schreibweise(BI.symbole_einbauen(BI.welten_einbauen(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), WELT, einzeldatei=True), SYMBOLE, einzeldatei=True)), ROOT), encoding='utf-8')
 for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
-pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./schrift/oxanium-latin-{w}-normal.woff2' for w in (600, 700)] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE]
+pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./schrift/oxanium-latin-{w}-normal.woff2' for w in (600, 700)] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE] + [f'./bilder/welt/{k}.webp' for k in WELT if '/' in k]
 for p in pfade:
     if p.startswith('./schrift/'): continue
     (SITE / p).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / p, SITE / p)
+# Große Heimatwelten: erst beim Ansehen speichern, offline reicht sonst die Vorschau
+for k in WELT:
+    if '/' not in k: shutil.copy(ROOT / 'bilder' / 'welt' / f'{k}.webp', SITE / 'bilder' / 'welt' / f'{k}.webp')
 # Bewegte Bilder: nur online, deshalb nicht in der Offline-Liste
 for k in BI.filme(ROOT):
     (SITE / 'bilder' / 'film').mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'bilder' / 'film' / f'{k}.mp4', SITE / 'bilder' / 'film' / f'{k}.mp4')
