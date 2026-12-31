@@ -3009,4 +3009,38 @@ body.light .mitwelt .spl-f button.sw b { background: #ff8a96; color: #2a0710; }
 .ckp { margin: 14px 0 0; }
 /* Dunkle Köpfe: heller Rahmen für die Tastatur, auch in der hellen Ansicht */
 .gx, .page .fhead.band, .fpage .fhead { --focus: #ffd166; }
+.nte { display: inline-block; padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--mu) 45%, transparent); color: var(--mu); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.stat small .nte { margin-left: 6px; font-weight: 500; }
+/* Das Spiel in 2 Minuten */
+.zwei { max-width: 900px; font-size: 17px; line-height: 1.55; }
+.zwei .zwz { font-size: 19px; margin: 0 0 6px; }
+.zwei h3 { margin: 26px 0 10px; font-size: 20px; }
+.zwei :is(.zwp, .zwa) { list-style: none; margin: 0; padding: 0; }
+.zwei :is(.zwp, .zwa) li { display: grid; grid-template-columns: 210px 1fr; gap: 4px 20px; padding: 11px 0; border-top: 1px solid var(--line); }
+.zwei .zwp { counter-reset: zw; }
+.zwei .zwp li { counter-increment: zw; }
+.zwei .zwp b::before { content: counter(zw) " "; color: var(--c); font-family: var(--ti); font-size: 1.15em; margin-right: 6px; }
+.zwei .zwd { margin: 0; padding-left: 22px; }
+.zwei .zwd li { margin: 0 0 9px; }
+.zwei .zwn { margin: 24px 0 34px; }
+/* Erste Runde Zug für Zug */
+.r1g.lang { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: start; }
+.r1s { margin-bottom: 18px; }
+.r1s > b { display: block; font-weight: 650; }
+.r1s :is(.r1o, .r1w) { display: block; color: var(--mu); }
+.r1s .r1o { color: var(--tx); font-size: .95em; margin-top: 3px; }
+.r1s .r1o i { font-style: normal; font-weight: 700; }
+.r1v { color: var(--mu); margin: 0 0 14px; }
+.r1d { margin: 4px 0 0; }
+/* Lernpfad: vier Schritte mit Lesezeit */
+.lw { grid-template-columns: repeat(4, 1fr); }
+.lw small { display: block; font-weight: 400; color: var(--mu); font-size: 13px; margin-top: 3px; }
+.lwn { margin: 20px 0 0; line-height: 2.1; color: var(--mu); }
+.lwn a { color: var(--tx); margin-right: 10px; white-space: nowrap; text-underline-offset: 4px; }
+/* Suche: kurze Erklärung zuerst */
+#qres a.sol1 small { white-space: normal; display: block; -webkit-line-clamp: none; line-clamp: none; max-height: none; color: var(--tx); font-size: 15px; line-height: 1.5; }
+.soe { display: grid; place-items: center; font: 700 22px var(--ti); color: var(--blue); }
+.lxe:target { outline: 2px solid var(--c); outline-offset: 8px; }
+@media (max-width: 1100px) { .r1g.lang { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .zwei :is(.zwp, .zwa) li { grid-template-columns: 1fr; } .lw { grid-template-columns: repeat(2, 1fr); } }
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

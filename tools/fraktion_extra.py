@@ -24,8 +24,12 @@ DOPPELT = {'Weitere Planeten besetzen', '2 Systeme besetzen', '3 Systeme besetze
            'Gravitationsantrieb erforschen', 'Nanomachines erforschen', 'Exiles aufstellen', 'Planeten erkunden', 'Schläfer legen', 'Mit 2 Trägern ausbreiten',
            'Planeten befreien (Liberate)', 'Einen zusätzlichen Transporter bauen'}
 STATS = re.compile(r'^(?:(?:Kosten|Kampf|Bewegung|Kapazität) \d+(?: \(x\d\))?(?:, | · )?)+\. ')
+QUELLE = ' <span class="mk mk-ok">✔ QUELLE</span>'
 esc = lambda t: html.escape(str(t), quote=False)
 mark = '<span class="mk mk-e">◆ EINSCHÄTZUNG</span>'
+
+
+NTE = ' <span class="nte">nur mit Thunder’s Edge</span>'
 
 
 def lesen(root):
@@ -112,7 +116,16 @@ def spielplan(f, d):
             f'<ol class="spl-l" style="--n:{len(P)}">{liste}</ol><p class="hint">Quelle: {q}. Mit den Kartentexten abgeglichen. Der Verlauf der Kurve ist geschätzt.</p></div>')
 
 
-def seite(t, f, d, pa, sp=None):
+def zuege(f, er, erste):
+    """Erste Runde Zug für Zug: was du tust, was es kostet und warum (daten/erste_runde.yaml)"""
+    if er['karte'] != erste: raise SystemExit(f'FEHLER: daten/erste_runde.yaml – {f}: geschrieben für {er["karte"]}, empfohlen ist {erste}')
+    z = ''.join(f'<div class="step r1s" data-n="{i}"><b>{esc(x["was"])}</b>{NTE if "Expedition" in x["was"] else ""}<span class="r1o"><i>Kostet</i> {esc(x["kostet"])}</span>'
+                f'<span class="r1w">{esc(x["warum"])}{QUELLE if x.get("quelle") else ""}</span></div>' for i, x in enumerate(er['zuege'], 1))
+    return (f'<div class="card r1zz"><h3>So kann deine erste Runde aussehen</h3><p class="r1v">Mit der Karte <b>{er["karte"]}</b>. Jede Nummer ist ungefähr ein Zug, dazwischen sind die anderen dran.</p>'
+            f'<div class="timeline">{z}</div><p class="r1d"><b>Danach:</b> {esc(er["danach"])}</p></div>')
+
+
+def seite(t, f, d, pa, sp=None, er=None):
     if sp:
         t, n = re.subn(r'(<h3 class="nurvor">Kurz erklärt für Einsteiger</h3><p>).*?</p></div>', lambda m: f'{m[1]}{esc(sp["idee"])}</p><p class="spl-z"><a href="#{f}-sp">Zum Spielplan: wann du stark bist</a></p></div>', t, count=1, flags=re.S)
         if n != 1: raise SystemExit(f'FEHLER: fraktion_extra – {f}: Kurztext nicht gefunden')
@@ -157,7 +170,8 @@ def seite(t, f, d, pa, sp=None):
         if not z or any(x[1] not in KARTEN for x in z): raise SystemExit(f'FEHLER: fraktion_extra – {f}: Strategiekarten {[x[1] for x in z]}')
         k = ''.join(f'<li><button type="button" class="skb sy-{KARTEN[n]}" aria-label="{n} vergrößern" aria-expanded="false"></button><div><b>{n}</b><p>{w}</p></div></li>' for _, n, w in z)
         ziel = ''.join(f'<li>{esc(x)}</li>' for x in d['ziel'])
-        return (f'<h3 class="uet">Welche Strategiekarte zuerst?</h3><ol class="r1k">{k}</ol><div class="g2 r1g">{m[2]}'
+        ablauf = zuege(f, er, z[0][1]) if er else m[2].replace('Expedition: Quantensprung freischalten.', 'Expedition bezahlen und den Quantensprung freischalten.' + NTE)
+        return (f'<h3 class="uet">Welche Strategiekarte zuerst?</h3><ol class="r1k">{k}</ol><div class="g2 r1g{" lang" if er else ""}">{ablauf}'
                 f'<div class="card r1z"><h3>So stehst du nach Runde 1 gut da</h3><ul class="pro">{ziel}</ul></div></div>')
     a, b = t.index(f'id="{f}-r1"'), t.index(f'id="{f}-ph"')
     r1, n = re.subn(r'<div class="g2"><div class="card ?"><h3>Welche Strategiekarte zuerst\?</h3><table>(.*?)</table></div>(<div class="card ?"><h3>Beispiel:.*?</div></div></div>)</div>', runde, t[a:b], flags=re.S)
@@ -193,6 +207,8 @@ def seite(t, f, d, pa, sp=None):
 def einbauen(s, root):
     daten, paare = lesen(root)
     plan = yaml.safe_load((Path(root) / 'daten' / 'spielplan.yaml').read_text(encoding='utf-8'))
+    erste = yaml.safe_load((Path(root) / 'daten' / 'erste_runde.yaml').read_text(encoding='utf-8'))
+    if set(erste) - set(daten): raise SystemExit(f'FEHLER: daten/erste_runde.yaml – unbekannt: {set(erste) - set(daten)}')
     if set(plan) - set(daten): raise SystemExit(f'FEHLER: daten/spielplan.yaml – unbekannt: {set(plan) - set(daten)}')
     pa = {}
     for k, stufe, name, regel in re.findall(r'<div class="card[^>]*id="pa-(\w+)"[^>]*>.*?<span class="tag"[^>]*>Stufe (I{1,2})\b.*?<h3[^>]*>(?:<i[^>]*></i>)*(.*?)</h3>.*?<div class="rule">(.*?)</div>', s, flags=re.S):
@@ -200,7 +216,7 @@ def einbauen(s, root):
     for f in re.findall(r'<section class="page fpage" data-fid="(\w+)"', s):
         if f not in daten: raise SystemExit(f'FEHLER: daten/fraktionen_extra.yaml – {f} fehlt')
         a = s.index(f'<section class="page fpage" data-fid="{f}"'); z = s.index('</section>', a)
-        s = s[:a] + seite(s[a:z], f, daten[f], pa, plan.get(f)) + s[z:]
+        s = s[:a] + seite(s[a:z], f, daten[f], pa, plan.get(f), erste.get(f)) + s[z:]
     for p in paare:
         if any(x not in daten for x in p.split('|')): raise SystemExit(f'FEHLER: daten/paarungen.yaml – {p}')
     zusatz = json.dumps(paare, ensure_ascii=False).replace('</', '<\\/')
