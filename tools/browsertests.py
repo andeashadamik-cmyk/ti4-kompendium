@@ -41,7 +41,7 @@ def pruefen(index_pfad, chrome=None):
         test('Suche', suche)
         def tooltip():
             p.goto(url + '#ztb'); p.wait_for_timeout(400)
-            t = p.locator('.page.on .tt').first; t.hover(); p.wait_for_timeout(200)
+            t = p.locator('.page.on .tt').first; t.scroll_into_view_if_needed(); p.wait_for_timeout(300); t.hover(); p.wait_for_timeout(200)
             return True if p.locator('#glpop.on').count() else 'Tooltip erscheint nicht'
         test('Tooltip', tooltip)
         def lernpfad():

@@ -3099,4 +3099,21 @@ main .cmp .cdet:not([data-k=ov]) .cpair { gap: 28px; }
   .hmb { position: relative; } .hmb::after { content: ""; position: absolute; inset: -11px -10px; }
   .page summary { min-height: 44px; } #home .gx-f :is(button, select) { min-height: 44px; }
 }
+/* Zeilenlänge: Fließtext höchstens etwa 75 Zeichen je Zeile (v104) */
+main :where(.page > p, .tabp > p, .card p, .kurz p, .hint, .note, .bildrecht, .zwz, .tip, .rule):not(.inreiter, .hcta):not(.x), main :where(.page > p, .page, .card, .tabp, .tebox) ul:not([class]) > li, .zwd > li { max-width: 64ch; }
+main .card ul:not([class]) > li, main .fpage .tabp > .hinfo { max-width: 64ch !important; }
+.fpage .kurz p, .fpage .st-bt .bt-w, .twp, .qalt, .r1sr { max-width: 64ch; } .sz0, .mpd { max-width: 64ch; }
+/* Filterleiste am PC: eine Zeile, die Filter klappen auf (v104) */
+@media (min-width: 761px) {
+  .uxbar:not(.fkbar) > .uxs { flex: 1 1 180px; max-width: 300px; }
+  .uxbar:not(.fkbar) > .uxr > .uxl { display: none; }
+  .uxbar > .uxg:not(.uxr) > .uxl { flex: none; width: 92px; }
+  .uxbar:not(.fkbar) > .uxf { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 3px; background: none; color: var(--tx); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .uxbar:not(.fkbar) > .uxf:hover { border-color: var(--tx); }
+  .uxbar:not(.fkbar) > .uxf::after { content: ""; width: 7px; height: 7px; margin: -4px 0 0 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .uxbar.auf > .uxf::after { margin-top: 4px; transform: rotate(225deg); }
+  .uxbar > .uxf.an { border-color: var(--k, var(--blue)); }
+  .uxbar:not(.fkbar) > .uxg:not(.uxr) { display: none; order: 2; flex: 1 0 100%; }
+  .uxbar.auf:not(.fkbar) > .uxg:not(.uxr) { display: flex; }
+}
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

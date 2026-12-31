@@ -1443,7 +1443,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   function grp(lbl,key,vals){if(vals.length<2)return '';return '<div class="uxg"><span class="uxl">'+lbl+'</span><button type="button" class="uxc on" data-k="'+key+'" data-v="" aria-pressed="true">Alle</button>'+
    vals.map(function(v){return '<button type="button" class="uxc" data-k="'+key+'" data-v="'+esc(v)+'" aria-pressed="false">'+esc(v)+'</button>'}).join('')+'</div>'}
   var ths=[];cards.forEach(function(c){var t=c.dataset.th;if(t&&ths.indexOf(t)<0)ths.push(t)});if(ths.length)pg.classList.add('liste');
-  b.innerHTML='<input type="search" class="uxs" placeholder="Karte suchen" aria-label="Karte suchen">'+grp('Art','th',ths).replace('uxg','uxg uxa')+'<button type="button" class="uxf" aria-expanded="false">Filter<span></span></button>'+grp('Bewertung','vd',vds)+grp('Erweiterung','ed',eds)+
+  b.innerHTML='<input type="search" class="uxs" placeholder="Karte suchen" aria-label="Karte suchen">'+grp('Art','th',ths).replace('uxg','uxg uxa')+'<button type="button" class="uxf" aria-expanded="false"'+(vds.length<2&&eds.length<2&&ths.length<2?' hidden':'')+'>Filter<span></span></button>'+grp('Bewertung','vd',vds)+grp('Erweiterung','ed',eds)+
    '<div class="uxg uxr"><span class="uxn" aria-live="polite"></span><span class="uxl">Ansicht</span><button type="button" class="uxc uxt" data-a="zu">'+(ths.length?'Liste':'Kurz')+'</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
   var first=cards[0].closest('.ftgrid'),anchor=first.previousElementSibling&&first.previousElementSibling.classList.contains('tcolh')?first.previousElementSibling:first;
   var top=anchor;var sub=null,p=anchor.previousElementSibling;while(p&&!sub){if(p.classList.contains('sub'))sub=p;p=p.previousElementSibling}
@@ -1455,7 +1455,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
     var nd=pg.querySelector('.ttree a.tnode[href="#'+c.id+'"]');if(nd)nd.classList.toggle('uxdim',!ok)});
    [].forEach.call(pg.querySelectorAll('.ftgrid'),function(g){var any=g.querySelector('.card[id]:not(.uxhide)');g.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'));
     var h=g.previousElementSibling;if(h&&h.classList.contains('tcolh'))h.classList.toggle('uxhide',!any&&!!g.querySelector('.card[id]'))});
-   var nf=(F.vd?1:0)+(F.ed?1:0);leer.hidden=n>0;b.querySelector('.uxf span').textContent=nf?' ('+nf+')':'';b.querySelector('.uxf').classList.toggle('an',!!nf);
+   var nf=(F.vd?1:0)+(F.ed?1:0)+(F.th?1:0);leer.hidden=n>0;b.querySelector('.uxf span').textContent=nf?' ('+nf+')':'';b.querySelector('.uxf').classList.toggle('an',!!nf);
    b.querySelector('.uxn').textContent=nf||F.th||q?n+' von '+cards.length+' Karten':cards.length+' Karten'}
   su.addEventListener('input',apply);
   b.addEventListener('click',function(e){var f=e.target.closest('.uxf');if(f){var o=b.classList.toggle('auf');f.setAttribute('aria-expanded',o?'true':'false');return}
