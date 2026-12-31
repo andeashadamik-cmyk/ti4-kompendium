@@ -1,0 +1,123 @@
+# Erste Runde Zug für Zug: für die 14 leichten Fraktionen.
+# karte: die empfohlene Strategiekarte Nr. 1 (muss zur Liste auf der Fraktionsseite passen)
+# zuege: was · kostet · warum – ein Eintrag ist ein Zug; „quelle: true“ setzt die Markierung ✔ QUELLE
+sol:
+  karte: Führungsstärke
+  zuege:
+  - {was: 'Der erste Träger fliegt mit 3 Infanterie in das beste Nachbarsystem. Lande auf jedem Planeten.', kostet: 1 Taktikmarker, warum: 'Planeten sind dein Einkommen ab Runde 2.'}
+  - {was: 'Der zweite Träger fliegt mit den übrigen 2 Infanterie in ein anderes System.', kostet: 1 Taktikmarker, warum: 'Zwei Systeme in Runde 1 sind ein guter Start.'}
+  - {was: 'Führungsstärke ausspielen.', kostet: nichts, warum: 'Du bekommst 3 Kommandomarker. Lege mindestens 1 in den Strategiepool.'}
+  - {was: 'Spielt jemand Technologie, folgst du und erforschst Gravitationsantrieb.', kostet: '1 Strategiemarker und 4 Ressourcen (Jord erschöpfen)', warum: 'Eines deiner Schiffe fliegt dann in jedem Zug 1 Feld weiter.'}
+  - {was: 'Orbital Drop: Setze 2 Infanterie auf einen neuen Planeten.', kostet: 1 Strategiemarker, warum: 'Sichert den Planeten und ist ein Abwartezug: Du siehst, was die anderen tun.', quelle: true}
+  danach: 'In Runde 2 nimmst du Mecatol Rex. Lass den Weg dorthin frei.'
+letnev:
+  karte: Kriegsführung
+  zuege:
+  - {was: 'Der Träger fliegt mit 2 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Nimm das System mit zwei Planeten: Für jeden hast du eine Infanterie.'}
+  - {was: 'Das Schlachtschiff bringt die dritte Infanterie in ein zweites System.', kostet: 1 Taktikmarker, warum: 'Es trägt 1 Infanterie und sichert das System gleich selbst.'}
+  - {was: 'Spielt jemand Technologie, folgst du und erforschst Gravitationsantrieb.', kostet: '1 Strategiemarker und 4 Ressourcen (Arc Prime erschöpfen)', warum: 'Deine starken Schiffe sind langsam. Das löst dein größtes Problem.'}
+  - {was: 'Kriegsführung ausspielen: Nutze sie in der Heimat und baue einen zweiten Träger.', kostet: '3 Ressourcen (Wren Terra und 1 eingetauschte Handelsware), kein Taktikmarker', warum: 'Der zweite Träger verdoppelt deine Ausbreitung in Runde 2.'}
+  danach: 'Halte den Flottenpool klein: Mit Armada stehen 2 Schiffe mehr im System, als du Marker hast.'
+hacan:
+  karte: Handel
+  zuege:
+  - {was: 'Handel sofort ausspielen: Du bekommst 3 Handelswaren und füllst deine 6 Massenprodukte auf. Wer dir 1 Handelsware gibt, darf seine Massenprodukte ebenfalls auffüllen, ohne einen Marker zu zahlen.', kostet: nichts, warum: 'Die anderen sparen einen Marker, du verdienst daran.', quelle: true}
+  - {was: 'Tausche deine Massenprodukte gegen die der anderen, am besten 1 zu 1.', kostet: nichts, warum: 'Beim Empfänger werden Massenprodukte zu Handelswaren. Du darfst mit allen handeln, nicht nur mit Nachbarn – pro Zug mit jedem einmal.'}
+  - {was: 'Der erste Träger fliegt mit 2 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Deine Heimat bringt nur 3 Ressourcen. Du brauchst schnell mehr Planeten.'}
+  - {was: 'Der zweite Träger fliegt mit den übrigen 2 Infanterie in ein anderes System.', kostet: 1 Taktikmarker, warum: 'Je mehr Systeme, desto mehr Nachbarn für spätere Geschäfte.'}
+  - {was: 'Spielt jemand Technologie, folgst du und erforschst Gravitationsantrieb.', kostet: '1 Strategiemarker und 4 Handelswaren', warum: 'Handelswaren zählen beim Bezahlen als Ressourcen.'}
+  - {was: 'Am Ende eines Zuges die Expedition bezahlen.', kostet: 3 Handelswaren, warum: 'Schaltet deinen Quantensprung frei. Geld hast du mehr als alle anderen.'}
+  danach: 'Hat in Runde 2 jemand anders Handel, folgst du kostenlos: Du musst dafür nie einen Marker zahlen.'
+l1z1x:
+  karte: Kriegsführung
+  zuege:
+  - {was: 'Der Träger fliegt mit 3 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Achte auf Planeten mit Einfluss: Deine Heimat hat keinen.'}
+  - {was: 'Das Schlachtschiff bringt die übrigen 2 Infanterie in ein zweites System.', kostet: 1 Taktikmarker, warum: 'Es sichert das System und steht schon auf dem Weg nach vorn.'}
+  - {was: 'Kriegsführung ausspielen: Nutze sie in der Heimat und baue ein Schlachtschiff und 2 Infanterie.', kostet: '5 Ressourcen ([0.0.0] erschöpfen), kein Taktikmarker', warum: 'Du brauchst 4 Schlachtschiffe für deinen Kommandanten.'}
+  - {was: 'Hast du 4 Handelswaren, folgst du Technologie und erforschst Antimassen-Deflektoren.', kostet: '1 Strategiemarker und 4 Handelswaren', warum: 'Die erste blaue Technologie öffnet Gravitationsantrieb und später Super-Dreadnought II.'}
+  danach: 'Reicht das Geld nicht, forschst du ab Runde 2. Baut ein Nachbar eine Raumwerft an eurer Grenze, kannst du sie später mit Assimilate übernehmen.'
+jolnar:
+  karte: Technologie
+  zuege:
+  - {was: 'Technologie ausspielen: Erforsche Gravitationsantrieb.', kostet: nichts, warum: 'Die erste Technologie der Karte ist gratis. Eine zweite würde 6 Ressourcen kosten, du hast nur 3.'}
+  - {was: 'Der erste Träger fliegt mit 1 Infanterie zu dem wertvollsten Planeten in der Nähe.', kostet: 1 Taktikmarker, warum: 'Du startest mit nur 2 Infanterie. Jede muss einen guten Planeten nehmen.'}
+  - {was: 'Der zweite Träger fliegt mit der anderen Infanterie in ein zweites System.', kostet: 1 Taktikmarker, warum: 'Zwei Systeme geben dir ab Runde 2 genug Ressourcen für neue Technologien.'}
+  - {was: 'Aktiviere die Heimat und baue 4 Infanterie.', kostet: '1 Taktikmarker und 1 Ressource (mit Sarween-Werkzeugen 1 billiger)', warum: 'Ohne Infanterie kannst du in Runde 2 nichts besetzen.'}
+  danach: 'Spielt ein anderer Technologie, nutzt du mit Brilliant die volle Wirkung der Karte statt der kleinen.'
+xxcha:
+  karte: Diplomatie
+  zuege:
+  - {was: 'Der Träger fliegt mit 3 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Von dort aus erreicht Peace Accords weitere Planeten.'}
+  - {was: 'Aktiviere die Heimat und baue einen zweiten Träger.', kostet: '1 Taktikmarker und 3 Ressourcen (beide Heimatplaneten erschöpfen)', warum: 'Du startest mit nur einem Träger.', quelle: true}
+  - {was: 'Diplomatie ausspielen: Mache beide Heimatplaneten wieder bereit. Mit Peace Accords übernimmst du danach einen freien Planeten.', kostet: nichts, warum: 'Du nutzt deine Heimat zweimal und bekommst einen Planeten ohne Truppen dazu.', quelle: true}
+  - {was: 'Am Ende eines Zuges die Expedition bezahlen.', kostet: '5 Einfluss (beide Heimatplaneten und 1 Handelsware)', warum: 'Schaltet Archon’s Gift frei: Einfluss zählt ab jetzt auch als Ressourcen.'}
+  danach: 'Wählt ein anderer Diplomatie, folgst du für 1 Strategiemarker. Peace Accords wirkt auch dann.'
+yin:
+  karte: Kriegsführung
+  zuege:
+  - {was: 'Der erste Träger fliegt mit 2 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Zwei Planeten im System sind ideal: Für jeden hast du eine Infanterie.'}
+  - {was: 'Der zweite Träger fliegt mit den übrigen 2 Infanterie in ein anderes System.', kostet: 1 Taktikmarker, warum: 'Viele Planeten machen deine teuren Bodenkämpfe später bezahlbar.'}
+  - {was: 'Kriegsführung ausspielen: Nutze sie in der Heimat und baue einen Träger und 4 Infanterie.', kostet: '4 Ressourcen (Darien erschöpfen, mit Sarween-Werkzeugen 1 billiger), kein Taktikmarker', warum: 'Einheiten bringen dir jetzt mehr als eine Technologie.', quelle: true}
+  - {was: 'Vereinbare mit einem Nachbarn einen kleinen Kampf oder einen anderen Anlass, um eine Fraktionsfähigkeit zu nutzen.', kostet: meist eine Gegenleistung, warum: 'Das schaltet deinen Kommandanten frei. Mit ihm forschst du später ohne Voraussetzungen.', quelle: true}
+  danach: 'Technologien kommen später über den Kommandanten.'
+yssaril:
+  karte: Politik
+  zuege:
+  - {was: 'Der erste Träger fliegt mit 3 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Planeten sind dein Einkommen ab Runde 2.'}
+  - {was: 'Politik ausspielen: Du ziehst 3 Aktionskarten und wirfst 1 ab. Dazu bestimmst du den nächsten Sprecher.', kostet: nichts, warum: 'Scheming gibt dir bei jedem Ziehen eine Karte mehr zur Auswahl.'}
+  - {was: 'Der zweite Träger fliegt mit den übrigen 2 Infanterie in ein anderes System.', kostet: 1 Taktikmarker, warum: 'Zwei Systeme in Runde 1 sind ein guter Start.'}
+  - {was: 'Spielt jemand Technologie, folgst du und erforschst eine grüne Technologie, zum Beispiel Bio-Stims.', kostet: '1 Strategiemarker, 3 Ressourcen (beide Heimatplaneten) und 1 Handelsware', warum: 'Für Mageon Implants brauchst du drei grüne.'}
+  - {was: 'Stall Tactics: Wirf eine schwache Aktionskarte ab, statt zu passen.', kostet: 1 Aktionskarte, warum: 'So warst du am Zug, ohne etwas zu verraten, und reagierst als Letzter.'}
+  danach: 'Hast du zwei schwache Aktionskarten übrig, bezahlst du damit am Ende eines Zuges die Expedition.'
+argent:
+  karte: Technologie
+  zuege:
+  - {was: 'Technologie ausspielen: Erforsche AI Development Algorithm.', kostet: nichts, warum: 'Mit Plasmabrenner vom Start hast du dann 2× Rot – genug für Strike Wing Alpha II.', quelle: true}
+  - {was: 'Der Träger fliegt mit 3 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Nimm das System mit den meisten Planeten.'}
+  - {was: 'Beide Zerstörer fliegen mit je 1 Infanterie in ein zweites System.', kostet: 1 Taktikmarker, warum: 'Nur deine Zerstörer können Infanterie tragen. Sie fliegen außerdem 2 Felder weit.'}
+  - {was: 'Aktiviere die Heimat und baue einen zweiten Träger und 2 Infanterie.', kostet: '1 Taktikmarker und 3 Ressourcen (mit Sarween-Werkzeugen 1 billiger)', warum: 'In Runde 2 nimmst du damit ein drittes und viertes System.'}
+  danach: 'In Runde 2 folgt Strike Wing Alpha II.'
+empyrean:
+  karte: Handel
+  zuege:
+  - {was: 'Handel ausspielen: Du bekommst 3 Handelswaren und füllst deine 4 Massenprodukte auf. Wer dir etwas dafür gibt, darf seine ebenfalls auffüllen, ohne einen Marker zu zahlen.', kostet: nichts, warum: 'Verlange 1 Handelsware oder eine Vertragskarte.'}
+  - {was: 'Der erste Träger fliegt mit 2 Infanterie in das beste Planetensystem.', kostet: 1 Taktikmarker, warum: 'Planeten sind dein Einkommen ab Runde 2.'}
+  - {was: 'Gib Dark Pact einem Nachbarn, mit dem du oft tauschen willst.', kostet: nichts, warum: 'Gibt er dir alle seine Massenprodukte auf einmal, bekommt ihr beide 1 Handelsware extra.', quelle: true}
+  - {was: 'Der zweite Träger fliegt in ein System im Wilden Raum oder in ein zweites Planetensystem.', kostet: 1 Taktikmarker, warum: 'Mit Dark Energy Tap erkundest du den Wilden Raum gleich mit.'}
+  - {was: 'Spielt jemand Technologie, folgst du und erforschst eine zweite blaue Technologie.', kostet: '1 Strategiemarker, 3 Ressourcen (The Dark) und 1 Handelsware', warum: 'Zwei blaue brauchst du für Aetherstream.'}
+  - {was: 'Am Ende eines Zuges die Expedition bezahlen, wenn 3 Handelswaren übrig sind.', kostet: 3 Handelswaren, warum: 'Schaltet deinen Quantensprung Void Tether frei.'}
+  danach: 'Bis Ende Runde 2 solltest du mit jedem Nachbarn eine Vertragskarte getauscht haben.'
+naazrokha:
+  karte: Technologie
+  zuege:
+  - {was: 'Technologie ausspielen: Erforsche Neurostimulator.', kostet: nichts, warum: 'Das ist deine zweite grüne. Für Pre-Fab Arcologies brauchst du drei.'}
+  - {was: 'Der erste Träger fliegt mit dem Mech und 1 Infanterie in ein System mit zwei Planeten.', kostet: 1 Taktikmarker, warum: 'Wo der Mech landet, ziehst du beim Erkunden eine Karte mehr und suchst dir eine aus.'}
+  - {was: 'Der zweite Träger fliegt mit den übrigen 2 Infanterie in ein anderes System.', kostet: 1 Taktikmarker, warum: 'Jeder neue Planet wird erkundet und kann ein Fragment bringen.'}
+  - {was: 'Aktiviere die Heimat und baue einen dritten Träger oder einen Mech und 2 Infanterie.', kostet: '1 Taktikmarker und 3 Ressourcen (beide Heimatplaneten)', warum: 'Der Träger bringt mehr Planeten, der Mech mehr Fragmente.'}
+  danach: 'Zwei gleiche Fragmente reichen dir für ein Relikt. Alle anderen brauchen drei.'
+nomad:
+  karte: Handel
+  zuege:
+  - {was: 'Handel ausspielen: Du bekommst 3 Handelswaren und füllst deine 4 Massenprodukte auf. Erschöpfe dabei Artuno.', kostet: nichts, warum: 'Artuno legt 3 weitere Handelswaren zurück. Du bekommst sie, sobald er wieder bereit ist.', quelle: true}
+  - {was: 'Sling Relay einsetzen: Baue in der Heimat einen zweiten Träger.', kostet: '3 Ressourcen (Arcturus erschöpfen), kein Taktikmarker', warum: 'Der neue Träger darf noch in dieser Runde fliegen.'}
+  - {was: 'Das Flaggschiff fliegt mit 1 Infanterie in ein Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Kein anderer hat in Runde 1 ein so starkes Schiff. Angriffe dort lohnen sich kaum.'}
+  - {was: 'Der erste Träger fliegt mit 2 Infanterie in das beste Planetensystem.', kostet: 1 Taktikmarker, warum: 'Für jeden Planeten eine Infanterie.'}
+  - {was: 'Der zweite Träger bringt die letzte Infanterie in ein drittes System.', kostet: 1 Taktikmarker, warum: 'Drei Systeme in Runde 1 schaffen nur wenige Fraktionen.'}
+  - {was: 'Am Ende eines Zuges die Expedition bezahlen.', kostet: 3 Handelswaren, warum: 'Schaltet deinen Quantensprung frei: Er macht einen deiner Agenten noch einmal bereit.'}
+  danach: 'Gravitationsantrieb folgt in Runde 1 oder 2, sobald du 4 Ressourcen übrig hast.'
+bastion:
+  karte: Infrastruktur
+  zuege:
+  - {was: 'Der Träger fliegt mit 2 Infanterie in das beste Nachbarsystem.', kostet: 1 Taktikmarker, warum: 'Stehen auf einem Planeten so viele Infanterien, wie er Ressourcen hat, macht Liberate ihn sofort bereit. Du kannst ihn schon in Runde 1 nutzen.'}
+  - {was: 'Das Schlachtschiff bringt die dritte Infanterie in ein zweites System.', kostet: 1 Taktikmarker, warum: 'Ein Planet mit 1 Ressource wird auch mit einer einzigen Infanterie sofort bereit.'}
+  - {was: 'Infrastruktur ausspielen: Setze eine Helios-Raumwerft auf einen neuen Planeten und dazu ein PVS.', kostet: nichts, warum: 'Die Werft erhöht die Ressourcen des Planeten und baut ab Runde 2 nah an der Front.'}
+  - {was: 'Aktiviere die Heimat und baue Infanterie.', kostet: '1 Taktikmarker und die Ressourcen deiner bereiten Planeten', warum: 'Deine Heimat ist arm. Ohne die neuen Planeten kannst du kaum etwas bauen.'}
+  danach: 'Ein kleiner Kampf ab Runde 2 galvanisiert deine erste Einheit.'
+ralnel:
+  karte: Infrastruktur
+  zuege:
+  - {was: 'Der Träger fliegt mit 3 Infanterie und einem PVS in das beste Nachbarsystem. Setze das PVS am Ende des Zuges auf einen neuen Planeten.', kostet: 1 Taktikmarker, warum: 'Nur deine Schiffe können Gebäude mitnehmen. Das PVS braucht keinen Platz im Träger.'}
+  - {was: 'Das Schlachtschiff bringt die vierte Infanterie in ein zweites System.', kostet: 1 Taktikmarker, warum: 'Wird eines der beiden Systeme angegriffen, dürfen bis zu 2 Schiffe aus dem Nachbarsystem helfen – außer dort liegt dein Kommandomarker.'}
+  - {was: 'Infrastruktur ausspielen: Baue zuerst in der Heimat einen zweiten Träger, setze danach eine Raumwerft auf einen neuen Planeten.', kostet: '3 Ressourcen (beide Heimatplaneten), kein Taktikmarker', warum: 'Zwei Aufgaben mit einer Karte, und du sparst einen Taktikmarker.'}
+  - {was: 'Hast du 4 Handelswaren, folgst du Technologie und erforschst Nanomachines.', kostet: '1 Strategiemarker und 4 Handelswaren', warum: 'Passt zu deinen vielen Gebäuden. Sonst forschst du sie in Runde 2.'}
+  danach: 'Passe möglichst als Letzter: Das schaltet deinen Kommandanten frei.'

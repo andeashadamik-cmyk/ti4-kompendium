@@ -116,7 +116,7 @@ class Umbau:
         syn = re.search(r'<b>Synergie:</b>\s*(?:(Blau|Grün|Gelb|Rot) ⇄ (Blau|Grün|Gelb|Rot)|keine)', x[i:])
         if not syn: raise ValueError('Synergie im Abschnitt Quantensprung nicht gefunden')
         wer, _, womit = q['passt'].partition(': ')
-        o = ('<div class="stat st-bt"><small>Quantensprung</small><b>%s</b><p class="bt-w">%s</p>'
+        o = ('<div class="stat st-bt"><small>Quantensprung <span class="nte">nur mit Thunder’s Edge</span></small><b>%s</b><p class="bt-w">%s</p>'
              '<div class="bt-z"><div class="bt-p"><i>Spielt zusammen mit</i><p><strong>%s:</strong> %s</p></div><div class="bt-s"><i>Farbsynergie</i>') % (name, te(q['wirkung']), te(wer), te(womit))
         a, b = syn.group(1), syn.group(2)
         if not a: return o + '<p>Keine. Nekro forscht nicht, Voraussetzungen spielen für dich daher keine Rolle.</p></div></div></div>'

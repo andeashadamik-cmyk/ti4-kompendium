@@ -93,7 +93,7 @@ l1z1x:
   einheiten:
   - [schlacht, Super-Dreadnought I, 4, 5, 1, 2, 'Schadensresistenz, Bombardement 5']
   - [schlacht, Super-Dreadnought II, 4, 4, 2, 2, 'Schadensresistenz, Bombardement 4']
-  ziel: ['2 Systeme besetzt, eines davon mit Einfluss', 'Gravitationsantrieb erforscht', 'Ein weiteres Schlachtschiff geplant']
+  ziel: ['2 Systeme besetzt, eines davon mit Einfluss', 'Der Weg zu Gravitationsantrieb begonnen', 'Ein weiteres Schlachtschiff geplant']
   leicht:
     conquer: Harrow räumt Verteidiger ab, auch auf fremden Heimatplaneten.
     marvel: Du baust ohnehin auf große Schiffe, das Flaggschiff passt dazu.
@@ -176,7 +176,7 @@ sardakk:
   karte: Du bekommst +1 im Bodenkampf, gegen Sardakk selbst sogar mit −1 für ihn.
 jolnar:
   flagge: ['6 (x2)', 1, 3]
-  ziel: ['2 Systeme besetzt', '6 Technologien', 'Beide PVS schützen, was du halten willst']
+  ziel: ['2 Systeme besetzt', '5 Technologien', 'Beide PVS schützen, was du halten willst']
   leicht:
     diversify: Mit 4 Start-Technologien fehlt oft nur sehr wenig.
     sciences: Niemand kommt leichter auf 8 Technologien in 4 Farben.
@@ -212,7 +212,7 @@ xxcha:
   karte: Du wirfst eine aufgedeckte Agenda ab, Xxcha bezahlt den Strategiemarker.
 yin:
   flagge: ['9 (x2)', 1, 3]
-  ziel: ['2 Systeme besetzt', 'Der Kommandant ist frei oder kurz davor', '2 Einfluss für Indoctrination übrig']
+  ziel: ['2 Systeme besetzt', 'Der Kommandant ist frei oder kurz davor', 'Infanterie auf jedem neuen Planeten']
   leicht:
     expand: Zwei Träger und zusätzliche Infanterie besetzen früh viele Planeten.
     boundaries: Mit Indoctrination nimmst du Nachbarn Planeten ab.
@@ -410,7 +410,7 @@ ralnel:
   einheiten:
   - [zerstoerer, Linkship I, 1, 9, 3, –, 'Jägerabwehr 9 (x2), nutzt Weltraumkanonen deiner Gebäude']
   - [zerstoerer, Linkship II, 1, 8, 4, –, 'Jägerabwehr 6 (x3), nutzt Weltraumkanonen deiner Gebäude']
-  ziel: ['1–2 Systeme besetzt', 'Ein PVS auf einem neuen Planeten', 'Nanomachines erforscht']
+  ziel: ['1–2 Systeme besetzt', 'Ein PVS auf einem neuen Planeten', 'Nanomachines erforscht oder für Runde 2 geplant']
   leicht:
     defenses: Du startest mit 3 Gebäuden, eins fehlt noch.
     infra: Jedes deiner Schiffe kann PVS auf neue Planeten mitnehmen.

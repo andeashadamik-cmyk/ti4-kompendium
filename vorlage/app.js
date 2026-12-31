@@ -27,7 +27,8 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
  body.appendChild(W);
  var q=W.querySelector('#q'),res=W.querySelector('#qres'),fl=W.querySelector('.sof'),art='',IDX=null,vorher=null,mehr={};
  var TYP=[['sk-','Strategiekarte'],['pa-','Öffentlicher Auftrag'],['ga-','Geheimer Auftrag'],['tech-','Technologie'],['ac-','Aktionskarte'],['ag-','Agenda'],['ex-','Erkundung'],['ge-','Galaktisches Ereignis'],['rel-','Relikt'],['lp-','Legendärer Planet']];
- var ARTEN=[['f','Fraktionen'],['k','Karten'],['s','Kapitel']];
+ var SYN={'Direct Hit':'Direkttreffer Volltreffer','Sabotage':'aufheben annullieren'};
+ var ARTEN=[['l','Kurz erklärt'],['f','Fraktionen'],['k','Karten'],['s','Kapitel']];
  /* Text eines Elements mit Leerzeichen zwischen Absätzen, Zellen und Listenpunkten */
  function wort(e){return glatt(e.innerHTML.replace(/<\/?(?:li|p|div|t[dhr]|h\d|ul|ol|summary|details|br|b)\b[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')).replace(/ ([.,;:!?)])/g,'$1')}
  function glatt(t){return t.replace(/\s+/g,' ').trim()}
@@ -47,24 +48,26 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
    var t='',n=s.nextElementSibling;while(n&&!n.classList.contains('sub')&&!n.classList.contains('fhead')){t+=' '+wort(n);n=n.nextElementSibling}
    var tit=kopf?h1.textContent:s.childNodes[0].textContent,kap=h1?h1.textContent.replace(/^\d+ · /,''):'';
    IDX.push({a:'s',id:s.id,t:glatt(tit).replace(/^\d+ · /,''),typ:kopf?'Kapitel':kap,sub:glatt(t),txt:glatt(t+' '+kap),b:sec.dataset.fid?bildF(sec):bildK(sec.id.slice(3))})});
-  IDX.forEach(function(e){e.nt=norm(e.t);e.nx=norm(e.t+' '+(e.typ||'')+' '+e.txt)})}
+  [].forEach.call(D.querySelectorAll('.lxe'),function(x){var d=wort(x.querySelector('dd'));IDX.push({a:'l',id:x.id,t:x.querySelector('dt').textContent,sub:d,txt:x.dataset.s||'',b:'<span class="soi soe" aria-hidden="true">?</span>'})});
+  IDX.forEach(function(e){for(var k in SYN)if(e.a==='k'&&e.t.indexOf(k)===0)e.txt+=' '+SYN[k];e.nt=norm(e.t);e.nx=norm(e.t+' '+(e.typ||'')+' '+e.txt)})}
  function mark(t,w){var o='',i=0,n=norm(t);if(n.length!==t.length)return esc(t);
   while(i<t.length){var p=-1,l=0;w.forEach(function(x){var y=n.indexOf(x,i);if(y>-1&&(p<0||y<p)){p=y;l=x.length}});if(p<0)break;o+=esc(t.slice(i,p))+'<mark>'+esc(t.slice(p,p+l))+'</mark>';i=p+l}return o+esc(t.slice(i))}
- function aus(e,w){var t=e.sub,i=norm(t).indexOf(w[0]);if(i<0){t=e.txt;i=norm(t).indexOf(w[0]);if(i<0){t=e.sub;i=0}}var a=i>60?t.lastIndexOf(' ',i-35)+1:0;return (a?'… ':'')+t.slice(a,a+150)+(t.length>a+150?' …':'')}
- function rang(e,v,w){if(e.a==='f'&&(e.id===v||e.nt.indexOf(v)>-1))return 0;return e.nt===v?0:e.nt.indexOf(v)===0?1:e.nt.split(/[^a-z0-9]+/).indexOf(w[0])>-1?2:e.nt.indexOf(w[0])>-1?3:4}
- function zeile(e,w){return '<a href="#'+e.id+'" data-id="'+e.id+'" data-a="'+e.a+'">'+e.b+'<span class="sot"><b>'+mark(e.t,w)+'</b>'+(e.typ?'<em>'+esc(e.typ)+'</em>':'')+'<small>'+mark(aus(e,w),w)+'</small></span></a>'}
+ function aus(e,w){if(e.a==='l')return e.sub;var t=e.sub,i=norm(t).indexOf(w[0]);if(i<0){t=e.txt;i=norm(t).indexOf(w[0]);if(i<0){t=e.sub;i=0}}var a=i>60?t.lastIndexOf(' ',i-35)+1:0;return (a?'… ':'')+t.slice(a,a+150)+(t.length>a+150?' …':'')}
+ function rang(e,v,w){if(e.a==='l'){var W2=(e.nt+' '+norm(e.txt)).split(/[^a-z0-9]+/);return e.nt.indexOf(v)===0||norm(e.txt).split(' ').indexOf(v)>-1||(' '+norm(e.txt)+' ').indexOf(' '+v+' ')>-1?-2:w.every(function(x){return W2.some(function(y){return y.indexOf(x)===0})})?-1:9}
+  if(e.a==='f'&&(e.id===v||e.nt.indexOf(v)>-1))return 0;return e.nt===v?0:e.nt.indexOf(v)===0?1:e.nt.split(/[^a-z0-9]+/).indexOf(w[0])>-1?2:e.nt.indexOf(w[0])>-1?3:4}
+ function zeile(e,w){return '<a href="#'+e.id+'" data-id="'+e.id+'" data-a="'+e.a+'"'+(e.a==='l'?' class="sol1"':'')+'>'+e.b+'<span class="sot"><b>'+mark(e.t,w)+'</b>'+(e.typ?'<em>'+esc(e.typ)+'</em>':'')+'<small>'+mark(aus(e,w),w)+'</small></span></a>'}
  function start(){fl.innerHTML='';fl.hidden=true;var L=letzte();
   res.innerHTML=(L.length?'<div class="qh">Zuletzt gesucht<button type="button" class="sol">Löschen</button></div><div class="soc">'+L.map(function(x){return '<button type="button" data-q="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>':'')+
-   '<div class="qh">Beliebte Begriffe</div><div class="soc">'+['Mecatol Rex','Wurmloch','Handel','Flottenpool','Agenda','Weltraumkanone'].map(function(x){return '<button type="button" data-q="'+x+'">'+x+'</button>'}).join('')+'</div>'}
+   '<div class="qh">Beliebte Begriffe</div><div class="soc">'+['Sprecher','Kapazität','Wurmloch','Flottenpool','Mecatol Rex','Weltraumkanone'].map(function(x){return '<button type="button" data-q="'+x+'">'+x+'</button>'}).join('')+'</div>'}
  function run(){var v=norm(q.value.trim());if(v.length<2){start();return}if(!IDX)build();
-  var w=v.split(/\s+/).filter(Boolean),T=IDX.filter(function(e){return w.every(function(x){return e.nx.indexOf(x)>-1})}),N={f:0,k:0,s:0};
-  T.forEach(function(e){N[e.a]++;e.r=rang(e,v,w)});T.sort(function(a,b){return a.r-b.r});
+  var w=v.split(/\s+/).filter(Boolean),T=IDX.filter(function(e){return w.every(function(x){return e.nx.indexOf(x)>-1})}),N={l:0,f:0,k:0,s:0};
+  T.forEach(function(e){e.r=rang(e,v,w)});T=T.filter(function(e){return e.r<9});T.forEach(function(e){N[e.a]++});T.sort(function(a,b){return a.r-b.r});
   if(art&&!N[art])art='';
   fl.hidden=!T.length;fl.innerHTML=[['','Alle']].concat(ARTEN).map(function(a){var n=a[0]?N[a[0]]:T.length;return n?'<button type="button" data-a="'+a[0]+'" aria-pressed="'+(art===a[0])+'">'+a[1]+' <span>'+n+'</span></button>':''}).join('');
   if(!T.length){res.innerHTML='<div class="so0"><b>Nichts gefunden zu „'+esc(q.value.trim())+'“</b><p>Prüfe die Schreibweise oder suche nach einem kürzeren Wort. Karten findest du unter ihrem englischen Namen.</p></div>';return}
   /* Die Art mit dem besten Treffer steht oben */
   var R=ARTEN.filter(function(a){return N[a[0]]&&(!art||art===a[0])}).map(function(a){var L=T.filter(function(e){return e.a===a[0]});return {a:a,L:L,r:L[0].r}}).sort(function(a,b){return a.r-b.r});
-  res.innerHTML=R.map(function(g){var max=art||mehr[g.a[0]]?60:5;return '<div class="qh">'+g.a[1]+'</div>'+g.L.slice(0,max).map(function(e){return zeile(e,w)}).join('')+(g.L.length>max?(max<60?'<button type="button" class="som" data-a="'+g.a[0]+'">Alle '+g.L.length+' anzeigen</button>':'<p class="soz">Die ersten 60 von '+g.L.length+'. Ein weiteres Wort grenzt ein.</p>'):'')}).join('')}
+  res.innerHTML=R.map(function(g){var max=art||mehr[g.a[0]]?60:g.a[0]==='l'?2:5;return '<div class="qh">'+g.a[1]+'</div>'+g.L.slice(0,max).map(function(e){return zeile(e,w)}).join('')+(g.L.length>max?(max<60?'<button type="button" class="som" data-a="'+g.a[0]+'">Alle '+g.L.length+' anzeigen</button>':'<p class="soz">Die ersten 60 von '+g.L.length+'. Ein weiteres Wort grenzt ein.</p>'):'')}).join('')}
  var tmr;q.addEventListener('input',function(){clearTimeout(tmr);mehr={};tmr=setTimeout(function(){run();res.scrollTop=0},110)});
  function auf(){if(!W.hidden)return;vorher=D.activeElement===body?(D.querySelector('.page.on h1')||knopf):D.activeElement;nav(false);W.hidden=false;body.classList.add('sucht');art='';mehr={};q.value='';start();res.scrollTop=0;q.focus();
   try{history.pushState({such:1},'')}catch(e){}}
@@ -326,18 +329,20 @@ var WZ=[
  ['#zd','<circle cx="12" cy="12" r="5"/><path d="M3.5 15.5c-1.5 2.6 7 .4 11.5-2.6s7.5-6.8 5.5-7.4"/>','Am Spieltisch','Eure Fraktionen, Nachbarn, Gegner','Spieltisch'],
  ['#zst','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>','Spielhilfe','Rundenablauf &amp; Timing zum Nachschlagen','Spielhilfe'],
  ['#zcmp','<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>','Vergleichen','Zwei Fraktionen nebeneinander','Vergleich'],
- ['#zhl','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>','Grundlagen lernen','Der Lernpfad in 15 Schritten – unten','Lernen']];
+ ['#zhl','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>','Spiel lernen','Vier kurze Schritte vor der ersten Partie','Lernen']];
 /* Die PDF-Datei liegt nur neben der Webseite, nicht neben der heruntergeladenen Einzeldatei */
 var NETZ=location.protocol!=='file:';
 function wzIc(x){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>'}
 if(NETZ)F.forEach(function(f,i){var g=D.querySelector('.ckg[data-fid="'+f.id+'"]');if(g)g.insertAdjacentHTML('afterend','<p class="ckp"><a href="TI4_Kurzkarten_A5.pdf#page='+(i+2)+'" target="_blank" rel="noopener">Kurzkarte als PDF zum Ausdrucken</a></p>')});
+/* Vor der ersten Partie: vier Pflichtkapitel mit Lesezeit, der Rest ist zum Nachschlagen */
+var PFAD=window.TI4PFAD=[['zhl','Das Spiel in 2 Minuten',2],['zsk','Strategiekarten',6],['za','Allgemeine Strategie',6],['zc','Fraktion wählen',3]];
 home.innerHTML='<div class="gx"><div class="gx-l"><div class="gx-k"><h1>Wähle deine Fraktion</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft.</p><div class="gx-w"><a href="#zcb">Meine Fraktion finden</a><a href="#zhl">Spiel lernen</a></div></div><div class="gx-f" role="group" aria-label="Galaxiekarte filtern">'+
  [['Niedrig','Leicht'],['Mittel','Mittel'],['Hoch','Schwer']].map(function(x){return '<button type="button" data-d="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'}).join('')+
  '<select data-g="str" aria-label="Stark in"><option value="">Stark in …</option>'+['Mobilität','Kampfkraft','Wirtschaft','Diplomatie','Expansion','Verteidigung','Spielende','Fehlertoleranz'].map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('')+'</select>'+
  '<select data-g="o" aria-label="Erweiterung"><option value="">Erweiterung …</option><option value="base">Grundspiel</option><option value="pok">Prophezeiung der Könige</option><option value="te">Thunder\'s Edge</option></select>'+
  '<p aria-live="polite"><span></span> <button type="button" data-x="1" hidden>Zurücksetzen</button></p></div><div class="gx-d"></div></div><div class="gx-m" role="group" aria-label="Galaxiekarte mit allen Fraktionen"></div></div>'+
  '<div id="hLists"></div>'+
- '<div class="wege"><div id="lernpfad"><h2>Neu bei Twilight Imperium?</h2><p id="lpInfo">15 kurze Schritte, danach deine Fraktion.</p><ol class="lw"><li><a href="#zhl"><i>1</i>Begriffe</a></li><li><a href="#za"><i>2</i>Strategie</a></li><li><a href="#zsk"><i>3</i>Strategiekarten</a></li><li><a href="#zau"><i>4</i>Aufträge</a></li><li><a href="#ztb"><i>5</i>Technologien</a></li><li><a href="#zak"><i>6</i>Aktionskarten</a></li><li><a href="#zag"><i>7</i>Agenden</a></li><li><a href="#zc"><i>8</i>Fraktion wählen</a></li><li><a href="#zb"><i>9</i>Expedition</a></li><li><a href="#zge"><i>10</i>Ereignisse</a></li><li><a href="#zex"><i>11</i>Erkundung</a></li><li><a href="#zrel"><i>12</i>Relikte</a></li><li><a href="#zlp"><i>13</i>Legendäre Planeten</a></li><li><a href="#zd"><i>14</i>Tisch &amp; Gegner</a></li><li><a href="#zcmp"><i>15</i>Vergleichen</a></li></ol><a class="lpnext" id="lpNext" href="#zhl">Mit Schritt 1 beginnen</a></div>'+
+ '<div class="wege"><div id="lernpfad"><h2>Neu bei Twilight Imperium?</h2><p id="lpInfo"></p><ol class="lw">'+PFAD.map(function(x,i){return '<li><a href="#'+x[0]+'"><i>'+(i+1)+'</i>'+x[1]+'<small>'+x[2]+' Minuten</small></a></li>'}).join('')+'</ol><a class="lpnext" id="lpNext" href="#zhl">Mit Schritt 1 beginnen</a><p class="lwn"><b>Zum Nachschlagen:</b> '+[['zau','Aufträge'],['ztb','Technologien'],['zak','Aktionskarten'],['zag','Agenden'],['zb','Expedition'],['zge','Ereignisse'],['zex','Erkundung'],['zrel','Relikte'],['zlp','Legendäre Planeten']].map(function(x){return '<a href="#'+x[0]+'">'+x[1]+'</a>'}).join(' ')+'</p></div>'+
  '<div><h2>Heute wird gespielt?</h2><p>Das brauchst du am Tisch.</p><ul class="wl">'+[2,3,4,1].map(function(i){var w=WZ[i];return '<li><a href="'+w[0]+'">'+wzIc(w[1])+'<b>'+w[2]+'</b><span>'+w[3]+'</span></a></li>'}).join('')+(NETZ?'<li><a href="TI4_Kurzkarten_A5.pdf" target="_blank" rel="noopener">'+wzIc('<path d="M6 9V3h12v6M6 18H3v-7h18v7h-3M7 14h10v7H7z"/>')+'<b>Kurzkarten drucken</b><span>PDF, je Fraktion ein Blatt in A5</span></a></li>':'')+'</ul></div></div>'+
  '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small><a class="lpnext" href="#zcb">Meine Fraktion finden</a></div>'+
  '<div class="filters"><input id="gQ" type="search" placeholder="Name oder Spielstil filtern, z. B. „Handel“ …" aria-label="Fraktionen filtern"><button type="button" id="gMore" aria-expanded="false">Filter &amp; Sortierung<span></span></button>'+
@@ -1448,7 +1453,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   apply()}
 
  /* ===== 4. Fortschritt im Lernpfad ===== */
- var CH=[].slice.call(D.querySelectorAll('.page:not(.fpage) .fhead[id]')).filter(function(f){var k=f.querySelector('.kick');return k&&/GRUNDLAGEN · SCHRITT/.test(k.textContent)});
+ var CH=[].slice.call(D.querySelectorAll('.page:not(.fpage) .fhead[id]')).filter(function(f){var k=f.querySelector('.kick');return k&&/GRUNDLAGEN · KAPITEL/.test(k.textContent)});
  var NCH=CH.length;
  function navEntry(id){var a=D.querySelector('aside details.fx a[href="#'+id+'"]');return a&&a.closest('details.fx')}
  function renderProg(){var done=CH.filter(function(f){return S.read.indexOf(f.id)>-1}).length;
@@ -1456,10 +1461,10 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
    var pb=f.parentNode.querySelector('.uxprog');if(pb){pb.querySelector('.uxpf').style.width=Math.round(done/NCH*100)+'%';
     pb.querySelector('.uxpt').textContent=done+' von '+NCH+' Kapiteln gelesen'+(r?' · dieses ✓':'');
     var mb=pb.querySelector('.uxmk');mb.textContent=r?'Als ungelesen markieren':'Als gelesen markieren';mb.setAttribute('aria-pressed',r?'true':'false')}});
-  var nx=null;CH.forEach(function(f){var r=S.read.indexOf(f.id)>-1,a=D.querySelector('.lw a[href="#'+f.id+'"]');if(!r&&!nx)nx=f;if(a){a.classList.toggle('fertig',r);a.classList.remove('jetzt')}});
+  var nx=null,PF=TI4PFAD.map(function(x){return D.getElementById(x[0])}),pd=PF.filter(function(f){return S.read.indexOf(f.id)>-1}).length;PF.forEach(function(f){var r=S.read.indexOf(f.id)>-1,a=D.querySelector('.lw a[href="#'+f.id+'"]');if(!r&&!nx)nx=f;if(a){a.classList.toggle('fertig',r);a.classList.remove('jetzt')}});
   var na=nx&&D.querySelector('.lw a[href="#'+nx.id+'"]'),ln=D.getElementById('lpNext'),li=D.getElementById('lpInfo');if(na)na.classList.add('jetzt');
-  if(ln){ln.href=nx?'#'+nx.id:'#galerie';ln.textContent=!nx?'Fraktion lesen':done?'Weiter mit Schritt '+(CH.indexOf(nx)+1):'Mit Schritt 1 beginnen'}
-  if(li)li.textContent=done?done+' von '+NCH+' Schritten gelesen.':NCH+' kurze Schritte, danach deine Fraktion.';
+  if(ln){ln.href=nx?'#'+nx.id:'#galerie';ln.textContent=!nx?'Jetzt deine Fraktion lesen':'Mit Schritt '+(PF.indexOf(nx)+1)+(pd?' weitermachen':' beginnen')}
+  if(li)li.textContent=!nx?'Alles gelesen. Jetzt fehlt nur noch deine Fraktion.':pd?pd+' von 4 Schritten vor der ersten Partie gelesen.':'Vier Schritte vor der ersten Partie, zusammen etwa 17 Minuten.';
   var sm=D.querySelector('aside details.ag[data-g="grund"] > summary .agt');if(sm){var c=sm.querySelector('.uxcnt');if(!c){c=D.createElement('span');c.className='uxcnt';sm.appendChild(c)}c.textContent=done+' von '+NCH+' gelesen';D.querySelector('aside').style.setProperty('--lp',Math.round(done/NCH*100)+'%')}}
  function mark(id,on){var i=S.read.indexOf(id);if(on&&i<0)S.read.push(id);if(!on&&i>-1)S.read.splice(i,1);save();renderProg()}
  CH.forEach(function(f){var pb=D.createElement('div');pb.className='uxprog';
@@ -1470,7 +1475,9 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   pb.querySelector('.uxmk').addEventListener('click',function(){mark(f.id,S.read.indexOf(f.id)<0)});
   var pg=f.closest('.page'),pager=pg.querySelector('.gpager');
   if(pager&&'IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&pg.classList.contains('on')&&S.read.indexOf(f.id)<0){mark(f.id,true)}})},{threshold:.6}).observe(pager)}
-  if(pager)pager.addEventListener('click',function(e){if(e.target.closest('a.nx'))mark(f.id,true)},true)});
+  if(pager)pager.addEventListener('click',function(e){if(e.target.closest('a.nx'))mark(f.id,true)},true);
+  /* Kapitel 1: Mit dem Schnelldurchlauf ist Schritt 1 geschafft, das Lexikon ist zum Nachschlagen */
+  var zn=pg.querySelector('.zwn');if(zn&&'IntersectionObserver'in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&pg.classList.contains('on')&&S.read.indexOf(f.id)<0)mark(f.id,true)})},{threshold:.6}).observe(zn)});
  renderProg();
 
  function init(){[].forEach.call(D.querySelectorAll('main .page:not(.fpage)'),bar);fkarten();knoepfe();zeig();addEventListener('hashchange',zeig)}
