@@ -47,7 +47,7 @@ html { scroll-behavior: auto; }
 
 body {
   margin: 0;
-  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-family: "TI4 Zeichen","Segoe UI", system-ui, Arial, sans-serif;
   font-size: var(--fs);
   color: var(--tx);
   background: var(--bg);
@@ -415,10 +415,10 @@ aside #asMe .fi { width: 20px; height: 20px; font-size: 8px; }
 .fhead { display: flex; align-items: center; gap: 18px; padding: 22px 0 14px; margin-top: 6px; border-top: 0; }
 .fhead .em { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-size: 2.125em; flex: none; box-shadow: 0 0 45px var(--c); }
 .fhead .em.fi { width: 70px; height: 70px; font-size: 24px; background: var(--fc); box-shadow: 0 0 40px color-mix(in srgb, var(--fc) 55%, transparent); }
-.fhead .em.gi2 { font: 800 28px/1 system-ui, "Segoe UI", Arial, sans-serif; color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent) !important; border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); }
+.fhead .em.gi2 { font: 800 28px/1 "TI4 Zeichen",system-ui, "Segoe UI", Arial, sans-serif; color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent) !important; border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); }
 .fhead h1 { margin: 2px 0 0; font-size: 2.125em; }
 
-.fi { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fc); color: var(--ft); font: 800 9px/1 system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .02em; flex: none; box-shadow: inset 0 0 0 1px #0000001f; vertical-align: middle; }
+.fi { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fc); color: var(--ft); font: 800 9px/1 "TI4 Zeichen",system-ui, "Segoe UI", Arial, sans-serif; letter-spacing: .02em; flex: none; box-shadow: inset 0 0 0 1px #0000001f; vertical-align: middle; }
 .fi.big { width: 40px; height: 40px; font-size: 13px; }
 .fi.sm { width: 20px; height: 20px; font-size: 7.5px; margin-right: 6px; }
 .pager .fi, .cmp .ch .fi { width: 22px; height: 22px; font-size: 8px; }
@@ -446,7 +446,7 @@ aside #asMe .fi { width: 20px; height: 20px; font-size: 8px; }
 body:not(.light) .radar .rg { stroke: #ffffff1f; }
 .radar .rv { fill: color-mix(in srgb, var(--c) 30%, transparent); stroke: var(--c); stroke-width: 2.2; stroke-linejoin: round; }
 .radar .rp { fill: var(--c); }
-.radar .rl { fill: var(--mu); font: 600 13px system-ui, "Segoe UI", Arial, sans-serif; }
+.radar .rl { fill: var(--mu); font: 600 13px "TI4 Zeichen",system-ui, "Segoe UI", Arial, sans-serif; }
 .radar .rn { fill: var(--tx); font-weight: 800; }
 
 /* --- 7. INHALTS-KARTEN, TYPOGRAFIE & CALLOUTS ------------------------------ */
@@ -1931,9 +1931,11 @@ body.light .bt-z > div > i { color: color-mix(in srgb, var(--bc) 38%, #0b1020); 
 @media (max-width: 700px) { .bt-z { grid-template-columns: 1fr; } .st-bt .bt-w { font-size: .9375em; } }
 
 /* --- Neues Design (v78): Galaxiekarte, Fraktionsbogen, Schrift Oxanium --- */
+/* Kleine Zeichen wie Haken, Kreuz und Warnung: selbst gezeichnet, damit sie auf jedem Gerät gleich aussehen (tools/schrift/symbole.py) */
+@font-face { font-family: "TI4 Zeichen"; font-display: swap; src: url("schrift/ti4-zeichen.woff2") format("woff2"); unicode-range: U+2139,U+21C4,U+2298,U+24D8,U+25B2,U+25B4,U+25BC,U+25BE,U+25C6,U+25CB,U+25CF,U+25D0,U+25F7,U+2600,U+2605,U+2606,U+2630,U+263E,U+2699,U+26A0,U+2713-2715,U+2718,U+271A; }
 @font-face { font-family: Oxanium; font-weight: 600; font-display: swap; src: url("schrift/oxanium-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: Oxanium; font-weight: 700 800; font-display: swap; src: url("schrift/oxanium-latin-700-normal.woff2") format("woff2"); }
-:root{--ti:Oxanium,"Segoe UI",system-ui,sans-serif;--hex:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+:root{--ti:"TI4 Zeichen",Oxanium,"Segoe UI",system-ui,sans-serif;--hex:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
 main h1,main h2,main h3,main .sub,.tabbtn,.stats2 small,.smark b{font-family:var(--ti)!important;letter-spacing:0!important}
 body.light main{background:#eef1f7!important}
 /* ===== Startseite: Galaxiekarte ===== */
@@ -2142,7 +2144,7 @@ main .page .fhead.band .em.gi2{width:58px;height:50px}}
 .uxleer[hidden]{display:none}
 main .uxbar:not(.fkbar){border-radius:3px}
 main h3.tcolh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:30px 0 10px}
-main h3.tcolh small{font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--mu)}
+main h3.tcolh small{font:400 14px/1.4 "TI4 Zeichen",Inter,system-ui,sans-serif;color:var(--mu)}
 body.light .tcolh{filter:none!important;color:var(--tx)!important}
 .liste .ftgrid{gap:8px 18px}
 main .page.liste:not(.fpage) .ftgrid>.card.uxkz{background:var(--panel);border:0;border-left:4px solid var(--k);border-radius:0;box-shadow:none;padding:10px 36px 10px 14px;min-width:0}
@@ -2253,7 +2255,7 @@ main .fpage[data-cur]:not([data-cur="ov"]) .fhead.mitbild h1{font-size:28px!impo
 main .fpage[data-cur]:not([data-cur="ov"]) .fhead.mitbild .em.fi.wp{width:66px;height:57px}
 body main .fpage .stats.stats2,body main .fpage .stats.stats2:has(.n3),body main .fpage .stats.stats2:has(.obs){grid-template-columns:minmax(0,390px) auto minmax(0,1fr)!important;grid-template-rows:auto 1fr auto;margin-bottom:8px!important}
 body main .fpage .stats2 .stat{padding:12px 20px!important}
-body main .fpage .stats2 .st-home{grid-column:1!important;grid-row:1/3!important;padding:12px 14px 12px 20px!important;display:grid;grid-template-columns:156px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 10px;align-content:start;align-items:start}
+body main .fpage .stats2 .st-home{grid-column:1!important;grid-row:1/3!important;padding:12px 14px 12px 20px!important;display:grid;grid-template-columns:minmax(96px,1fr) minmax(min-content,190px);grid-template-rows:auto auto 1fr;gap:0 10px;align-content:start;align-items:start}
 body main .fpage .stats2 .st-home>.st-h{grid-column:1/-1}
 body main .fpage .stats2 .st-home>.hts{grid-row:2/4;margin:4px 0}
 body main .fpage .stats2 .st-home>.st-note{grid-column:2;margin:6px 0 0;font-size:14px;line-height:1.45}
@@ -2652,7 +2654,7 @@ body.light .frei b{color:#7a5200}
 .ue h3 small{display:block;font:600 14px/1.3 inherit;font-size:14px;color:var(--mu);letter-spacing:0}
 .uw{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 28px;margin:12px 0 8px}
 .uw dt{font-size:14px;color:var(--mu);font-weight:500}
-.uw dd{margin:0;font:700 24px/1.2 Oxanium,system-ui,sans-serif;color:var(--tx);white-space:nowrap}
+.uw dd{margin:0;font:700 24px/1.2 "TI4 Zeichen",Oxanium,system-ui,sans-serif;color:var(--tx);white-space:nowrap}
 .uw dd:empty{display:none}
 .uf{margin:0 0 8px;color:var(--mu);font-size:15px}
 .ue>p{margin:4px 0 0}
@@ -2663,7 +2665,7 @@ main .card.uxkz.ue>.uw{display:grid}
 .r1k li{counter-increment:r;max-width:none;position:relative;min-width:0}
 .r1k .skb{float:none;display:block;width:min(100%,190px);margin:0 0 10px}
 .r1k .skb.gross{width:min(100%,340px)}
-.r1k b{font:700 18px/1.2 Oxanium,system-ui,sans-serif}
+.r1k b{font:700 18px/1.2 "TI4 Zeichen",Oxanium,system-ui,sans-serif}
 .r1k b::before{content:counter(r) ". ";color:var(--mu)}
 .r1k p{margin:4px 0 0;font-size:15px;line-height:1.5}
 .r1k li:first-child b::before{color:#ffd166}
@@ -3116,4 +3118,12 @@ main .card ul:not([class]) > li, main .fpage .tabp > .hinfo { max-width: 64ch !i
   .uxbar:not(.fkbar) > .uxg:not(.uxr) { display: none; order: 2; flex: 1 0 100%; }
   .uxbar.auf:not(.fkbar) > .uxg:not(.uxr) { display: flex; }
 }
+/* Das Heimatfeld macht Platz, wenn die Planetennamen länger sind (v105) */
+body main .fpage .stats2 .st-home:not(:has(.n3, .obs)) > .hts { max-width: 156px; }
+.fpage .st-sq b { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1320px) { .st-sq.quer .sq-q .sqb { display: none; } .st-sq.quer .sq-q { grid-template-columns: auto auto; justify-content: start; } }
+@media (min-width: 701px) and (max-width: 1000px) { .st-sq:not(.quer) { grid-template-columns: minmax(0, 1fr); } .fpage .stats2 .hsys td { overflow-wrap: anywhere; } }
+.timeline .step { max-width: 72ch; }
+/* Luft zwischen dem Hinweis zur Schlussrunde und der Beispielrunde (v105) */
+.r1sr { margin-bottom: 26px; }
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

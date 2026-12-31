@@ -90,13 +90,12 @@ if BEWEGT: WEB = WEB.replace('</head>', f'<script>window.TI4BEWEGT={json.dumps(B
 shutil.copy(ROOT / 'vorlage' / 'design.css', SITE / 'design.css')
 # Überschriften-Schrift „Oxanium“ (freie Lizenz OFL, siehe tools/schrift/LICENSE-Oxanium)
 (SITE / 'schrift').mkdir()
-for w in (600, 700):
-    name = f'oxanium-latin-{w}-normal.woff2'
+for name in ('oxanium-latin-600-normal.woff2', 'oxanium-latin-700-normal.woff2', 'ti4-zeichen.woff2'):
     shutil.copy(ROOT / 'tools' / 'schrift' / name, SITE / 'schrift' / name)
     S = S.replace(f'url("schrift/{name}")', 'url("data:font/woff2;base64,%s")' % base64.b64encode((ROOT / 'tools' / 'schrift' / name).read_bytes()).decode())
 (SITE / 'TI4_Strategie_Kompendium.html').write_text(extra.einbauen(technik.schreibweise(BI.symbole_einbauen(BI.welten_einbauen(BI.schaubilder_einbauen(BI.einbauen(BI.stimmung_einbauen(S, STIMMUNG, einzeldatei=True), BILDER, einzeldatei=True), SCHAU, einzeldatei=True), WELT, einzeldatei=True), SYMBOLE, einzeldatei=True)), ROOT), encoding='utf-8')
 for d in (ROOT / 'web').iterdir(): shutil.copy(d, SITE / d.name)
-pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./schrift/oxanium-latin-{w}-normal.woff2' for w in (600, 700)] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE] + [f'./bilder/welt/{k}.webp' for k in WELT if '/' in k]
+pfade = [f'./bilder/{f}/{a}.webp' for f, arten in BILDER.items() for a in arten] + [f'./schrift/{n}.woff2' for n in ('oxanium-latin-600-normal', 'oxanium-latin-700-normal', 'ti4-zeichen')] + [f'./bilder/stimmung/{k}.webp' for k in STIMMUNG] + [f'./bilder/schaubild/{k}.webp' for k in SCHAU] + [f'./bilder/symbol/{k}.webp' for k in SYMBOLE] + [f'./bilder/welt/{k}.webp' for k in WELT if '/' in k]
 for p in pfade:
     if p.startswith('./schrift/'): continue
     (SITE / p).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / p, SITE / p)
