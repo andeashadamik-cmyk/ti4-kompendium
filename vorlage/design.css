@@ -3000,53 +3000,13 @@ body.light .mitwelt .spl-f button.sw b { background: #ff8a96; color: #2a0710; }
 }
 @media (min-width: 701px) and (max-height: 800px) { .mitwelt .spl-k { padding-top: 96px; } .mitwelt .spl-y { top: 96px; } }
 @media (max-width: 700px) { .spl-f button[aria-pressed=true] b { scale: 1.1; } }
-@media print { .mitwelt .spl-k { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .hauf { display: none !important; } }
-/* Heldenauftritt */
-.lk:has(> .hauf) { position: relative; }
-.hauf { position: absolute; left: 12px; top: 12px; z-index: 2; min-height: 44px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border: 0; background: #ffd166; color: #10142a; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px)); }
-.hauf svg { width: 13px; height: 13px; fill: currentColor; }
-.hauf:hover { background: #ffdf94; }
-.hauf:focus-visible { outline: 3px solid #10142a; outline-offset: -5px; }
-.held { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #05070f; color: #fff; overflow: hidden; }
-.held::backdrop { background: #05070f; }
-.held > .hw { position: absolute; inset: 0; background: var(--w, none) 62% 50%/cover no-repeat, var(--wk) 62% 50%/cover no-repeat; animation: hzoom 9s cubic-bezier(.2, .6, .3, 1) both; }
-.held > .hw video { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; opacity: 0; transition: opacity .25s; }
-.held > .hw:has(video.da) { animation: none; }
-.held > .hw video.da { opacity: 1; }
-.held::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #05070ff5 0, #05070fa6 30%, transparent 62%), linear-gradient(90deg, #05070f99, transparent 46%); }
-.held > .hl { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, color-mix(in srgb, var(--c) 70%, #fff) 50%, transparent 60%) 0 0/300% 100% no-repeat; mix-blend-mode: screen; opacity: 0; animation: hlicht 1.5s .35s ease-out both; }
-.held > .ht2 { position: absolute; z-index: 2; left: clamp(18px, 5vw, 90px); right: clamp(18px, 5vw, 90px); bottom: clamp(22px, 6vh, 70px); display: flex; gap: 34px; align-items: flex-end; }
-.held .hbi { display: flex; gap: 10px; flex: none; }
-.held .hbi div { width: 230px; height: 300px; background-size: cover; background-position: 50% 10%; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px)); animation: hkommt .8s .5s cubic-bezier(.2, .8, .2, 1) both; }
-.held .hbi div + div { animation-delay: .7s; }
-.held .hbi div + div + div { animation-delay: .9s; }
-.held .hbi:has(div + div) div { width: 150px; height: 200px; }
-.held .htx { max-width: 720px; animation: hkommt .8s .8s cubic-bezier(.2, .8, .2, 1) both; }
-.held h2 { margin: 0; font: 700 clamp(30px, 4.6vw, 64px)/1.03 var(--ti); color: #fff; text-shadow: 0 2px 22px #05070f; text-wrap: balance; }
-.held .hfa { margin: 8px 0 12px; font-size: 21px; font-weight: 700; color: color-mix(in srgb, var(--c) 55%, #fff); }
-.held .hre { margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: #e5eaff; }
-.held .hkn { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.held .hkn button { min-height: 46px; padding: 0 22px; border: 0; background: #ffd166; color: #10142a; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px)); }
-.held .hkn button + button { background: #26304f; color: #fff; }
-.held .hkn button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
-.held .hkn button:first-child:focus-visible { outline-color: #10142a; }
-.held .hkn small { color: #b9c3e4; font-size: 13px; }
-@keyframes hzoom { from { transform: scale(1.22); } to { transform: scale(1.02); } }
-@keyframes hlicht { 0% { opacity: 0; background-position: 100% 0; } 30% { opacity: .85; } 100% { opacity: 0; background-position: 0 0; } }
-@keyframes hkommt { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
-@media (max-width: 700px) {
-  .held > .hw { inset: 0 0 38% 0; }
-  .held::after { background: linear-gradient(0deg, #05070f 36%, #05070fb3 52%, transparent 74%); }
-  .held > .ht2 { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .held .hbi div { width: 112px; height: 146px; }
-  .held .hbi:has(div + div) div { width: 92px; height: 122px; }
-  .held .hfa { font-size: 18px; margin: 4px 0 8px; }
-  .held .hre { font-size: 16px; max-height: 32vh; overflow: auto; }
-}
-@media (max-height: 560px) { .held .hbi div { width: 120px; height: 158px; } .held h2 { font-size: 28px; } .held .hre { font-size: 15px; margin-bottom: 10px; } }
-@media (prefers-reduced-motion: reduce) { .held > .hw, .held > .hl, .held .hbi div, .held .htx { animation: none; } .gx-welt i, .gx-welt::after, .spl-b { transition: none; } }
+@media print { .mitwelt .spl-k { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (prefers-reduced-motion: reduce) { .gx-welt i, .gx-welt::after, .spl-b { transition: none; } }
 /* Kapitelkopf: der Knopf „Als gelesen markieren“ bekommt seinen Platz neben dem Titel */
 @media (min-width: 701px) { main .page .fhead.band:has(+ .uxprog) h1 { max-width: calc(100% - 210px); } }
 @media (min-width: 701px) and (max-width: 999px) { main .page .fhead.band:has(+ .uxprog) h1 { font-size: 35px; } }
 
+.ckp { margin: 14px 0 0; }
+/* Dunkle Köpfe: heller Rahmen für die Tastatur, auch in der hellen Ansicht */
+.gx, .page .fhead.band, .fpage .fhead { --focus: #ffd166; }
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

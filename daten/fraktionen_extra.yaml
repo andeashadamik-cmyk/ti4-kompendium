@@ -141,7 +141,7 @@ nekro:
     diversify: Gestohlene Technologien haben oft verschiedene Farben.
   schwer:
     weaponry: Einheiten-Aufwertungen bekommst du nur von Gegnern, die sie besitzen.
-    trade: Du hast keine eigene Quelle für Handelswaren.
+    trade: Außer deinem Agenten hast du keine eigene Quelle für Handelswaren.
   runden: ['Das Ergebnis einer Agenda vorhersagen', 'Eine weitere Technologie stehlen', 'Kämpfe nur noch für Punkte führen']
   karte: Nekro kann dir in Kämpfen keine Technologie stehlen, solange die Karte ausliegt.
 saar:
@@ -395,7 +395,7 @@ crimson:
   einheiten:
   - [zerstoerer, Exile I, 1, 8, 2, –, 'Jägerabwehr 9 (x2), legt Breaches nach Kämpfen']
   - [zerstoerer, Exile II, 1, 7, 2, –, 'Jägerabwehr 6 (x3), legt Breaches bis 2 Systeme entfernt']
-  ziel: ['1–2 Systeme besetzt', '2 Exiles neben möglichen Kampfzonen', '1 Breach auf dem Spielplan']
+  ziel: ['1–2 Systeme besetzt', '2 Exiles neben möglichen Kampfzonen', 'Ein weiterer Breach, zusätzlich zu dem in The Sorrow']
   leicht:
     outerrim: Über Breaches springst du weit über den Spielplan.
     deepspace: Exiles stehen gern in leeren Systemen.

@@ -66,13 +66,15 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
   var R=ARTEN.filter(function(a){return N[a[0]]&&(!art||art===a[0])}).map(function(a){var L=T.filter(function(e){return e.a===a[0]});return {a:a,L:L,r:L[0].r}}).sort(function(a,b){return a.r-b.r});
   res.innerHTML=R.map(function(g){var max=art||mehr[g.a[0]]?60:5;return '<div class="qh">'+g.a[1]+'</div>'+g.L.slice(0,max).map(function(e){return zeile(e,w)}).join('')+(g.L.length>max?(max<60?'<button type="button" class="som" data-a="'+g.a[0]+'">Alle '+g.L.length+' anzeigen</button>':'<p class="soz">Die ersten 60 von '+g.L.length+'. Ein weiteres Wort grenzt ein.</p>'):'')}).join('')}
  var tmr;q.addEventListener('input',function(){clearTimeout(tmr);mehr={};tmr=setTimeout(function(){run();res.scrollTop=0},110)});
- function auf(){if(!W.hidden)return;vorher=D.activeElement;nav(false);W.hidden=false;body.classList.add('sucht');art='';mehr={};q.value='';start();res.scrollTop=0;q.focus();
+ function auf(){if(!W.hidden)return;vorher=D.activeElement===body?(D.querySelector('.page.on h1')||knopf):D.activeElement;nav(false);W.hidden=false;body.classList.add('sucht');art='';mehr={};q.value='';start();res.scrollTop=0;q.focus();
   try{history.pushState({such:1},'')}catch(e){}}
  function weg(){if(W.hidden)return;W.hidden=true;body.classList.remove('sucht');if(vorher&&vorher.focus)vorher.focus({preventScroll:true})}
  /* Schließen nimmt den Verlaufseintrag der Suche wieder zurück; so schließt auch die Zurück-Taste des Handys */
- function zu(dann){if(W.hidden)return;var h=history.state&&history.state.such;weg();if(!h){if(dann)dann();return}
-  var fertig=false;function f(){if(fertig)return;fertig=true;removeEventListener('popstate',f);if(dann)setTimeout(dann,0)}addEventListener('popstate',f);history.back();setTimeout(f,400)}
- addEventListener('popstate',weg);
+ function zu(dann){if(W.hidden)return;var h=history.state&&history.state.such,v=vorher;weg();if(!h){if(dann)dann();else halt(v);return}
+  var fertig=false;function f(){if(fertig)return;fertig=true;removeEventListener('popstate',f);if(dann)setTimeout(dann,0);else halt(v)}addEventListener('popstate',f);history.back();setTimeout(f,400)}
+ /* Zurückgehen nimmt den Fokus weg; danach bekommt ihn das Element von vorher wieder */
+ function halt(v){setTimeout(function(){if(!v||!W.hidden||!v.isConnected||D.activeElement!==body)return;if(v.tabIndex<0&&!v.hasAttribute('tabindex'))v.tabIndex=-1;v.focus({preventScroll:true})},60)}
+ addEventListener('popstate',function(){var v=W.hidden?null:vorher;weg();halt(v)});
  function nimm(a){var id=a.dataset.id,k=a.dataset.a==='k';merke(q.value);zu(function(){if(k&&window.TI4openCard)window.TI4openCard(id);else window.TI4nav(id)})}
  W.addEventListener('click',function(e){if(e.target===W||e.target.closest('.sox')){zu();return}
   var a=e.target.closest('#qres a');if(a){if(e.ctrlKey||e.metaKey)return;e.preventDefault();e.stopPropagation();nimm(a);return}
@@ -325,7 +327,10 @@ var WZ=[
  ['#zst','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>','Spielhilfe','Rundenablauf &amp; Timing zum Nachschlagen','Spielhilfe'],
  ['#zcmp','<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>','Vergleichen','Zwei Fraktionen nebeneinander','Vergleich'],
  ['#zhl','<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>','Grundlagen lernen','Der Lernpfad in 15 Schritten – unten','Lernen']];
+/* Die PDF-Datei liegt nur neben der Webseite, nicht neben der heruntergeladenen Einzeldatei */
+var NETZ=location.protocol!=='file:';
 function wzIc(x){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>'}
+if(NETZ)F.forEach(function(f,i){var g=D.querySelector('.ckg[data-fid="'+f.id+'"]');if(g)g.insertAdjacentHTML('afterend','<p class="ckp"><a href="TI4_Kurzkarten_A5.pdf#page='+(i+2)+'" target="_blank" rel="noopener">Kurzkarte als PDF zum Ausdrucken</a></p>')});
 home.innerHTML='<div class="gx"><div class="gx-l"><div class="gx-k"><h1>Wähle deine Fraktion</h1><p>30 Fraktionen, erklärt für Einsteiger und mit Quellen geprüft.</p><div class="gx-w"><a href="#zcb">Meine Fraktion finden</a><a href="#zhl">Spiel lernen</a></div></div><div class="gx-f" role="group" aria-label="Galaxiekarte filtern">'+
  [['Niedrig','Leicht'],['Mittel','Mittel'],['Hoch','Schwer']].map(function(x){return '<button type="button" data-d="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>'}).join('')+
  '<select data-g="str" aria-label="Stark in"><option value="">Stark in …</option>'+['Mobilität','Kampfkraft','Wirtschaft','Diplomatie','Expansion','Verteidigung','Spielende','Fehlertoleranz'].map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('')+'</select>'+
@@ -333,7 +338,7 @@ home.innerHTML='<div class="gx"><div class="gx-l"><div class="gx-k"><h1>Wähle d
  '<p aria-live="polite"><span></span> <button type="button" data-x="1" hidden>Zurücksetzen</button></p></div><div class="gx-d"></div></div><div class="gx-m" role="group" aria-label="Galaxiekarte mit allen Fraktionen"></div></div>'+
  '<div id="hLists"></div>'+
  '<div class="wege"><div id="lernpfad"><h2>Neu bei Twilight Imperium?</h2><p id="lpInfo">15 kurze Schritte, danach deine Fraktion.</p><ol class="lw"><li><a href="#zhl"><i>1</i>Begriffe</a></li><li><a href="#za"><i>2</i>Strategie</a></li><li><a href="#zsk"><i>3</i>Strategiekarten</a></li><li><a href="#zau"><i>4</i>Aufträge</a></li><li><a href="#ztb"><i>5</i>Technologien</a></li><li><a href="#zak"><i>6</i>Aktionskarten</a></li><li><a href="#zag"><i>7</i>Agenden</a></li><li><a href="#zc"><i>8</i>Fraktion wählen</a></li><li><a href="#zb"><i>9</i>Expedition</a></li><li><a href="#zge"><i>10</i>Ereignisse</a></li><li><a href="#zex"><i>11</i>Erkundung</a></li><li><a href="#zrel"><i>12</i>Relikte</a></li><li><a href="#zlp"><i>13</i>Legendäre Planeten</a></li><li><a href="#zd"><i>14</i>Tisch &amp; Gegner</a></li><li><a href="#zcmp"><i>15</i>Vergleichen</a></li></ol><a class="lpnext" id="lpNext" href="#zhl">Mit Schritt 1 beginnen</a></div>'+
- '<div><h2>Heute wird gespielt?</h2><p>Das brauchst du am Tisch.</p><ul class="wl">'+[2,3,4,1].map(function(i){var w=WZ[i];return '<li><a href="'+w[0]+'">'+wzIc(w[1])+'<b>'+w[2]+'</b><span>'+w[3]+'</span></a></li>'}).join('')+'</ul></div></div>'+
+ '<div><h2>Heute wird gespielt?</h2><p>Das brauchst du am Tisch.</p><ul class="wl">'+[2,3,4,1].map(function(i){var w=WZ[i];return '<li><a href="'+w[0]+'">'+wzIc(w[1])+'<b>'+w[2]+'</b><span>'+w[3]+'</span></a></li>'}).join('')+(NETZ?'<li><a href="TI4_Kurzkarten_A5.pdf" target="_blank" rel="noopener">'+wzIc('<path d="M6 9V3h12v6M6 18H3v-7h18v7h-3M7 14h10v7H7z"/>')+'<b>Kurzkarten drucken</b><span>PDF, je Fraktion ein Blatt in A5</span></a></li>':'')+'</ul></div></div>'+
  '<div class="hrow" id="galerie"><h2>Alle Fraktionen</h2><small id="gCount"></small><a class="lpnext" href="#zcb">Meine Fraktion finden</a></div>'+
  '<div class="filters"><input id="gQ" type="search" placeholder="Name oder Spielstil filtern, z. B. „Handel“ …" aria-label="Fraktionen filtern"><button type="button" id="gMore" aria-expanded="false">Filter &amp; Sortierung<span></span></button>'+
  '<div class="fgroup" data-k="o" role="group" aria-label="Erweiterung"><button type="button" data-v="" aria-pressed="true">Alle</button><button type="button" data-v="base">Grundspiel</button><button type="button" data-v="pok">Prophezeiung</button><button type="button" data-v="te">Thunder\'s Edge</button></div>'+
@@ -521,26 +526,6 @@ D.addEventListener('click',function(e){var b=e.target.closest('.spl-f button');i
  [].forEach.call(s.querySelectorAll('.spl-b'),function(x){x.classList.toggle('an',x.dataset.lage===b.dataset.lage)});
  s.querySelector('.spl-s small').textContent=L[i].querySelector('small').textContent;s.querySelector('.spl-s strong').textContent=L[i].querySelector('h4').textContent});
 [].forEach.call(D.querySelectorAll('.mitwelt .spl-l li:first-child'),function(l){l.classList.add('an')});
-/* ---------- Heldenauftritt: die Heldin oder der Held füllt den Bildschirm ---------- */
-(function(){if(!window.TI4WELT||!window.HTMLDialogElement)return;var SP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
- TI4WELT.forEach(function(id){var pg=D.querySelector('.fpage[data-fid="'+id+'"]');if(!pg)return;
-  [].forEach.call(pg.querySelectorAll('.lk'),function(k){var t=k.querySelector('.tag');if(!t||t.textContent.trim().toLowerCase()!=='held'||!k.querySelector('.lp'))return;
-   var b=D.createElement('button');b.type='button';b.className='hauf';b.innerHTML=SP+'Auftritt';b.setAttribute('aria-label','Heldenauftritt ansehen: '+FI[id].name);k.insertBefore(b,k.firstChild);
-   b.addEventListener('click',function(e){e.stopPropagation();auf(id,k,b)})})});
- function auf(id,k,b){var h=k.querySelector('h3').textContent.split(' – '),r=k.parentNode.querySelector('.rule'),c=r?r.cloneNode(true):null;
-  if(c)[].forEach.call(c.querySelectorAll('.frei,button,.mk'),function(x){x.remove()});
-  var film=(window.TI4FILM||[]).indexOf('held-'+id)>-1&&navigator.onLine!==false,ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var d=D.createElement('dialog');d.className='held welt-'+id;d.style.setProperty('--c',FI[id].c);d.setAttribute('aria-label','Heldenauftritt: '+FI[id].name);
-  d.innerHTML='<div class="hw" aria-hidden="true"></div><div class="hl" aria-hidden="true"></div><div class="ht2"><div class="hbi" aria-hidden="true"></div><div class="htx"><h2></h2><p class="hfa"></p><p class="hre"></p><div class="hkn"><button type="button">Schließen</button><small>Szene mit KI erstellt</small></div></div></div>';
-  [].forEach.call(k.querySelectorAll('.lp'),function(p){var x=D.createElement('div');x.className=p.className.replace(/\blp\b/,'').trim();d.querySelector('.hbi').appendChild(x)});
-  d.querySelector('h2').textContent=(h.length>1?h[0]:FI[id].name).replace(/\s*Ω+$/,'');d.querySelector('.hfa').textContent=h.length>1?h.slice(1).join(' – '):h[0];d.querySelector('.hre').textContent=c?c.textContent.trim():'';
-  if(film){var v=D.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.tabIndex=-1;v.disablePictureInPicture=true;v.preload=ruhig?'none':'auto';
-   var n=D.createElement('button');n.type='button';n.textContent=ruhig?'Film abspielen':'Nochmal ansehen';
-   v.addEventListener('playing',function(){v.classList.add('da');n.textContent='Nochmal ansehen'});v.addEventListener('error',function(){v.remove();n.remove()});
-   n.addEventListener('click',function(){v.currentTime=0;v.play()});v.src='bilder/film/held-'+id+'.mp4';d.querySelector('.hw').appendChild(v);d.querySelector('.hkn button').after(n);
-   if(!ruhig){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-  D.body.appendChild(d);d.querySelector('.hkn button').addEventListener('click',function(){d.close()});
-  d.addEventListener('close',function(){d.remove();b.focus()});d.showModal()}})();
 /* ---------- Heimatsystem groß ansehen ---------- */
 D.addEventListener('click',function(e){var b=e.target.closest('.ht');if(!b||!window.HTMLDialogElement)return;
  var d=D.createElement('dialog');d.className='htg';d.setAttribute('aria-label',b.getAttribute('aria-label').replace(' vergrößern',''));
@@ -723,13 +708,13 @@ window.TI4KAMPF=KAMPF;
 
 /* ---------- Technologieplaner: kürzester Weg zu den gewählten Zielen ----------
    Farben b g y r. Eine Technologie mit Farbe zählt für ihre Farbe, Einheiten-Aufwertungen zählen für keine.
-   C: {f Fraktion, hat[], ziel[], pl{b,g,y,r} Technologieplaneten, syn, vor[] bevorzugte Zwischenschritte} */
+   C: {f Fraktion, hat[], ziel[], pl{b,g,y,r} Technologie-Planeten, syn, vor[] bevorzugte Zwischenschritte} */
 var TECHWEG=(function(){var Q=window.TI4TECH;if(!Q)return null;
  function alle(f){var e=f&&Q.f[f]?Q.f[f].t:[],weg={};e.forEach(function(t){if(t[4])weg[t[4]]=1});
   return Q.a.filter(function(t){return !weg[t[0]]}).map(function(t){return {k:t[0],n:t[1],c:t[2],v:t[3],w:t[4]}}).concat(e.map(function(t){return {k:t[0],n:t[1],c:t[2],v:t[3],w:1,eigen:true}}))}
  /* Geht t mit den vorhandenen Farben? Gibt zurück, was dafür genutzt wird, sonst null */
  function geht(t,z,C,syn,frei){var F4='bgyr'.split(''),b={},best=null;F4.forEach(function(c){b[c]=t.v.split(c).length-1});
-  /* alle Verteilungen der Technologieplaneten probieren: möglichst wenige erschöpfen, dann möglichst wenig Fähigkeiten nutzen */
+  /* alle Verteilungen der Technologie-Planeten probieren: möglichst wenige erschöpfen, dann möglichst wenig Fähigkeiten nutzen */
   (function probe(i,pl,n){if(i<4){for(var x=0;x<=Math.min(b[F4[i]],C.pl[F4[i]]||0);x++){pl[F4[i]]=x;probe(i+1,pl,n+x)}pl[F4[i]]=0;return}
    var fehlt={},rest={},offen=0,s=0;F4.forEach(function(c){var m=b[c]-pl[c];fehlt[c]=Math.max(0,m-z[c]);rest[c]=Math.max(0,z[c]-m)});
    if(syn)[[syn[0],syn[1]],[syn[1],syn[0]]].forEach(function(p){var x=Math.min(fehlt[p[0]],rest[p[1]]);fehlt[p[0]]-=x;s+=x});
@@ -766,7 +751,7 @@ window.TI4TECHWEG=TECHWEG;
  function link(t){return t.eigen?'#'+P.f+'-ft':'#tech-'+t.k}
  function kachel(t,nr){var hat=P.hat.indexOf(t.k)>-1,z=P.ziel.indexOf(t.k)>-1&&!hat,n=nr[t.k];
   return '<button type="button" class="wgk'+(hat?' hat':'')+(z?' ziel':'')+(n?' weg':'')+'" data-k="'+t.k+'" style="--fc:var(--f'+(t.c||'x')+')" aria-pressed="'+(art==='ziel'?z:hat)+'" aria-label="'+esc(t.n)+', '+vorText(t.v)+(hat?', schon erforscht':'')+(z?', Ziel':'')+(n?', Schritt '+n:'')+'"><b>'+esc(t.n)+'</b><span>'+sym(t.v)+'</span>'+(n?'<em>'+n+'</em>':hat?'<em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em>':'')+'</button>'}
- function wie(s){var w=s.wie,o=[];if(s.t.v)'bgyr'.split('').forEach(function(c){if(w.pl[c])o.push(w.pl[c]>1?w.pl[c]+' Technologieplaneten ('+FN[c]+') erschöpfen':FA[c]+' Technologieplanet erschöpfen')});
+ function wie(s){var w=s.wie,o=[];if(s.t.v)'bgyr'.split('').forEach(function(c){if(w.pl[c])o.push(w.pl[c]>1?w.pl[c]+' Technologie-Planeten ('+FN[c]+') erschöpfen':FA[c]+' Technologie-Planet erschöpfen')});
   if(w.syn)o.push('Quantensprung: '+FN[Q.f[P.f].y[0]]+' und '+FN[Q.f[P.f].y[1]]+' zählen füreinander');
   if(s.womit==='aidev')o.push('AI Development Algorithm erschöpfen, ersetzt 1 Voraussetzung');
   if(s.womit==='analytical')o.push('Analytical ersetzt 1 Voraussetzung');
@@ -784,7 +769,7 @@ window.TI4TECHWEG=TECHWEG;
   var L=TECHWEG.alle(P.f),E=P.f==='nekro'?null:TECHWEG.plane(P),nr={},x=P.f&&FI[P.f],F0=P.f&&Q.f[P.f];if(E)E.s.forEach(function(s,i){nr[s.t.k]=i+1});
   function gr(t,A,c){return A.length?'<div class="wgg'+(c?' f'+c:'')+'"'+(c?' style="--fc:var(--f'+c+')"':'')+'><h3>'+t+'</h3><div>'+A.map(function(q){return kachel(q,nr)}).join('')+'</div></div>':''}
   W.innerHTML='<div class="wgo"><label class="wgf"><span class="kfb'+(x&&hatBild(P.f,'held')?' bi-'+P.f+'-held':'')+'" aria-hidden="true">'+(x&&!hatBild(P.f,'held')?x.code:'')+'</span><span><b>Fraktion</b><select data-f="1"><option value="">Ohne Fraktion</option>'+F.slice().sort(function(a,b){return a.name.localeCompare(b.name,'de')}).map(function(f){return '<option value="'+f.id+'"'+(f.id===P.f?' selected':'')+'>'+esc(f.name)+'</option>'}).join('')+'</select></span></label>'+
-   '<fieldset class="wgp"><legend>Deine Technologieplaneten</legend><div>'+'bgyr'.split('').map(function(c){var n=P.pl[c]||0;return '<span><button type="button" data-c="'+c+'" data-d="-1" aria-label="'+FN[c]+': 1 weniger"'+(n?'':' disabled')+'>−</button><i class="sy sy-'+'t'+c+'" aria-hidden="true"></i><output aria-label="'+FN[c]+'">'+n+'</output><button type="button" data-c="'+c+'" data-d="1" aria-label="'+FN[c]+': 1 mehr"'+(n>2?' disabled':'')+'>+</button></span>'}).join('')+'</div></fieldset></div>'+
+   '<fieldset class="wgp"><legend>Deine Technologie-Planeten</legend><div>'+'bgyr'.split('').map(function(c){var n=P.pl[c]||0;return '<span><button type="button" data-c="'+c+'" data-d="-1" aria-label="'+FN[c]+': 1 weniger"'+(n?'':' disabled')+'>−</button><i class="sy sy-'+'t'+c+'" aria-hidden="true"></i><output aria-label="'+FN[c]+'">'+n+'</output><button type="button" data-c="'+c+'" data-d="1" aria-label="'+FN[c]+': 1 mehr"'+(n>2?' disabled':'')+'>+</button></span>'}).join('')+'</div></fieldset></div>'+
    (F0&&F0.y?'<label class="wgq"><input type="checkbox" data-s="1"'+(P.syn?' checked':'')+'><span>Quantensprung freigeschaltet: '+FN[F0.y[0]]+' und '+FN[F0.y[1]]+' zählen füreinander</span></label>':'')+
    '<div class="wgr"><div class="wgb"><div class="wgm"><div class="tz" role="group" aria-label="Was bedeutet ein Tipp auf eine Technologie?"><button type="button" data-m="ziel" aria-pressed="'+(art==='ziel')+'">Ziele wählen</button><button type="button" data-m="hat" aria-pressed="'+(art==='hat')+'">Schon erforscht</button></div><button type="button" class="btn" data-t="leer">Zurücksetzen</button></div>'+
    '<div class="wgc">'+'bgyr'.split('').map(function(c){return gr('<i class="sy sy-'+'t'+c+'" aria-hidden="true"></i>'+FN[c],L.filter(function(t){return t.c===c&&!t.eigen}).sort(function(a,b){return a.v.length-b.v.length}),c)}).join('')+'</div>'+gr('Einheiten-Aufwertungen',L.filter(function(t){return !t.c}))+gr('Eigene Technologien',L.filter(function(t){return t.eigen&&t.c}))+'</div>'+
@@ -1107,9 +1092,9 @@ var GL=[
 ['Massenprodukte?n?','Massenprodukte','Deine Handelsware für andere Spieler. Gibst du sie weiter, werden sie beim Empfänger zu Handelswaren. Aufgefüllt werden sie über die Strategiekarte Handel.'],
 ['Handelswaren?','Handelswaren','Spielgeld: Jede Handelsware zählt als 1 Ressource oder 1 Einfluss, aber nicht als Stimme.'],
 ['Kommandomarkern?','Kommandomarker','Deine Währung für Züge. Sie liegen in drei Bereichen: Taktik (Aktionen), Flotte (wie viele Schiffe pro System) und Strategie (Sekundärfähigkeiten nutzen).'],
-['Strategiemarkern?','Strategiemarker','Ein Kommandomarker aus deinem Strategiebereich. Damit nutzt du die Sekundärfähigkeit der Strategiekarte eines anderen Spielers – oder bezahlst manche Fraktionsfähigkeiten.'],
-['Strategiepools?','Strategiepool','Der Strategiebereich auf deinem Kommandobogen. Marker dort nutzt du für Sekundärfähigkeiten.'],
-['Flottenpools?','Flottenpool','Der Flottenbereich auf deinem Kommandobogen. Er begrenzt, wie viele Schiffe (ohne Jäger) in einem System stehen dürfen.'],
+['Strategiemarkern?','Strategiemarker','Ein Kommandomarker aus deinem Strategiepool. Damit nutzt du die Sekundärfähigkeit der Strategiekarte eines anderen Spielers – oder bezahlst manche Fraktionsfähigkeiten.'],
+['Strategiepools?','Strategiepool','Der Strategiepool auf deinem Kommandobogen. Marker dort nutzt du für Sekundärfähigkeiten.'],
+['Flottenpools?','Flottenpool','Der Flottenpool auf deinem Kommandobogen. Er begrenzt, wie viele Schiffe (ohne Jäger) in einem System stehen dürfen.'],
 ['PVS','PVS','Planetares Verteidigungssystem: schießt mit Weltraumkanone auf Schiffe und schützt mit Planetarem Schild vor Bombardement.'],
 ['Schadensresistenz','Schadensresistenz','Die Einheit ignoriert einen Treffer und wird dafür nur beschädigt. Erst ein zweiter Treffer zerstört sie. In der Statusphase wird sie repariert.'],
 ['Jägerabwehr','Jägerabwehr','Manche Schiffe – vor allem Zerstörer – schießen vor dem Raumkampf gezielt auf gegnerische Jäger.'],
@@ -1422,7 +1407,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
    if(!kern)return;var h=c.querySelector(':scope > .ftc-h, :scope > .lk, :scope > h3');if(!h)return;
    if(![].some.call(c.children,function(x){return x!==h&&x!==kern}))return;
    n++;c.classList.add('fk');h.classList.add('fkh');kern.classList.add('fkk');h.tabIndex=0;h.setAttribute('role','button');ALLE.push(c);klapp(c,!S.lang);
-   h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();klapp(c,!c.classList.contains('uxkz'))}});
+   h.addEventListener('keydown',function(e){if(e.target===h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();klapp(c,!c.classList.contains('uxkz'))}});
    c.addEventListener('click',function(e){if(e.target.closest('a,.tt,.qs,.gl,button'))return;var zu=c.classList.contains('uxkz');if(zu)klapp(c,false);else if(h.contains(e.target))klapp(c,true)})});
   if(n){var b=D.createElement('div');b.className='uxbar fkbar';b.setAttribute('role','group');b.setAttribute('aria-label','Ansicht der Karten');b.innerHTML='<span class="fkt">Antippen zeigt mehr</span><div class="uxg uxr"><button type="button" class="uxc uxt" data-a="zu">Kurz</button><button type="button" class="uxc uxt" data-a="auf">Ausführlich</button></div>';
    b.addEventListener('click',function(e){var x=e.target.closest('.uxt');if(x)setAnsicht(x.dataset.a==='zu')});
