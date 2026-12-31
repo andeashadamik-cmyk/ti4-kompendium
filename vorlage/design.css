@@ -3083,4 +3083,8 @@ main .cmp .cdet:not([data-k=ov]) .cpair { gap: 28px; }
 @media (max-width: 700px) { #home .gx h1 { font-size: 24px; max-width: none; padding-right: 52px; } #home .gx > .bfb { top: 10px; } .gx-k > h1 { min-height: 38px; } .gx-w { order: 0; } .gx-m .hx.t { display: none; } }
 .sqk a { font-size: 12px !important; letter-spacing: 0; }
 .aus a { min-height: 42px; }
+/* Bevor app.js da ist: Startseite sofort, andere Ziele mit Hinweis */
+.vorab { height: 56px; }
+.ladezeile { display: none; padding: 40px 0; font-size: 18px; color: var(--mu); }
+.laedt .ladezeile { display: block; } .laedt .page.on { display: none; }
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

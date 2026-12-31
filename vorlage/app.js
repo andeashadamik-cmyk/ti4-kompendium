@@ -199,7 +199,7 @@ tb.innerHTML='<div id="crumb"></div><a id="tbmini" href="#" aria-label="Nach obe
  '<div class="tb-grp"><button type="button" class="tbtn" id="prevBtn" title="Vorherige Fraktion (←)" aria-label="Vorherige Fraktion">‹</button><button type="button" class="tbtn" id="nextBtn" title="Nächste Fraktion (→)" aria-label="Nächste Fraktion">›</button><button type="button" class="tbtn" id="favBtn" aria-pressed="false" title="Als Favorit merken">☆<span class="lbl">Merken</span></button></div>'+
  '<button type="button" class="tbtn" id="setBtn" aria-expanded="false" aria-label="Ansicht einstellen" title="Ansicht einstellen">⚙</button><div id="tbset"><div class="seg" role="group" aria-label="Ansicht"><button type="button" data-m="easy" title="Einsteiger: ohne Quellen-Details">Einsteiger</button><button type="button" data-m="pro" title="Profi: mit Quellen und allen Markierungen">Profi</button></div>'+
  '<div class="tb-grp"><button type="button" class="tbtn" id="fsDown" aria-label="A− Schrift kleiner" title="Schrift kleiner">A−</button><button type="button" class="tbtn" id="fsUp" aria-label="A+ Schrift größer" title="Schrift größer">A+</button><button type="button" class="tbtn" id="thBtn" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">◐</button></div></div>';
-main.insertBefore(tb,main.firstChild);
+[].forEach.call(main.querySelectorAll('.vorab,.ladezeile'),function(x){x.remove()});main.insertBefore(tb,main.firstChild);
 var setBtn=tb.querySelector('#setBtn');setBtn.addEventListener('click',function(e){e.stopPropagation();var o=!tb.classList.contains('setopen');tb.classList.toggle('setopen',o);setBtn.setAttribute('aria-expanded',o?'true':'false')});
 D.addEventListener('click',function(e){if(!e.target.closest('#tbset')&&!e.target.closest('#setBtn')){tb.classList.remove('setopen');setBtn.setAttribute('aria-expanded','false')}});
 var pop=D.createElement('div');pop.id='glpop';pop.setAttribute('role','tooltip');B.appendChild(pop);
@@ -254,7 +254,8 @@ function setTab(f,t,user){
 function tbh(){return tb.offsetHeight||58}
 
 /* ---------- Router ---------- */
-var cur={page:null,f:null};
+var cur={page:D.querySelector('.page.on'),f:null};/* die Startseite steht schon im HTML */
+if(window.TI4LAEDT)TI4LAEDT();
 function pageOf(el){return el.closest('.page')}
 function route(){
  var id=decodeURIComponent(location.hash.slice(1))||'home';var el=D.getElementById(id);
