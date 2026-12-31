@@ -59,9 +59,9 @@ fraktionstechnologien:
     Nach jedem Raumkampf: +1 Handelsware; gewinnst du, darfst du dort 1 Schiff eines Typs produzieren, der im Kampf zerstört wurde.
   bedeutung: Kämpfe lohnen sich immer ein bisschen.
   tipp: Kleine Gefechte mit Kreuzern gegen einzelne Schiffe.
-  empfehlung: situativ
-  wann: Ab Runde 3, wenn du oft kämpfst
-  warum: Mentak lebt eher von Drohung als von Dauerkampf.
+  empfehlung: ja
+  wann: "Runde 2–3, mit Quantensprung"
+  warum: "Jeder Raumkampf bringt dir Geld, und sie öffnet als gelbe Technologie Datenduplikation."
 - name: Datenduplikation
   englisch: Mirror Computing
   art: FRAKTIONSTECHNOLOGIE

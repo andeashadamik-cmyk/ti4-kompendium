@@ -62,9 +62,9 @@ fraktionstechnologien:
     Zu Beginn einer Kampfrunde: erschöpfen, +1 auf alle Kampfwürfe dieser Runde.
   bedeutung: Eine entscheidende Kampfrunde wird stärker.
   tipp: Mit deinen Mechs (2 Würfel) besonders stark.
-  empfehlung: ja
-  wann: Runde 2–3
-  warum: Günstig, und deine Mechs würfeln doppelt.
+  empfehlung: situativ
+  wann: "Ab Runde 3, wenn du mit Mechs angreifst"
+  warum: "Günstig, wirkt aber nur in einer einzigen Kampfrunde. Pre-Fab Arcologies geht vor."
 - name: Pre-Fab Arcologies
   art: FRAKTIONSTECHNOLOGIE
   voraussetzung: 3× Grün

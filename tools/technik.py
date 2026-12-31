@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import yaml
+import techweg
 
 F = {'Blau': 'b', 'Grün': 'g', 'Gelb': 'y', 'Rot': 'r'}
 ERSATZ = {'INFANTERIE': 'infantry2', 'ZERSTÖRER': 'destroyer2', 'RAUMWERFT': 'dock2', 'SCHLACHTSCHIFF': 'dread2', 'KRIEGSSONNE': 'warsun',
@@ -55,7 +56,8 @@ def daten(seite, root):
 
 
 def einbauen(seite, root):
-    return seite.replace('</head>', '<script>window.TI4TECH=' + json.dumps(daten(seite, root), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></head>', 1)
+    d = daten(seite, root); seite = techweg.einbauen(seite, d, root)
+    return seite.replace('</head>', '<script>window.TI4TECH=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script></head>', 1)
 
 
 KLEIN = {'der', 'im', 'je', 'nur', 'wähle', 'ausser', 'dafür', 'dagegen', 'verdeckt', 'gewerteten', 'geheimen', 'gefährlichen', 'like', 'a'}

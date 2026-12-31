@@ -68,10 +68,9 @@ fraktionstechnologien:
     2.
   bedeutung: Jede Runde 4 Handelswaren extra – und ein Geschenk für einen Partner.
   tipp: Gib die 2 Handelswaren dem Spieler, mit dem du gerade verhandelst.
-  empfehlung: ja
-  wann: Runde 2–3
-  warum: >-
-    Verwandelt einen Strategiemarker in 4 Handelswaren – sehr gutes Verhältnis.
+  empfehlung: situativ
+  wann: "Nur mit grünen Technologie-Planeten"
+  warum: "Aus einem Strategiemarker werden 4 Handelswaren. Der Weg über zwei grüne Technologien ist für dich aber lang."
 - name: Quantennetzwerk
   englisch: Quantum Datahub Node
   art: FRAKTIONSTECHNOLOGIE
@@ -82,6 +81,6 @@ fraktionstechnologien:
   bedeutung: Du kannst dir die Strategiekarte kaufen, die du wirklich brauchst.
   tipp: >-
     Im Finale die Karte Imperium oder Politik zum richtigen Zeitpunkt holen.
-  empfehlung: situativ
-  wann: Spät, wenn eine bestimmte Strategiekarte über den Sieg entscheidet
-  warum: Drei gelbe Voraussetzungen sind teuer.
+  empfehlung: ja
+  wann: "Ab Runde 3, mit Quantensprung"
+  warum: "Du suchst dir jede Runde die passende Strategiekarte aus. Mit dem Quantensprung zählt Rot auch als Gelb, dann ist der Weg kurz."
