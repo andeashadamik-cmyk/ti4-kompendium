@@ -249,7 +249,7 @@ function setTab(f,t,user){
  P.tabs[f.id]=t;save();
  if(user){var tabs=f.sec.querySelector('.tabs');var fixed=getComputedStyle(tabs).position==='fixed';var an=f.sec.querySelector('.tabp.on');var y=Math.max(0,an.getBoundingClientRect().top+window.scrollY-tbh()-(fixed?10:tabs.offsetHeight+14));
   if(window.scrollY>y||an.getBoundingClientRect().top>innerHeight*.45)window.scrollTo(0,y);
-  var first=f.sec.querySelector('.tabp.on .sub');history.replaceState(null,'','#'+(t==='ov'?f.id:(first?first.id:f.id)));glossPage(f.sec);}
+  var first=f.sec.querySelector('.tabp.on .sub');history.replaceState(history.state,'','#'+(t==='ov'?f.id:(first?first.id:f.id)));zHash=location.hash;glossPage(f.sec);}
 }
 function tbh(){return tb.offsetHeight||58}
 
@@ -257,7 +257,18 @@ function tbh(){return tb.offsetHeight||58}
 var cur={page:D.querySelector('.page.on'),f:null};/* die Startseite steht schon im HTML */
 if(window.TI4LAEDT)TI4LAEDT();
 function pageOf(el){return el.closest('.page')}
-function route(){
+/* Zurück und Vor führen an die Stelle, an der man war: Jeder Eintrag im Verlauf merkt sich seine Höhe (v103) */
+var zy=null,zHash=null,zT=0;try{history.scrollRestoration='manual'}catch(e){}
+function merkY(){clearTimeout(zT);zT=0;try{history.replaceState(Object.assign({},history.state,{y:Math.round(scrollY)}),'')}catch(e){}}
+addEventListener('scroll',function(){if(!zT)zT=setTimeout(merkY,400)},{passive:true});
+['click','keydown'].forEach(function(t){D.addEventListener(t,function(e){if(zT&&(t==='click'||e.key==='Enter'||e.altKey))merkY()},true)});
+addEventListener('popstate',function(e){clearTimeout(zT);zT=0;zy=location.hash!==zHash&&e.state&&e.state.y!=null?e.state.y:null});
+if(history.state&&history.state.y!=null)zy=history.state.y;
+/* Nach einem Seitenwechsel beginnt der Fokus bei der neuen Überschrift */
+function fokus(pg,el){var h=el.classList.contains('sub')?el:el.closest('#home')&&el.id!=='home'?el.querySelector('h2')||el:pg.querySelector('h1');
+ if(!h||!B||B.classList.contains('sucht'))return;if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})}
+function route(ev){
+ var alt=zy;zy=null;zHash=location.hash;
  var id=decodeURIComponent(location.hash.slice(1))||'home';var el=D.getElementById(id);
  if(!el){id='home';el=D.getElementById('home');}
  var pg=pageOf(el);if(!pg)return;
@@ -270,7 +281,8 @@ function route(){
             if(tp&&el.id!==cur.f.id&&(tp.dataset.tab!=='ov'||tp.querySelector('.sub')!==el)){scrollTo=el;}
   else if(tp){var tabs=cur.f.sec.querySelector('.tabs');window.scrollTo(0,0);scrollTo=null;}
   addRecent(cur.f.id);}
- if(scrollTo){requestAnimationFrame(function(){scrollTo.scrollIntoView({block:'start'});flash(scrollTo)})}
+ if(alt!=null)setTimeout(function(){window.scrollTo(0,alt)},30);
+ else if(scrollTo){requestAnimationFrame(function(){scrollTo.scrollIntoView({block:'start'});flash(scrollTo)})}
  else if(el===pg||el.classList.contains('fhead')||id==='home'||id==='ov'||(cur.f)){window.scrollTo(0,0)}
  else{requestAnimationFrame(function(){el.scrollIntoView({block:'start'});flash(el)})}
  // Topbar
@@ -279,7 +291,7 @@ function route(){
  crumb(pg,el);markAside(pg,id);renderAsMe();
  if(id!=='home'){P.last=id;save();}
  if(pg.id==='pg-home')renderHomeLists();
- glossPage(pg);hidePop();
+ glossPage(pg);hidePop();if(ev&&ev.type==='hashchange')fokus(pg,el);
  if(B.classList.contains('nav-open')){B.classList.remove('nav-open')}
 }
 function flash(el){var t=el.classList.contains('sub')?(el.nextElementSibling&&el.nextElementSibling.classList.contains('hint')?el.nextElementSibling.nextElementSibling:el.nextElementSibling):el;if(!t)return;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');}
@@ -1594,7 +1606,7 @@ addEventListener("beforeprint",function(){document.querySelectorAll("details").f
   '<a href="#zst" data-u="zst">'+ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>')+'Spielhilfe</a>'+
   '<button type="button">'+ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')+'Suche</button>';
  B.appendChild(n);
- function akt(){var pg=D.querySelector('.page.on');if(!pg)return;var h=location.hash.slice(1),k=pg.id==='pg-home'?(h==='galerie'||h==='lernpfad'?h:'home'):pg.querySelector('#zst')?'zst':pg.querySelector('.uxprog')?'lernpfad':'';
+ function akt(){var pg=D.querySelector('.page.on');if(!pg)return;var h=location.hash.slice(1),k=pg.id==='pg-home'?(h==='galerie'||h==='lernpfad'?h:'home'):pg.classList.contains('fpage')?'galerie':pg.querySelector('#zst')?'zst':pg.querySelector('.uxprog')?'lernpfad':'';
   [].forEach.call(n.querySelectorAll('a'),function(a){if(a.dataset.u===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  addEventListener('hashchange',function(){setTimeout(akt,0)});akt();
  /* Erneutes Antippen springt wieder an die Stelle, auch wenn die Adresse gleich bleibt */

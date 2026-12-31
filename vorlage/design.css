@@ -954,7 +954,6 @@ body.light .lp8 .lpgo .ln { background: linear-gradient(135deg, #1766a8, #6a45d0
   body.hmin #tbmini { display: flex }
   #topbar { padding-left: 118px!important }
   #topbar .tb-grp:first-of-type { margin-left: auto }
-  .page.on .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 35; margin: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); display: flex; gap: 2px; border-top: 1px solid var(--line); border-bottom: 0; background: color-mix(in srgb,var(--panel) 96%,transparent); box-shadow: 0 -6px 20px #0003 }
   .tabbtn { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 3px; padding: 7px 2px; border: 0; background: transparent; border-radius: 12px; font-size: .8125em; min-width: 0; min-height: 52px }
   .tabbtn .tic svg { width: 22px; height: 22px }
   .tabbtn[aria-selected="true"] { background: color-mix(in srgb,var(--c) 22%,transparent); color: var(--tx); border: 0 }
@@ -1012,7 +1011,7 @@ body.light .lp8 .lpgo .ln { background: linear-gradient(135deg, #1766a8, #6a45d0
 @media (hover:hover) and (min-width:641px) { #glpop .popx { display: none } }
 @media (max-width:640px) {
   #glpop.on { left: 8px!important; right: 8px!important; top: auto!important; bottom: calc(10px + env(safe-area-inset-bottom))!important; max-width: none!important; max-height: 52vh; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 16px; border-radius: 16px; font-size: .9375em; box-shadow: 0 -6px 30px #0009; animation: popup .18s ease-out }
-  body:has(.page.on.fpage) #glpop.on { bottom: calc(76px + env(safe-area-inset-bottom))!important }
+  #glpop.on { bottom: calc(76px + env(safe-area-inset-bottom))!important }
 }
 @media (max-width:640px) { .shnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 4px -16px 14px; padding: 8px 16px } .shnav::-webkit-scrollbar { display: none } .shnav a { flex: none } }
 @media (max-width:900px) { .shrun,.shrun5 { grid-template-columns: 1fr 1fr } }
@@ -1195,7 +1194,7 @@ main .fpage .fhead.mitbild h1 { text-shadow: 0 2px 14px #0a0f22; }
   .fgroup button { height: 40px; padding: 0 14px; }
   .sortbar select { height: 40px; }
 
-  body:not(:has(.page.on.fpage)) #unav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); box-shadow: 0 -6px 20px #0003; }
+  #unav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; gap: 2px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); box-shadow: 0 -6px 20px #0003; }
   #unav a, #unav button { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; border: 0; border-radius: 12px; background: transparent; color: var(--mu); font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.2; text-decoration: none; }
   #unav a[aria-current] { color: var(--tx); background: color-mix(in srgb, var(--blue) 20%, transparent); }
   #unav a[aria-current] svg { color: var(--blue); }
@@ -2879,10 +2878,15 @@ body:not(.light) .fpage :is(.inreiter a, .spr a, h4[style*="--c"], .hsum td) { c
 }
 #hLists:not(:empty) { margin-bottom: 30px; }
 
-/* Reiterleiste der Fraktionen am Handy: bündig am unteren Rand, mit Platz für den Strich auf dem iPhone */
+/* Reiterleiste der Fraktionen am Handy: oben unter der Kopfleiste. Unten bleibt überall die Hauptleiste (v103) */
 @media(max-width:640px) {
-  main .fpage.on .tabs { margin: 0 !important; padding: 4px 6px env(safe-area-inset-bottom) !important; border-bottom: 0 !important; }
+  main .fpage .tabs { margin: 8px -16px 12px !important; padding: 0 6px !important; }
+  main .fpage .tabbtn { min-height: 46px; }
+  /* Reiter direkt unter dem Kopf, noch vor den Werten */
+  main .fpage.on { display: flex; flex-direction: column; } main .fpage > * { min-width: 0; } main .fpage > .fhead { order: -2; } main .fpage > .tabs { order: -1; flex: none; margin-top: 0 !important; }
+  .fpage .tabp .sub[id] { scroll-margin-top: calc(var(--tbh) + 60px); }
 }
+[tabindex="-1"]:focus { outline: none; }
 
 /* --- Spielplan: Stärke über die Runden --------------------------------------- */
 .splan { --hc: color-mix(in srgb, var(--c) 70%, #fff); margin: 14px 0 30px; }
@@ -3087,4 +3091,12 @@ main .cmp .cdet:not([data-k=ov]) .cpair { gap: 28px; }
 .vorab { height: 56px; }
 .ladezeile { display: none; padding: 40px 0; font-size: 18px; color: var(--mu); }
 .laedt .ladezeile { display: block; } .laedt .page.on { display: none; }
+/* Tippflächen: auf Geräten mit Finger mindestens 44 Pixel hoch (v103) */
+@media (pointer: coarse), (max-width: 700px) {
+  main .uxbar:not(.fkbar) .uxc, .uxc, .kii, .gcard .gstar { min-height: 44px; }
+  .gcard .gstar { min-width: 44px; }
+  #topbar .tbtn { min-height: 44px; min-width: 44px; }
+  .hmb { position: relative; } .hmb::after { content: ""; position: absolute; inset: -11px -10px; }
+  .page summary { min-height: 44px; } #home .gx-f :is(button, select) { min-height: 44px; }
+}
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */
