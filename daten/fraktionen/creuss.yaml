@@ -64,10 +64,9 @@ fraktionstechnologien:
   bedeutung: Du baust dir dein eigenes Wurmlochnetz.
   tipp: >-
     Lege ein Wurmloch neben ein Ziel, das du in der nächsten Runde erobern willst.
-  empfehlung: situativ
-  wann: Erst, wenn Grundtechnologien wie Träger II stehen
-  warum: >-
-    Laut Spielern eine Luxus-Technologie – deine Mechs setzen Wurmlöcher auch ohne sie.
+  empfehlung: ja
+  wann: "Runde 3, nach Träger II"
+  warum: "Bringt deine Flotte fast überallhin. Ältere Quellen nennen sie Luxus, weil deine Mechs auch Wurmlöcher setzen."
   quelle: true
 - name: Dimensionsspalter
   englisch: Dimensional Splicer

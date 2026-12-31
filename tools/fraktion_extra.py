@@ -171,7 +171,7 @@ def seite(t, f, d, pa, sp=None, er=None):
         k = ''.join(f'<li><button type="button" class="skb sy-{KARTEN[n]}" aria-label="{n} vergrößern" aria-expanded="false"></button><div><b>{n}</b><p>{w}</p></div></li>' for _, n, w in z)
         ziel = ''.join(f'<li>{esc(x)}</li>' for x in d['ziel'])
         ablauf = zuege(f, er, z[0][1]) if er else m[2].replace('Expedition: Quantensprung freischalten.', 'Expedition bezahlen und den Quantensprung freischalten.' + NTE)
-        return (f'<h3 class="uet">Welche Strategiekarte zuerst?</h3><ol class="r1k">{k}</ol><div class="g2 r1g{" lang" if er else ""}">{ablauf}'
+        return (f'<h3 class="uet">Welche Strategiekarte zuerst?</h3><ol class="r1k">{k}</ol><p class="r1sr"><b>In der Schlussrunde zählt etwas anderes:</b> Dann gewinnen am häufigsten Spieler mit Imperium, Führungsstärke oder Diplomatie. <a href="#zsk4">Mehr dazu</a></p><div class="g2 r1g{" lang" if er else ""}">{ablauf}'
                 f'<div class="card r1z"><h3>So stehst du nach Runde 1 gut da</h3><ul class="pro">{ziel}</ul></div></div>')
     a, b = t.index(f'id="{f}-r1"'), t.index(f'id="{f}-ph"')
     r1, n = re.subn(r'<div class="g2"><div class="card ?"><h3>Welche Strategiekarte zuerst\?</h3><table>(.*?)</table></div>(<div class="card ?"><h3>Beispiel:.*?</div></div></div>)</div>', runde, t[a:b], flags=re.S)

@@ -3043,4 +3043,20 @@ body.light .mitwelt .spl-f button.sw b { background: #ff8a96; color: #2a0710; }
 .lxe:target { outline: 2px solid var(--c); outline-offset: 8px; }
 @media (max-width: 1100px) { .r1g.lang { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { .zwei :is(.zwp, .zwa) li { grid-template-columns: 1fr; } .lw { grid-template-columns: repeat(2, 1fr); } }
+/* Technologie-Weg: was dafür fehlt, und wie oft eine Technologie gewählt wird */
+.twp { margin: 14px 0 16px; max-width: 80ch; }
+.twp ul { margin: 6px 0 0; padding-left: 20px; }
+.twp li { margin: 0 0 6px; }
+.tq { margin: 3px 0 0; font-size: 14px; color: var(--mu); }
+.tq b { color: var(--tx); }
+.qalt { max-width: 80ch; margin: 0 0 16px; }
+/* Schlussrunde */
+.sz0 { max-width: 75ch; color: var(--mu); margin: 0 0 12px; }
+.szl { list-style: none; margin: 0 0 14px; padding: 0; max-width: 900px; }
+.szl li { display: grid; grid-template-columns: 140px minmax(80px, 1fr) 52px minmax(0, 1.6fr); gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.szl .szb { height: 12px; } .szl .szb i { display: block; height: 100%; background: var(--c); border-radius: 0 4px 4px 0; }
+.szl em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.szl small { font-size: 15px; color: var(--mu); }
+.r1sr { margin: 14px 0 0; max-width: 80ch; }
+@media (max-width: 700px) { .szl li { grid-template-columns: 1fr 48px; gap: 4px 12px; } .szl .szb { grid-column: 1; } .szl li b { grid-column: 1 / -1; } .szl small { grid-column: 1 / -1; } }
 /* ENDE – fehlt diese Zeile, wurde die Datei beim Einfügen abgeschnitten. */

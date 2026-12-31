@@ -63,9 +63,9 @@ fraktionstechnologien:
     Aktiviert ein anderer Spieler ein System mit deinen Schiffen, bekommst du 4 Handelswaren.
   bedeutung: Angriffe auf dich bringen dir Geld.
   tipp: Stelle Schiffe an Grenzen, über die Nachbarn ziehen müssen.
-  empfehlung: situativ
-  wann: Wenn du aggressive Nachbarn hast
-  warum: Bringt nur Geld, wenn andere dich aktivieren.
+  empfehlung: ja
+  wann: "Runde 2"
+  warum: "4 Handelswaren, sobald jemand ein System mit deinen Schiffen aktiviert. Schreckt ab und finanziert dich."
 - name: Zylindrischer Raumkanal
   englisch: Spatial Conduit Cylinder
   art: FRAKTIONSTECHNOLOGIE
@@ -74,7 +74,7 @@ fraktionstechnologien:
     Nach dem Aktivieren eines Systems mit deinen Einheiten: Es grenzt an alle Systeme mit deinen Einheiten.
   bedeutung: Deine Flotte kann von überall in ein System springen.
   tipp: Mit PVS II lassen sich alle PVS auf ein blockiertes System richten.
-  empfehlung: ja
-  wann: Runde 2–3
-  warum: Löst Jol-Nars Bewegungsproblem.
+  empfehlung: situativ
+  wann: "Ab Runde 3, für ein fernes Ziel"
+  warum: "Quellen loben ihn für Jol-Nars Bewegungsproblem. In der Praxis nehmen ihn nur wenige, Gravitationsantrieb reicht meist."
   quelle: true
